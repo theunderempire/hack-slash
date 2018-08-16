@@ -1,15 +1,207 @@
-import { TestBed, inject } from '@angular/core/testing';
+import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
 
-import { EventQueueService } from './event-queue.service';
+import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
+import {Creature} from './creatures/creature';
+import {Event} from './event';
+import {EventQueueService} from './event-queue.service';
+import {Location} from './location';
+import {EventType} from './event-type.enum';
+import {MovementAction} from './movement-action.enum';
+import {MovementService} from './creatures/movement.service';
 
-describe('EventQueueService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [EventQueueService]
+fdescribe('EventQueueService', () => {
+    let service;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                {provide: CanvasDrawerService, useValue: {draw: function () {}}},
+                EventQueueService,
+                MovementService
+            ]
+        });
     });
-  });
 
-  it('should be created', inject([EventQueueService], (service: EventQueueService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(inject([EventQueueService], (ss) => {
+        service = ss;
+    }));
+
+    it('should be created', () => {
+        const initSpy = spyOn(service, 'init');
+
+        expect(service).toBeTruthy();
+        expect(initSpy).toHaveBeenCalledTimes(0);
+    });
+
+    it('should start the loop', fakeAsync(() => {
+        const canvasSpy = spyOn(TestBed.get(CanvasDrawerService), 'draw');
+
+        service.init();
+        tick(19);
+        service.stopLoop();
+
+        expect(canvasSpy).toHaveBeenCalledTimes(1);
+    }));
+
+    it('should add an event', fakeAsync(() => {
+        const movementServiceSpy = spyOn(TestBed.get(MovementService), 'moveCreatures');
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.NONE,
+            MovementAction.NONE
+        ));
+
+        expect(service.events.length).toBe(1);
+
+        service.init();
+        tick(20);
+        service.stopLoop();
+
+        expect(service.events.length).toBe(0);
+        expect(movementServiceSpy).toHaveBeenCalledTimes(1);
+    }));
+
+    it('should call movement service for starts', fakeAsync(() => {
+        const movementService  = TestBed.get(MovementService);
+        const intervalTime = 17;
+        const movementServiceSpyUp = spyOn(movementService, 'startUp');
+        const movementServiceSpyDown = spyOn(movementService, 'startDown');
+        const movementServiceSpyLeft = spyOn(movementService, 'startLeft');
+        const movementServiceSpyRight = spyOn(movementService, 'startRight');
+
+        service.init();
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.START_MOVE_UP
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.START_MOVE_DOWN
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.START_MOVE_LEFT
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.START_MOVE_RIGHT
+        ));
+
+        tick(intervalTime);
+
+        service.stopLoop();
+
+        expect(movementServiceSpyUp).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyDown).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyLeft).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyRight).toHaveBeenCalledTimes(1);
+    }));
+
+    it('should call movement service for ends', fakeAsync(() => {
+        const movementService  = TestBed.get(MovementService);
+        const intervalTime = 17;
+        const movementServiceSpyUp = spyOn(movementService, 'stopUp');
+        const movementServiceSpyDown = spyOn(movementService, 'stopDown');
+        const movementServiceSpyLeft = spyOn(movementService, 'stopLeft');
+        const movementServiceSpyRight = spyOn(movementService, 'stopRight');
+
+        service.init();
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.END_MOVE_UP
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.END_MOVE_DOWN
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.END_MOVE_LEFT
+        ));
+
+        tick(intervalTime);
+
+        service.addEvent(new Event(
+            new Creature(
+                new Location(0, 0),
+                10,
+                2,
+                1
+            ),
+            EventType.MOVEMENT,
+            MovementAction.END_MOVE_RIGHT
+        ));
+
+        tick(intervalTime);
+
+        service.stopLoop();
+
+        expect(movementServiceSpyUp).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyDown).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyLeft).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpyRight).toHaveBeenCalledTimes(1);
+    }));
 });

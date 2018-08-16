@@ -11,7 +11,7 @@ import {DebugService} from './debug.service';
 })
 export class EventQueueService {
     events: Event[];
-    loop: Number;
+    loop: number;
 
     // This will be the thing that determines the loops and when things get drawn etc
     constructor(
@@ -29,6 +29,10 @@ export class EventQueueService {
 
     addEvent(event: Event) {
         this.events.push(event);
+    }
+
+    stopLoop() {
+        clearInterval(this.loop);
     }
 
     private handleEvent(event: Event) {

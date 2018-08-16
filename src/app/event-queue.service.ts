@@ -1,9 +1,97 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
+import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
+import {Event} from './event';
+import {MovementService} from './creatures/movement.service';
+import {EventType} from './event-type.enum';
+import {MovementAction} from './movement-action.enum';
+import {DebugService} from './debug.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class EventQueueService {
+    events: Event[];
+    loop: number;
+
     // This will be the thing that determines the loops and when things get drawn etc
-    constructor() { }
+    constructor(
+        private canvasDrawer: CanvasDrawerService,
+        private debugService: DebugService,
+        private movementService: MovementService,
+    ) {
+        this.events = [];
+        this.movementService.setEventQueue(this);
+    }
+
+    init() {
+        this.startLoop();
+    }
+
+    addEvent(event: Event) {
+        this.events.push(event);
+    }
+
+    private handleEvent(event: Event) {
+
+        if (this.debugService.debugEnabled) {
+            console.log('Executing event: ', event.type, event.action);
+        }
+
+        switch (event.type) {
+            case EventType.MOVEMENT:
+                this.handleMovementEvent(event);
+                break;
+        }
+    }
+
+    private handleMovementEvent(event: Event) {
+        switch (event.action) {
+            case MovementAction.END_MOVE_UP:
+                this.movementService.stopUp(event.target);
+                break;
+            case MovementAction.END_MOVE_DOWN:
+                this.movementService.stopDown(event.target);
+                break;
+            case MovementAction.END_MOVE_LEFT:
+                this.movementService.stopLeft(event.target);
+                break;
+            case MovementAction.END_MOVE_RIGHT:
+                this.movementService.stopRight(event.target);
+                break;
+            case MovementAction.START_MOVE_UP:
+                this.movementService.startUp(event.target);
+                break;
+            case MovementAction.START_MOVE_DOWN:
+                this.movementService.startDown(event.target);
+                break;
+            case MovementAction.START_MOVE_LEFT:
+                this.movementService.startLeft(event.target);
+                break;
+            case MovementAction.START_MOVE_RIGHT:
+                this.movementService.startRight(event.target);
+                break;
+        }
+    }
+
+    private moveCreatures() {
+        this.movementService.moveCreatures();
+    }
+
+    private processEvents() {
+        while (this.events.length) {
+            this.handleEvent(this.events.shift());
+        }
+    }
+
+    private startLoop() {
+        this.loop = setInterval(() => {
+            this.processEvents();
+            this.moveCreatures();
+            this.canvasDrawer.draw();
+        }, 1000 / 60);
+
+        // setTimeout(() => {
+        //     clearInterval(this.loop);
+        // }, 1000);
+    }
 }

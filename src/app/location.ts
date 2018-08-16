@@ -8,4 +8,12 @@ export class Location {
     moveDown(speed: number) {
         this.y += speed;
     }
+
+    moveLeft(speed: number) {
+        this.x -= speed;
+    }
+
+    moveRight(speed: number) {
+        this.x += speed;
+    }
 }

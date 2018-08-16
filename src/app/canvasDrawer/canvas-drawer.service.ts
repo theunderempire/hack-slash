@@ -1,18 +1,17 @@
 import {Injectable} from '@angular/core';
-import {PlayerService} from '../creatures/player.service';
 import {MapService} from '../map.service';
+import {CreatureService} from '../creature.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class CanvasDrawerService {
-    private drawInterval: number;
     private canvas: HTMLCanvasElement;
     private ctx: CanvasRenderingContext2D;
 
     constructor(
         private mapService: MapService,
-        private playerService: PlayerService
+        private creatureService: CreatureService
     ) {}
 
     private clearCanvas() {
@@ -21,17 +20,21 @@ export class CanvasDrawerService {
         }
     }
 
-    private draw() {
+    private drawCreatures() {
+        const creatures = this.creatureService.getCreatures();
+
+        for (const creature of creatures) {
+            creature.draw(this.ctx);
+        }
+    }
+
+    draw() {
         this.ctx.canvas.width = window.innerWidth;
 
         if (this.ctx) {
             this.clearCanvas();
-            this.drawPlayer();
+            this.drawCreatures();
         }
-    }
-
-    private drawPlayer() {
-        this.playerService.player.draw(this.ctx);
     }
 
     getCanvasHeight() {
@@ -42,15 +45,5 @@ export class CanvasDrawerService {
         this.canvas = canvas;
         this.ctx = this.canvas.getContext('2d');
         this.mapService.setCanvas(canvas);
-    }
-
-    startDraw() {
-        this.drawInterval = setInterval(() => {
-            this.draw();
-        }, 1000 / 60);
-    }
-
-    stopDraw() {
-        clearInterval(this.drawInterval);
     }
 }

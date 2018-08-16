@@ -1,6 +1,8 @@
 import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@angular/core';
 import {InputService} from './input/input.service';
 import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
+import {EventQueueService} from './event-queue.service';
+import {CreatureService} from './creature.service';
 
 @Component({
     selector: 'app-root',
@@ -14,13 +16,15 @@ export class AppComponent implements AfterViewInit {
 
     constructor(
         private canvasDrawer: CanvasDrawerService,
+        private creatureService: CreatureService,
+        private eventQueue: EventQueueService,
         private inputService: InputService
     ) {}
 
-    // @HostListener('window:keyup', ['$event'])
-    // keyUp(event: KeyboardEvent) {
-    //     this.inputService.handleKeyUpEvent(event);
-    // }
+    @HostListener('window:keyup', ['$event'])
+    keyUp(event: KeyboardEvent) {
+        this.inputService.handleKeyUpEvent(event);
+    }
 
     @HostListener('window:keydown', ['$event'])
     keyDown(event: KeyboardEvent) {
@@ -29,6 +33,6 @@ export class AppComponent implements AfterViewInit {
 
     ngAfterViewInit() {
         this.canvasDrawer.setCanvas(this.displayCanvas.nativeElement);
-        this.canvasDrawer.startDraw();
+        this.eventQueue.init();
     }
 }

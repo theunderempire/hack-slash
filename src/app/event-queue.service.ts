@@ -11,7 +11,7 @@ import {DebugService} from './debug.service';
 })
 export class EventQueueService {
     events: Event[];
-    loop: number;
+    loop: Number;
 
     // This will be the thing that determines the loops and when things get drawn etc
     constructor(
@@ -84,7 +84,7 @@ export class EventQueueService {
     }
 
     private startLoop() {
-        this.loop = setInterval(() => {
+        this.loop = window.setInterval(() => {
             this.processEvents();
             this.moveCreatures();
             this.canvasDrawer.draw();

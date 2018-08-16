@@ -36,6 +36,7 @@ export class InputService {
                 playerEvent = new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_RIGHT);
                 break;
             default:
+                playerEvent = new Event(player, EventType.NONE, MovementAction.NONE);
                 break;
         }
 
@@ -60,6 +61,7 @@ export class InputService {
                 playerEvent = new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_RIGHT);
                 break;
             default:
+                playerEvent = new Event(player, EventType.NONE, MovementAction.NONE);
                 break;
         }
 

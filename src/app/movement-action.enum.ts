@@ -1,4 +1,5 @@
 export enum MovementAction {
+    NONE = 'None',
     END_MOVE_UP = 'End Move Up',
     END_MOVE_DOWN = 'End Move Down',
     END_MOVE_LEFT = 'End Move Left',

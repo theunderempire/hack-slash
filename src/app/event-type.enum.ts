@@ -1,3 +1,4 @@
 export enum EventType {
-    MOVEMENT = 'Movement'
+    MOVEMENT = 'Movement',
+    NONE = 'None'
 }

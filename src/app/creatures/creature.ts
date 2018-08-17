@@ -1,10 +1,13 @@
 import {Location} from '../location';
+import Vector from '../import/vector';
+
 
 export class Creature {
     private isMoving: {};
 
     constructor(
         private location: Location,
+        private facing: Vector,
         private size: number,
         private speed: number,
         private id: number
@@ -16,6 +19,16 @@ export class Creature {
             Right: false
         };
     }
+
+    // private getFacingAngle() {
+    //     let angle = this.facing.angleFrom(new Vector(0, 1));
+    //
+    //     while (angle > 2 ) {
+    //         angle -= 2;
+    //     }
+    //
+    //     return angle;
+    // }
 
     private move(direction: string, dist?: number) {
 
@@ -34,9 +47,52 @@ export class Creature {
         this.isMoving[direction] = false;
     }
 
+    private stroke(ctx: CanvasRenderingContext2D) {
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#666666';
+        ctx.stroke();
+    }
+
+    // From https://stackoverflow.com/questions/2259476/rotating-a-point-about-another-point-2d
+    private rotatePoint(pivotPoint: Location, pointToRotate: Location, angle: number) {
+        const s = Math.sin(angle);
+        const c = Math.cos(angle);
+
+        // translate point back to origin:
+        pointToRotate.x -= pivotPoint.x;
+        pointToRotate.y -= pivotPoint.y;
+
+        // rotate point
+        const xNew = pointToRotate.x * c - pointToRotate.y * s;
+        const yNew = pointToRotate.x * s + pointToRotate.y * c;
+
+        // translate point back:
+        pointToRotate.x = xNew + pivotPoint.x;
+        pointToRotate.y = yNew + pivotPoint.y;
+
+        return pointToRotate;
+    }
+
     draw(ctx: CanvasRenderingContext2D) {
-        ctx.rect(this.location.x, this.location.y, this.size, this.size);
-        ctx.fill();
+        const sqrt = Math.sqrt(this.size * this.size);
+        const midpoint = (sqrt / 2);
+        const centerPoint = new Location(this.location.x + (this.size / 2), this.location.y + (this.size / 2));
+
+        const facingAngle = new Vector(this.facing.x, this.facing.y).angleFrom(new Vector(0, 1));
+
+        let point1 = new Location(this.location.x, this.location.y);
+        point1 = this.rotatePoint(centerPoint, point1, facingAngle);
+        let point2 = new Location(this.location.x + this.size, this.location.y);
+        point2 = this.rotatePoint(centerPoint, point2, facingAngle);
+        let point3 = new Location(this.location.x + midpoint, this.location.y + midpoint);
+        point3 = this.rotatePoint(centerPoint, point3, facingAngle);
+
+        ctx.beginPath();
+        ctx.moveTo(point1.x, point1.y);
+        ctx.lineTo(point2.x, point2.y);
+        ctx.lineTo(point3.x, point3.y);
+        ctx.closePath();
+        this.stroke(ctx);
     }
 
     getLocation() {

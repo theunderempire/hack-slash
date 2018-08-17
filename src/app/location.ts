@@ -1,3 +1,6 @@
+/**
+ * Top-left corner of a creature
+ */
 export class Location {
     constructor(public x: number, public y: number) {}
 

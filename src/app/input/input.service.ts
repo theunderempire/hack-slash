@@ -22,7 +22,9 @@ export class InputService {
         let playerEvent;
         const player = this.creatureService.getPlayer();
 
-        switch (event.keyCode) {
+        console.log(event);
+
+        switch (event.code) {
             case KeyCodes.MOVE_UP:
                 playerEvent = new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_UP);
                 break;
@@ -47,7 +49,7 @@ export class InputService {
         let playerEvent;
         const player = this.creatureService.getPlayer();
 
-        switch (event.keyCode) {
+        switch (event.code) {
             case KeyCodes.MOVE_UP:
                 playerEvent = new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_UP);
                 break;

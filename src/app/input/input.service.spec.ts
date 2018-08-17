@@ -1,15 +1,104 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { InputService } from './input.service';
+import {EventQueueService} from '../event-queue.service';
+import {EventType} from '../event-type.enum';
+import {MovementAction} from '../movement-action.enum';
+import {Event} from '../event';
+import {Creature} from '../creatures/creature';
+import {Location} from '../location';
 
 describe('InputService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [InputService]
-    });
-  });
+    let player;
+    let service;
 
-  it('should be created', inject([InputService], (service: InputService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [InputService]
+        });
+
+        player = new Creature(new Location(10, 10), 10, 2, 1);
+    });
+
+    beforeEach(inject([InputService], (ss) => {
+        service = ss;
+    }));
+
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+    });
+
+    it('should correctly handle key down events', () => {
+        const eventSpy = spyOn(TestBed.get(EventQueueService), 'addEvent');
+
+        const keyEventUp = new KeyboardEvent('testevent', {
+            code: 'KeyW'
+        });
+
+        const keyEventDown = new KeyboardEvent('testevent', {
+            code: 'KeyS'
+        });
+
+        const keyEventLeft = new KeyboardEvent('testevent', {
+            code: 'KeyA'
+        });
+
+        const keyEventRight = new KeyboardEvent('testevent', {
+            code: 'KeyD'
+        });
+
+        const keyEventNone = new KeyboardEvent('testevent', {
+            code: 'KeyX'
+        });
+
+        service.handleKeyDownEvent(keyEventUp);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_UP));
+        service.handleKeyDownEvent(keyEventDown);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_DOWN));
+        service.handleKeyDownEvent(keyEventLeft);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_LEFT));
+        service.handleKeyDownEvent(keyEventRight);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_RIGHT));
+        service.handleKeyDownEvent(keyEventNone);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.NONE, MovementAction.NONE));
+
+        expect(eventSpy).toHaveBeenCalledTimes(5);
+    });
+
+    it('should correctly handle key up events', () => {
+        const eventSpy = spyOn(TestBed.get(EventQueueService), 'addEvent');
+
+        const keyEventUp = new KeyboardEvent('testevent', {
+            code: 'KeyW'
+        });
+
+        const keyEventDown = new KeyboardEvent('testevent', {
+            code: 'KeyS'
+        });
+
+        const keyEventLeft = new KeyboardEvent('testevent', {
+            code: 'KeyA'
+        });
+
+        const keyEventRight = new KeyboardEvent('testevent', {
+            code: 'KeyD'
+        });
+
+        const keyEventNone = new KeyboardEvent('testevent', {
+            code: 'KeyX'
+        });
+
+        service.handleKeyUpEvent(keyEventUp);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_UP));
+        service.handleKeyUpEvent(keyEventDown);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_DOWN));
+        service.handleKeyUpEvent(keyEventLeft);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_LEFT));
+        service.handleKeyUpEvent(keyEventRight);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_RIGHT));
+        service.handleKeyUpEvent(keyEventNone);
+        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.NONE, MovementAction.NONE));
+
+        expect(eventSpy).toHaveBeenCalledTimes(5);
+    });
 });

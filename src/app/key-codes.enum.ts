@@ -1,6 +1,6 @@
 export enum KeyCodes {
-    MOVE_UP = 87,
-    MOVE_DOWN = 83,
-    MOVE_LEFT = 65,
-    MOVE_RIGHT = 68
+    MOVE_UP = 'KeyW',
+    MOVE_DOWN = 'KeyS',
+    MOVE_LEFT = 'KeyA',
+    MOVE_RIGHT = 'KeyD'
 }

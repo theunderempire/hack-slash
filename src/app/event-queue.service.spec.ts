@@ -9,7 +9,7 @@ import {EventType} from './event-type.enum';
 import {MovementAction} from './movement-action.enum';
 import {MovementService} from './creatures/movement.service';
 
-fdescribe('EventQueueService', () => {
+describe('EventQueueService', () => {
     let service;
 
     beforeEach(() => {

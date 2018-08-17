@@ -6,7 +6,8 @@
     "types": [
       "jasmine",
       "node"
-    ]
+    ],
+    "sourceMap": false
   },
   "files": [
     "test.ts",

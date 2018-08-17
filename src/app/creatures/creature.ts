@@ -1,7 +1,7 @@
 import {Location} from '../location';
 
 export class Creature {
-    private readonly isMoving: {};
+    private isMoving: {};
 
     constructor(
         private location: Location,
@@ -18,12 +18,20 @@ export class Creature {
     }
 
     private move(direction: string, dist?: number) {
+
         if (this.isMoving[direction]) {
             const moveSpeed = dist ? dist : this.speed;
 
             this.location['move' + direction](moveSpeed);
-            this.isMoving[direction] = true;
         }
+    }
+
+    private startMoving(direction) {
+        this.isMoving[direction] = true;
+    }
+
+    private stopMoving(direction: string) {
+        this.isMoving[direction] = false;
     }
 
     draw(ctx: CanvasRenderingContext2D) {
@@ -56,7 +64,7 @@ export class Creature {
     }
 
     moveRight(dist?: number) {
-        this.move('Right');
+        this.move('Right', dist);
     }
 
     moveUp(dist?: number) {
@@ -93,13 +101,5 @@ export class Creature {
 
     stopUp() {
         this.stopMoving('Up');
-    }
-
-    private startMoving(direction) {
-        this.isMoving[direction] = true;
-    }
-
-    private stopMoving(direction: string) {
-        this.isMoving[direction] = false;
     }
 }

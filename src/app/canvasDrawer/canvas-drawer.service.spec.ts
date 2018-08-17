@@ -1,15 +1,71 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CanvasDrawerService } from './canvas-drawer.service';
+import {CreatureService} from '../creature.service';
+import {Creature} from '../creatures/creature';
+import {Location} from '../location';
 
 describe('CanvasDrawerService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [CanvasDrawerService]
-    });
-  });
+    let service;
+    let canvas;
+    let ctx;
 
-  it('should be created', inject([CanvasDrawerService], (service: CanvasDrawerService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                CanvasDrawerService,
+                {provide: CreatureService, useValue: {getCreatures: function() {}}}
+            ]
+        });
+
+        canvas = document.createElement('canvas');
+        ctx = canvas.getContext('2d');
+        ctx.canvas.height = 100;
+        ctx.canvas.width = 150;
+    });
+
+    beforeEach(inject([CanvasDrawerService], (ss) => {
+        service = ss;
+        service.setCanvas(canvas);
+    }));
+
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+    });
+
+    it('should get canvas height', () => {
+        expect(service.getCanvasHeight()).toEqual(100);
+    });
+
+    it('should clear canvas then draw creatures', () => {
+        // const windowSpy = spyOn(window, 'innerWidth').and.returnValue(150);
+        const clearCtxSpy = spyOn(ctx, 'clearRect');
+
+        service.draw();
+
+        expect(clearCtxSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should clear canvas then draw creatures', () => {
+        service.setCanvas({getContext: function () { return null; }});
+        service.draw();
+    });
+
+    it('should draw creature', () => {
+        const player = new Creature(new Location(10, 10), 10, 2, 1);
+        const creature = new Creature(new Location(50, 50), 20, 1, 2);
+
+        const getCreaturesSpy = spyOn(TestBed.get(CreatureService), 'getCreatures').and.returnValue([
+            player,
+            creature
+        ]);
+        const playerDrawSpy = spyOn(player, 'draw');
+        const creatureDrawSpy = spyOn(creature, 'draw');
+
+        service.draw();
+
+        expect(getCreaturesSpy).toHaveBeenCalledTimes(1);
+        expect(playerDrawSpy).toHaveBeenCalledTimes(1);
+        expect(creatureDrawSpy).toHaveBeenCalledTimes(1);
+    });
 });

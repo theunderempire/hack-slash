@@ -1,15 +1,44 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CreatureService } from './creature.service';
+import {Creature} from './creatures/creature';
+import {Location} from './location';
 
 describe('CreatureService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [CreatureService]
-    });
-  });
+    let service;
 
-  it('should be created', inject([CreatureService], (service: CreatureService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [CreatureService]
+        });
+    });
+
+    beforeEach(inject([CreatureService], (ss) => {
+        service = ss;
+    }));
+
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+        expect(service.getPlayer()).toEqual(new Creature(new Location(10, 10,), 10, 2, 1));
+    });
+
+    it('should add creature to queue and get creatures', () => {
+        const creature = new Creature(new Location(0, 0), 50, .5, 2);
+        let creatureList = service.getCreatures();
+
+        expect(creatureList.length).toBe(1);
+
+        service.addCreature(creature);
+        creatureList = service.getCreatures();
+
+        expect(creatureList.length).toBe(2);
+    });
+
+    it('should set player', () => {
+        const player = new Creature(new Location(0, 0), 50, .5, 2);
+
+        service.setPlayer(player);
+
+        expect(service.getPlayer()).toBe(player);
+    });
 });

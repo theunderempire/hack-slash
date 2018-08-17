@@ -3,13 +3,27 @@ import { TestBed, inject } from '@angular/core/testing';
 import { MapService } from './map.service';
 
 describe('MapService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [MapService]
-    });
-  });
+    let service;
 
-  it('should be created', inject([MapService], (service: MapService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [MapService]
+        });
+    });
+
+    beforeEach(inject([MapService], (ss) => {
+        service = ss;
+    }));
+
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+    });
+
+    it('should set canvas', () => {
+        const canvas = document.createElement('canvas');
+
+        service.setCanvas(canvas);
+
+        expect(service.canvas).toBe(canvas);
+    });
 });

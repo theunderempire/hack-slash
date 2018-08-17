@@ -36,21 +36,17 @@ export class MovementService {
         }
     }
 
-    moveCreatures() {
-        const creatures = this.creatureService.getCreatures();
+    private moveUp(creature: Creature) {
+        const distFromTopEdge = creature.getLocation().y;
 
-        for (const creature of creatures) {
-            this.moveCreature(creature);
-        }
-    }
-
-    moveUp(creature: Creature) {
         if (creature.getLocation().y - creature.getSpeed() >= 0) {
             creature.moveUp();
+        } else if (distFromTopEdge > 0) {
+            creature.moveUp(distFromTopEdge);
         }
     }
 
-    moveDown(creature: Creature) {
+    private moveDown(creature: Creature) {
         const canvasHeight = this.mapService.canvas.height;
         const creatureSize = creature.getSize();
         const creatureLocation = creature.getLocation();
@@ -63,13 +59,17 @@ export class MovementService {
         }
     }
 
-    moveLeft(creature: Creature) {
+    private moveLeft(creature: Creature) {
+        const distFromLeftEdge = creature.getLocation().x;
+
         if (creature.getLocation().x - creature.getSpeed() >= 0) {
             creature.moveLeft();
+        } else if (distFromLeftEdge > 0) {
+            creature.moveLeft(distFromLeftEdge);
         }
     }
 
-    moveRight(creature: Creature) {
+    private moveRight(creature: Creature) {
         const canvasWidth = this.mapService.canvas.width;
         const creatureSize = creature.getSize();
         const creatureLocation = creature.getLocation();
@@ -79,6 +79,14 @@ export class MovementService {
             creature.moveRight();
         } else if (distFromRightEdge > 0) {
             creature.moveRight(distFromRightEdge);
+        }
+    }
+
+    moveCreatures() {
+        const creatures = this.creatureService.getCreatures();
+
+        for (const creature of creatures) {
+            this.moveCreature(creature);
         }
     }
 

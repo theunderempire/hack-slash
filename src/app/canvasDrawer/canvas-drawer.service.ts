@@ -15,25 +15,26 @@ export class CanvasDrawerService {
     ) {}
 
     private clearCanvas() {
-        if (this.ctx) {
-            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        }
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 
     private drawCreatures() {
         const creatures = this.creatureService.getCreatures();
 
-        for (const creature of creatures) {
-            creature.draw(this.ctx);
+        if (creatures) {
+            for (const creature of creatures) {
+                creature.draw(this.ctx);
+            }
         }
     }
 
     draw() {
-        this.ctx.canvas.width = window.innerWidth;
-
         if (this.ctx) {
+            this.ctx.canvas.width = window.innerWidth;
             this.clearCanvas();
             this.drawCreatures();
+        } else {
+            console.error('err: no canvas to draw to');
         }
     }
 

@@ -1,10 +1,10 @@
 import {Creature} from './creature';
 import {Location} from '../location';
 import {noop} from 'rxjs';
-import {fakeAsync, tick} from '@angular/core/testing';
+
 let creature;
 
-fdescribe('Creature', () => {
+describe('Creature', () => {
     beforeEach(function () {
         creature = new Creature(
             new Location(10, 10),

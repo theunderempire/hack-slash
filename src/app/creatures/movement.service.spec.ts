@@ -1,15 +1,82 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { MovementService } from './movement.service';
+import {Creature} from './creature';
+import {Location} from '../location';
+import {MapService} from '../map.service';
+import {CreatureService} from '../creature.service';
 
 describe('MovementService', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [MovementService]
-    });
-  });
+    let creature;
+    let service;
 
-  it('should be created', inject([MovementService], (service: MovementService) => {
-    expect(service).toBeTruthy();
-  }));
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                MovementService,
+                {provide: MapService, useValue: {canvas: {height: 100, width: 100}}}
+            ]
+        });
+
+        creature = new Creature(new Location(10, 10), 10, 1, 1);
+    });
+
+    beforeEach(inject([MovementService], (ss) => {
+        service = ss;
+    }));
+
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+    });
+
+    it('should move full speed correctly', () => {
+        const creatureService = TestBed.get(CreatureService);
+        const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([creature]);
+
+        service.startUp(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().y).toBe(9);
+        service.stopUp(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().y).toBe(9);
+
+        service.startDown(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().y).toBe(10);
+        service.stopDown(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().y).toBe(10);
+
+        service.startLeft(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().x).toBe(9);
+        service.stopLeft(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().x).toBe(9);
+
+        service.startRight(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().x).toBe(10);
+        service.stopRight(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().x).toBe(10);
+
+        expect(getCreaturesSpy).toHaveBeenCalledTimes(8);
+    });
+
+    it('should move as far as possible', () => {
+        creature = new Creature(new Location(89, 89), 10, 1, 1);
+        const creatureService = TestBed.get(CreatureService);
+        const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([creature]);
+
+        service.startDown(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().y).toBe(90);
+        service.stopDown(creature);
+
+        service.startRight(creature);
+        service.moveCreatures();
+        expect(creature.getLocation().x).toBe(90);
+        service.stopRight(creature);
+    });
 });

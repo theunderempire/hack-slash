@@ -1,7 +1,7 @@
 import {Creature} from './creature';
 import {Location} from '../location';
 import {noop} from 'rxjs';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
 
 let creature;
 
@@ -21,20 +21,24 @@ describe('Creature', () => {
     });
 
     it('should draw itself', () => {
-        const ctx = {rect: noop, fill: noop, stroke: noop};
-        const canvasDrawSpy = spyOn(ctx, 'rect');
+        const ctx = {rect: noop, fill: noop, stroke: noop, beginPath: noop, moveTo: noop, lineTo: noop};
+        const canvasBeginPathSpy = spyOn(ctx, 'beginPath');
         const canvasFillSpy = spyOn(ctx, 'stroke');
+        const canvasLineToSpy = spyOn(ctx, 'lineTo');
+        const canvasMoveToSpy = spyOn(ctx, 'moveTo');
 
         creature.draw(ctx);
 
-        expect(canvasDrawSpy).toHaveBeenCalledTimes(1);
-        expect(canvasFillSpy).toHaveBeenCalledTimes(1);
+        expect(canvasBeginPathSpy).toHaveBeenCalledTimes(2);
+        expect(canvasFillSpy).toHaveBeenCalledTimes(2);
+        expect(canvasLineToSpy).toHaveBeenCalledTimes(4);
+        expect(canvasMoveToSpy).toHaveBeenCalledTimes(2);
     });
 
     it('should get all values correctly', () => {
         expect(creature.getLocation()).toEqual(new Location(10, 10));
         expect(creature.getMovementDirections()).toEqual({Up: false, Down: false, Left: false, Right: false});
-        expect(creature.getSize()).toEqual(10);
+        expect(creature.getHalfSize()).toEqual(5);
         expect(creature.getSpeed()).toEqual(2);
     });
 

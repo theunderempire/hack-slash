@@ -1,5 +1,5 @@
 import {Location} from '../location';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
 
 
 export class Creature {
@@ -63,7 +63,7 @@ export class Creature {
         return pointToRotate;
     }
 
-    draw(ctx: CanvasRenderingContext2D) {
+    draw(ctx: CanvasRenderingContext2D): void {
         const halfSize = this.getHalfSize();
         const facingAngle = this.facing.horizontalAngle();
 

@@ -5,7 +5,7 @@ import {Creature} from './creature';
 import {Location} from '../location';
 import {MapService} from '../map.service';
 import {CreatureService} from '../creature.service';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
 
 describe('MovementService', () => {
     let creature;

@@ -4,7 +4,7 @@ import {Creature} from './creature';
 import {EventQueueService} from '../event-queue.service';
 import {CreatureService} from '../creature.service';
 import {Direction} from '../direction.enum';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
 import {Location} from '../location';
 
 @Injectable({

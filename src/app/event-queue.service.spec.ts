@@ -5,10 +5,10 @@ import {Creature} from './creatures/creature';
 import {Event} from './event';
 import {EventQueueService} from './event-queue.service';
 import {Location} from './location';
-import {EventType} from './event-type.enum';
 import {MovementAction} from './movement-action.enum';
 import {MovementService} from './creatures/movement.service';
-import {Vector} from './import/vector';
+import {Vector} from '../import/vector';
+import {MovementEvent} from './movement-event';
 
 describe('EventQueueService', () => {
     let service;
@@ -47,7 +47,7 @@ describe('EventQueueService', () => {
     it('should add an event', fakeAsync(() => {
         const movementServiceSpy = spyOn(TestBed.get(MovementService), 'moveCreatures');
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -55,7 +55,6 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.NONE,
             MovementAction.NONE
         ));
 
@@ -78,7 +77,7 @@ describe('EventQueueService', () => {
         const movementServiceSpyRight = spyOn(movementService, 'startRight');
 
         service.init();
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -86,13 +85,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.START_MOVE_UP
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -100,13 +98,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.START_MOVE_DOWN
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -114,13 +111,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.START_MOVE_LEFT
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -128,7 +124,6 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.START_MOVE_RIGHT
         ));
 
@@ -151,7 +146,7 @@ describe('EventQueueService', () => {
         const movementServiceSpyRight = spyOn(movementService, 'stopRight');
 
         service.init();
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -159,13 +154,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.END_MOVE_UP
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -173,13 +167,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.END_MOVE_DOWN
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -187,13 +180,12 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.END_MOVE_LEFT
         ));
 
         tick(intervalTime);
 
-        service.addEvent(new Event(
+        service.addEvent(new MovementEvent(
             new Creature(
                 new Location(0, 0),
                 new Vector(0, 1),
@@ -201,7 +193,6 @@ describe('EventQueueService', () => {
                 2,
                 1
             ),
-            EventType.MOVEMENT,
             MovementAction.END_MOVE_RIGHT
         ));
 

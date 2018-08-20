@@ -4,7 +4,7 @@ import { CanvasDrawerService } from './canvas-drawer.service';
 import {CreatureService} from '../creature.service';
 import {Creature} from '../creatures/creature';
 import {Location} from '../location';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
 
 describe('CanvasDrawerService', () => {
     let service;

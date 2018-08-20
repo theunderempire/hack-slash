@@ -2,12 +2,11 @@ import { TestBed, inject } from '@angular/core/testing';
 
 import {Creature} from '../creatures/creature';
 import {InputService} from './input.service';
-import {Event} from '../event';
 import {EventQueueService} from '../event-queue.service';
-import {EventType} from '../event-type.enum';
 import {Location} from '../location';
 import {MovementAction} from '../movement-action.enum';
-import {Vector} from '../import/vector';
+import {Vector} from '../../import/vector';
+import {MovementEvent} from '../movement-event';
 
 describe('InputService', () => {
     let player;
@@ -53,15 +52,15 @@ describe('InputService', () => {
         });
 
         service.handleKeyDownEvent(keyEventUp);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_UP));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_UP));
         service.handleKeyDownEvent(keyEventDown);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_DOWN));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_DOWN));
         service.handleKeyDownEvent(keyEventLeft);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_LEFT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_LEFT));
         service.handleKeyDownEvent(keyEventRight);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.START_MOVE_RIGHT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_RIGHT));
         service.handleKeyDownEvent(keyEventNone);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.NONE, MovementAction.NONE));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.NONE));
 
         expect(eventSpy).toHaveBeenCalledTimes(5);
     });
@@ -90,15 +89,15 @@ describe('InputService', () => {
         });
 
         service.handleKeyUpEvent(keyEventUp);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_UP));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_UP));
         service.handleKeyUpEvent(keyEventDown);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_DOWN));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_DOWN));
         service.handleKeyUpEvent(keyEventLeft);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_LEFT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_LEFT));
         service.handleKeyUpEvent(keyEventRight);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.MOVEMENT, MovementAction.END_MOVE_RIGHT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_RIGHT));
         service.handleKeyUpEvent(keyEventNone);
-        expect(eventSpy).toHaveBeenCalledWith(new Event(player, EventType.NONE, MovementAction.NONE));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.NONE));
 
         expect(eventSpy).toHaveBeenCalledTimes(5);
     });

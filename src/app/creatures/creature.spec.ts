@@ -1,7 +1,7 @@
 import {Creature} from './creature';
-import {Location} from '../location';
+import {Location} from '../map/location';
 import {noop} from 'rxjs';
-import {Vector} from '../../import/vector';
+import {Vector} from '../../import/vector/vector';
 
 let creature;
 

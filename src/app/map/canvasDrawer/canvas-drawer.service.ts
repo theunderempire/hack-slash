@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {MapService} from '../map.service';
-import {CreatureService} from '../creature.service';
+import {CreatureService} from '../../creatures/creature.service';
 
 @Injectable({
     providedIn: 'root'

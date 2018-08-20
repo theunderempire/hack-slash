@@ -1,8 +1,8 @@
 import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@angular/core';
 import {InputService} from './input/input.service';
-import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
-import {EventQueueService} from './event-queue.service';
-import {CreatureService} from './creature.service';
+import {CanvasDrawerService} from './map/canvasDrawer/canvas-drawer.service';
+import {EventQueueService} from './events/event-queue/event-queue.service';
+import {CreatureService} from './creatures/creature.service';
 
 @Component({
     selector: 'app-root',

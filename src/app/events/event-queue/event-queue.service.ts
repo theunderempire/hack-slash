@@ -1,11 +1,11 @@
 import {Injectable} from '@angular/core';
-import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
-import {Event} from './event';
-import {MovementService} from './creatures/movement.service';
-import {MovementAction} from './movement-action.enum';
-import {DebugService} from './debug.service';
-import {MovementEvent} from './movement-event';
-import {MousePositionUpdateEvent} from './mouse-position-update-event';
+import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
+import {Event} from '../events/event';
+import {MovementService} from '../../creatures/movement.service';
+import {MovementAction} from '../events/movement-action.enum';
+import {DebugService} from '../../debug.service';
+import {MovementEvent} from '../events/movement-event';
+import {MousePositionUpdateEvent} from '../events/mouse-position-update-event';
 
 @Injectable({
     providedIn: 'root'

@@ -1,5 +1,5 @@
-import {Location} from '../location';
-import {Vector} from '../../import/vector';
+import {Location} from '../map/location';
+import {Vector} from '../../import/vector/vector';
 
 
 export class Creature {

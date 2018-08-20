@@ -1,9 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CreatureService } from './creature.service';
-import {Creature} from './creatures/creature';
-import {Location} from './location';
-import {Vector} from '../import/vector';
+import {Creature} from './creature';
+import {Location} from '../map/location';
+import {Vector} from '../../import/vector/vector';
 
 describe('CreatureService', () => {
     let service;

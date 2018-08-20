@@ -1,11 +1,11 @@
 import {Injectable} from '@angular/core';
-import {KeyCodes} from '../key-codes.enum';
-import {CreatureService} from '../creature.service';
-import {EventQueueService} from '../event-queue.service';
-import {MovementAction} from '../movement-action.enum';
-import {MovementEvent} from '../movement-event';
-import {MousePositionUpdateEvent} from '../mouse-position-update-event';
-import {Location} from '../location';
+import {KeyCodes} from './key-codes.enum';
+import {CreatureService} from '../creatures/creature.service';
+import {EventQueueService} from '../events/event-queue/event-queue.service';
+import {MovementAction} from '../events/events/movement-action.enum';
+import {MovementEvent} from '../events/events/movement-event';
+import {MousePositionUpdateEvent} from '../events/events/mouse-position-update-event';
+import {Location} from '../map/location';
 
 @Injectable({
     providedIn: 'root'

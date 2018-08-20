@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import {MapService} from '../map.service';
+import {MapService} from '../map/map.service';
 import {Creature} from './creature';
-import {EventQueueService} from '../event-queue.service';
-import {CreatureService} from '../creature.service';
-import {Direction} from '../direction.enum';
-import {Vector} from '../../import/vector';
-import {Location} from '../location';
+import {EventQueueService} from '../events/event-queue/event-queue.service';
+import {CreatureService} from './creature.service';
+import {Direction} from '../map/direction.enum';
+import {Vector} from '../../import/vector/vector';
+import {Location} from '../map/location';
 
 @Injectable({
     providedIn: 'root'

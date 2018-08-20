@@ -1,8 +1,8 @@
 import { TestBed, async } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import {InputService} from './input/input.service';
-import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
-import {EventQueueService} from './event-queue.service';
+import {CanvasDrawerService} from './map/canvasDrawer/canvas-drawer.service';
+import {EventQueueService} from './events/event-queue/event-queue.service';
 describe('AppComponent', () => {
     beforeEach(async(() => {
         TestBed.configureTestingModule({

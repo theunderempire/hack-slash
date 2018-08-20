@@ -13,8 +13,8 @@ export class CreatureService {
     constructor() {
         this.creatureQueue = [];
         this.player = new Creature(
-            new Location(10, 10),
-            new Vector(0, 1).unitVector,
+            new Location(100, 100),
+            new Vector(1, 1).normalize(),
             15,
             2,
             1

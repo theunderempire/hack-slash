@@ -7,6 +7,6 @@ export class DebugService {
     debugEnabled: boolean;
 
     constructor() {
-        this.debugEnabled = true;
+        this.debugEnabled = false;
     }
 }

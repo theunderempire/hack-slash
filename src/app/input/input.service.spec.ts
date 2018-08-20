@@ -1,12 +1,12 @@
 import { TestBed, inject } from '@angular/core/testing';
 
-import { InputService } from './input.service';
+import {Creature} from '../creatures/creature';
+import {InputService} from './input.service';
+import {Event} from '../event';
 import {EventQueueService} from '../event-queue.service';
 import {EventType} from '../event-type.enum';
-import {MovementAction} from '../movement-action.enum';
-import {Event} from '../event';
-import {Creature} from '../creatures/creature';
 import {Location} from '../location';
+import {MovementAction} from '../movement-action.enum';
 import {Vector} from '../import/vector';
 
 describe('InputService', () => {

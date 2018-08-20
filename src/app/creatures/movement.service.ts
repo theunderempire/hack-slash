@@ -4,17 +4,23 @@ import {Creature} from './creature';
 import {EventQueueService} from '../event-queue.service';
 import {CreatureService} from '../creature.service';
 import {Direction} from '../direction.enum';
+import {Vector} from '../import/vector';
+import {Location} from '../location';
 
 @Injectable({
     providedIn: 'root'
 })
 export class MovementService {
     private eventQueue: EventQueueService;
+    private mousePosition: Location;
 
     constructor(
         private creatureService: CreatureService,
         private mapService: MapService
-    ) {}
+    ) {
+        this.mousePosition = new Location(100, 100);
+    }
+
 
     private moveCreature(creature: Creature) {
         const directions = creature.getMovementDirections();
@@ -89,6 +95,7 @@ export class MovementService {
 
         for (const creature of creatures) {
             this.moveCreature(creature);
+            this.updateCreatureFacing(creature);
         }
     }
 
@@ -126,5 +133,17 @@ export class MovementService {
 
     stopRight(creature: Creature) {
         creature.stopRight();
+    }
+
+    updateMousePosition(position: Location) {
+        this.mousePosition = position;
+    }
+
+    updateCreatureFacing(creature: Creature) {
+        const creatureLocation = creature.getLocation();
+        creature.setFacing(new Vector(
+            this.mousePosition.x - creatureLocation.x,
+            this.mousePosition.y - creatureLocation.y
+        ));
     }
 }

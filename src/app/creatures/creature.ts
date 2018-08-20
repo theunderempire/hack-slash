@@ -20,16 +20,6 @@ export class Creature {
         };
     }
 
-    // private getFacingAngle() {
-    //     let angle = this.facing.angleFrom(new Vector(0, 1));
-    //
-    //     while (angle > 2 ) {
-    //         angle -= 2;
-    //     }
-    //
-    //     return angle;
-    // }
-
     private move(direction: string, dist?: number) {
 
         if (this.isMoving[direction]) {
@@ -47,9 +37,9 @@ export class Creature {
         this.isMoving[direction] = false;
     }
 
-    private stroke(ctx: CanvasRenderingContext2D) {
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = '#666666';
+    private stroke(ctx: CanvasRenderingContext2D, width, color) {
+        ctx.lineWidth = width;
+        ctx.strokeStyle = color;
         ctx.stroke();
     }
 
@@ -75,28 +65,28 @@ export class Creature {
 
     draw(ctx: CanvasRenderingContext2D) {
         const halfSize = this.getHalfSize();
+        const facingAngle = this.facing.horizontalAngle();
 
-        ctx.rect(this.location.x - halfSize, this.location.y - halfSize, this.size, this.size);
-        ctx.stroke();
-        // const sqrt = Math.sqrt(this.size * this.size);
-        // const midpoint = (sqrt / 2);
-        // const centerPoint = new Location(this.location.x + (this.size / 2), this.location.y + (this.size / 2));
-        //
-        // const facingAngle = new Vector(this.facing.x, this.facing.y).angleFrom(new Vector(0, 1));
-        //
-        // let point1 = new Location(this.location.x, this.location.y);
-        // point1 = this.rotatePoint(centerPoint, point1, facingAngle);
-        // let point2 = new Location(this.location.x + this.size, this.location.y);
-        // point2 = this.rotatePoint(centerPoint, point2, facingAngle);
-        // let point3 = new Location(this.location.x + midpoint, this.location.y + midpoint);
-        // point3 = this.rotatePoint(centerPoint, point3, facingAngle);
-        //
-        // ctx.beginPath();
-        // ctx.moveTo(point1.x, point1.y);
-        // ctx.lineTo(point2.x, point2.y);
-        // ctx.lineTo(point3.x, point3.y);
-        // ctx.closePath();
-        // this.stroke(ctx);
+        let point1 = new Location(this.location.x + halfSize, this.location.y - halfSize);
+        point1 = this.rotatePoint(this.location, point1, facingAngle);
+        let point2 = new Location(this.location.x + halfSize, this.location.y + halfSize);
+        point2 = this.rotatePoint(this.location, point2, facingAngle);
+        let point3 = new Location(this.location.x - halfSize, this.location.y + halfSize);
+        point3 = this.rotatePoint(this.location, point3, facingAngle);
+        let point4 = new Location(this.location.x - halfSize, this.location.y - halfSize);
+        point4 = this.rotatePoint(this.location, point4, facingAngle);
+
+        ctx.beginPath();
+        ctx.moveTo(point1.x, point1.y);
+        ctx.lineTo(point2.x, point2.y);
+        this.stroke(ctx, 1, '#F00');
+
+        ctx.beginPath();
+        ctx.moveTo(point2.x, point2.y);
+        ctx.lineTo(point3.x, point3.y);
+        ctx.lineTo(point4.x, point4.y);
+        ctx.lineTo(point1.x, point1.y);
+        this.stroke(ctx, 1, '#000');
     }
 
     getHalfSize() {
@@ -109,10 +99,6 @@ export class Creature {
 
     getMovementDirections() {
         return this.isMoving;
-    }
-
-    getSize() {
-        return this.size;
     }
 
     getSpeed() {
@@ -133,6 +119,10 @@ export class Creature {
 
     moveUp(dist?: number) {
         this.move('Up', dist);
+    }
+
+    setFacing(facing: Vector) {
+        this.facing = facing;
     }
 
     startUp() {

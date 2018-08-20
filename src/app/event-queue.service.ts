@@ -2,9 +2,10 @@ import {Injectable} from '@angular/core';
 import {CanvasDrawerService} from './canvasDrawer/canvas-drawer.service';
 import {Event} from './event';
 import {MovementService} from './creatures/movement.service';
-import {EventType} from './event-type.enum';
 import {MovementAction} from './movement-action.enum';
 import {DebugService} from './debug.service';
+import {MovementEvent} from './movement-event';
+import {MousePositionUpdateEvent} from './mouse-position-update-event';
 
 @Injectable({
     providedIn: 'root'
@@ -36,19 +37,26 @@ export class EventQueueService {
     }
 
     private handleEvent(event: Event) {
-
-        if (this.debugService.debugEnabled) {
-            console.log('Executing event: ', event.type, event.action);
-        }
-
-        switch (event.type) {
-            case EventType.MOVEMENT:
-                this.handleMovementEvent(event);
-                break;
+        if (event instanceof MovementEvent) {
+            this.handleMovementEvent(event);
+        } else if (event instanceof MousePositionUpdateEvent) {
+            this.handleMousePositionUpdateEvent(event);
         }
     }
 
-    private handleMovementEvent(event: Event) {
+    private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
+        if (this.debugService.debugEnabled) {
+            console.log('Executing event: ', event.constructor.name, event.position);
+        }
+
+        this.movementService.updateMousePosition(event.position);
+    }
+
+    private handleMovementEvent(event: MovementEvent) {
+        if (this.debugService.debugEnabled) {
+            console.log('Executing event: ', event.constructor.name, event.action);
+        }
+
         switch (event.action) {
             case MovementAction.END_MOVE_UP:
                 this.movementService.stopUp(event.target);

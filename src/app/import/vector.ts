@@ -1,311 +1,1249 @@
-'use strict';
-
-/******************************************************
- ************** Simple ES6 Vector Class  **************
- ******************************************************
- * Author: Starbeamrainbowlabs
- * Twitter: @SBRLabs
- * Email: feedback at starbeamrainbowlabs dot com
- *
- * From https://gist.github.com/sbrl/69a8fa588865cacef9c0
- ******************************************************
- * Originally written for my 2D Graphics ACW at Hull
- * University.
- ******************************************************
- * Changelog
- ******************************************************
- * 19th December 2015:
- * Added this changelog.
- * 28th December 2015:
- * Rewrite tests with klud.js + Node.js
- * 30th January 2016:
- * Tweak angleFrom function to make it work properly.
- * 31st January 2016:
- * Add the moveTowards function.
- * Add the minComponent getter.
- * Add the maxComponent getter.
- * Add the equalTo function.
- * Tests still need to be written for all of the above.
- * 19th September 2016:
- * Added Vector support to the multiply method.
- * 10th June 2017:
- * Fixed a grammatical mistake in a comment.
- * Added Vector.fromBearing static method.
- * 21st October 2017:
- * Converted to ES6 module.
- * Added Vector.zero and Vector.one constants. Remember to clone them!
- * 4th August 2018: (#LOWREZJAM!)
- * Optimised equalTo()
- * 6th August 2018: (#LOWREZJAM again!)
- * Added round(), floor(), and ceil()
- * 7th August 2018: (moar #LOWREZJAM :D)
- * Added area() and snapTo(grid_size)
- * 10th August 2018: (even more #LOWREZJAM!)
- * Added Vector support to divide()
- */
-
 export class Vector {
-    x: number;
-    y: number;
+    degrees: number;
 
-    // Constructor
-    constructor(inX, inY) {
-        if (typeof inX !== 'number') {
-            throw new Error('Invalid x value.');
-        }
+    constructor(public x, public y) {
+        this.degrees = 180 / Math.PI;
+    }
 
-        if (typeof inY !== 'number') {
-            throw new Error('Invalid y value.');
-        }
+    static fromArray(arr: number[]) {
+        return new Vector(arr[0] || 0, arr[1] || 0);
+    }
 
-        // Store the (x, y) coordinates
-        this.x = inX;
-        this.y = inY;
+    static fromObject(obj: {x, y}) {
+        return new Vector(obj.x || 0, obj.y || 0);
     }
 
     /**
-     * Add another vector to this vector.
-     * @param	{Vector}	v	The vector to add.
-     * @return	{Vector}	The current vector. useful for daisy-chaining calls.
+     * Adds another vector's X axis to this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.addX(vec2);
+     *     vec1.toString();
+     *     // => x:30, y:10
+     *
+     * @param {Vector} vector The other vector you want to add to this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    add(v) {
-        this.x += v.x;
-        this.y += v.y;
-
+    addX(vec) {
+        this.x += vec.x;
         return this;
     }
 
     /**
-     * Take another vector from this vector.
-     * @param  {Vector} v The vector to subtrace from this one.
-     * @return {Vector}   The current vector. useful for daisy-chaining calls.
+     * Adds another vector's Y axis to this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.addY(vec2);
+     *     vec1.toString();
+     *     // => x:10, y:40
+     *
+     * @param {Vector} vector The other vector you want to add to this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    subtract(v) {
-        this.x -= v.x;
-        this.y -= v.y;
-
+    addY(vec) {
+        this.y += vec.y;
         return this;
     }
 
     /**
-     * Divide the current vector by a given value.
-     * @param  {Number|Vector} value The number (or Vector) to divide by.
-     * @return {Vector}	   The current vector. Useful for daisy-chaining calls.
+     * Adds another vector to this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.add(vec2);
+     *     vec1.toString();
+     *     // => x:30, y:40
+     *
+     * @param {Vector} vector The other vector you want to add to this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    divide(value) {
-        if (value instanceof Vector) {
-            this.x /= value.x;
-            this.y /= value.y;
-        } else if (typeof value === 'number') {
-            this.x /= value;
-            this.y /= value;
+    add(vec) {
+        this.x += vec.x;
+        this.y += vec.y;
+        return this;
+    }
+
+    /**
+     * Adds the given scalar to both vector axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(1, 2);
+     *
+     *     vec.addScalar(2);
+     *     vec.toString();
+     *     // => x: 3, y: 4
+     *
+     * @param {Number} scalar The scalar to add
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    addScalar(scalar) {
+        this.x += scalar;
+        this.y += scalar;
+        return this;
+    }
+
+    /**
+     * Adds the given scalar to the X axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(1, 2);
+     *
+     *     vec.addScalarX(2);
+     *     vec.toString();
+     *     // => x: 3, y: 2
+     *
+     * @param {Number} scalar The scalar to add
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    addScalarX(scalar) {
+        this.x += scalar;
+        return this;
+    }
+
+    /**
+     * Adds the given scalar to the Y axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(1, 2);
+     *
+     *     vec.addScalarY(2);
+     *     vec.toString();
+     *     // => x: 1, y: 4
+     *
+     * @param {Number} scalar The scalar to add
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    addScalarY(scalar) {
+        this.y += scalar;
+        return this;
+    }
+
+    /**
+     * Subtracts the X axis of another vector from this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.subtractX(vec2);
+     *     vec1.toString();
+     *     // => x:80, y:50
+     *
+     * @param {Vector} vector The other vector you want subtract from this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtractX(vec) {
+        this.x -= vec.x;
+        return this;
+    }
+
+    /**
+     * Subtracts the Y axis of another vector from this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.subtractY(vec2);
+     *     vec1.toString();
+     *     // => x:100, y:20
+     *
+     * @param {Vector} vector The other vector you want subtract from this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtractY(vec) {
+        this.y -= vec.y;
+        return this;
+    }
+
+    /**
+     * Subtracts another vector from this one
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(20, 30);
+     *
+     *     vec1.subtract(vec2);
+     *     vec1.toString();
+     *     // => x:80, y:20
+     *
+     * @param {Vector} vector The other vector you want subtract from this one
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtract(vec) {
+        this.x -= vec.x;
+        this.y -= vec.y;
+        return this;
+    }
+
+    /**
+     * Subtracts the given scalar from both axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 200);
+     *
+     *     vec.subtractScalar(20);
+     *     vec.toString();
+     *     // => x: 80, y: 180
+     *
+     * @param {Number} scalar The scalar to subtract
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtractScalar(scalar) {
+        this.x -= scalar;
+        this.y -= scalar;
+        return this;
+    }
+
+    /**
+     * Subtracts the given scalar from the X axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 200);
+     *
+     *     vec.subtractScalarX(20);
+     *     vec.toString();
+     *     // => x: 80, y: 200
+     *
+     * @param {Number} scalar The scalar to subtract
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtractScalarX(scalar) {
+        this.x -= scalar;
+        return this;
+    }
+
+    /**
+     * Subtracts the given scalar from the Y axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 200);
+     *
+     *     vec.subtractScalarY(20);
+     *     vec.toString();
+     *     // => x: 100, y: 180
+     *
+     * @param {Number} scalar The scalar to subtract
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    subtractScalarY(scalar) {
+        this.y -= scalar;
+        return this;
+    }
+
+    /**
+     * Divides the X axis by the x component of given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(2, 0);
+     *
+     *     vec.divideX(vec2);
+     *     vec.toString();
+     *     // => x:50, y:50
+     *
+     * @param {Vector} vector The other vector you want divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    divideX(vector) {
+        this.x /= vector.x;
+        return this;
+    }
+
+    /**
+     * Divides the Y axis by the y component of given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(0, 2);
+     *
+     *     vec.divideY(vec2);
+     *     vec.toString();
+     *     // => x:100, y:25
+     *
+     * @param {Vector} vector The other vector you want divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    divideY(vector) {
+        this.y /= vector.y;
+        return this;
+    }
+
+    /**
+     * Divides both vector axis by a axis values of given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(2, 2);
+     *
+     *     vec.divide(vec2);
+     *     vec.toString();
+     *     // => x:50, y:25
+     *
+     * @param {Vector} vector The vector to divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    divide(vector) {
+        this.x /= vector.x;
+        this.y /= vector.y;
+        return this;
+    }
+
+    /**
+     * Divides both vector axis by the given scalar value
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.divideScalar(2);
+     *     vec.toString();
+     *     // => x:50, y:25
+     *
+     * @param {Number} The scalar to divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    divideScalar(scalar) {
+        if (scalar !== 0) {
+            this.x /= scalar;
+            this.y /= scalar;
         } else {
-            throw new Error('Can\'t divide by non-number value.');
+            this.x = 0;
+            this.y = 0;
         }
 
         return this;
     }
 
     /**
-     * Multiply the current vector by a given value.
-     * @param  {Number|Vector} value The number (or Vector) to multiply the current vector by.
-     * @return {Vector}	   The current vector. useful for daisy-chaining calls.
+     * Divides the X axis by the given scalar value
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.divideScalarX(2);
+     *     vec.toString();
+     *     // => x:50, y:50
+     *
+     * @param {Number} The scalar to divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    multiply(value) {
-        if (value instanceof Vector) {
-            this.x *= value.x;
-            this.y *= value.y;
-        } else if (typeof value === 'number') {
-            this.x *= value;
-            this.y *= value;
+    divideScalarX(scalar) {
+        if (scalar !== 0) {
+            this.x /= scalar;
         } else {
-            throw new Error('Can\'t multiply by non-number value.');
+            this.x = 0;
         }
+        return this;
+    }
+
+    /**
+     * Divides the Y axis by the given scalar value
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.divideScalarY(2);
+     *     vec.toString();
+     *     // => x:100, y:25
+     *
+     * @param {Number} The scalar to divide by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    divideScalarY(scalar) {
+        if (scalar !== 0) {
+            this.y /= scalar;
+        } else {
+            this.y = 0;
+        }
+        return this;
+    }
+
+    /**
+     * Inverts the X axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.invertX();
+     *     vec.toString();
+     *     // => x:-100, y:50
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    invertX() {
+        this.x *= -1;
+        return this;
+    }
+
+    /**
+     * Inverts the Y axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.invertY();
+     *     vec.toString();
+     *     // => x:100, y:-50
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    invertY() {
+        this.y *= -1;
+        return this;
+    }
+
+    /**
+     * Inverts both axis
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.invert();
+     *     vec.toString();
+     *     // => x:-100, y:-50
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    invert() {
+        this.invertX();
+        this.invertY();
+        return this;
+    }
+
+    /**
+     * Multiplies the X axis by X component of given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(2, 0);
+     *
+     *     vec.multiplyX(vec2);
+     *     vec.toString();
+     *     // => x:200, y:50
+     *
+     * @param {Vector} vector The vector to multiply the axis with
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiplyX(vector) {
+        this.x *= vector.x;
+        return this;
+    }
+
+    /**
+     * Multiplies the Y axis by Y component of given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(0, 2);
+     *
+     *     vec.multiplyX(vec2);
+     *     vec.toString();
+     *     // => x:100, y:100
+     *
+     * @param {Vector} vector The vector to multiply the axis with
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiplyY(vector) {
+        this.y *= vector.y;
+        return this;
+    }
+
+    /**
+     * Multiplies both vector axis by values from a given vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     var vec2 = new Vector(2, 2);
+     *
+     *     vec.multiply(vec2);
+     *     vec.toString();
+     *     // => x:200, y:100
+     *
+     * @param {Vector} vector The vector to multiply by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiply(vector) {
+        this.x *= vector.x;
+        this.y *= vector.y;
+        return this;
+    }
+
+    /**
+     * Multiplies both vector axis by the given scalar value
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.multiplyScalar(2);
+     *     vec.toString();
+     *     // => x:200, y:100
+     *
+     * @param {Number} The scalar to multiply by
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiplyScalar(scalar) {
+        this.x *= scalar;
+        this.y *= scalar;
+        return this;
+    }
+
+    /**
+     * Multiplies the X axis by the given scalar
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.multiplyScalarX(2);
+     *     vec.toString();
+     *     // => x:200, y:50
+     *
+     * @param {Number} The scalar to multiply the axis with
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiplyScalarX(scalar) {
+        this.x *= scalar;
+        return this;
+    }
+
+    /**
+     * Multiplies the Y axis by the given scalar
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.multiplyScalarY(2);
+     *     vec.toString();
+     *     // => x:100, y:100
+     *
+     * @param {Number} The scalar to multiply the axis with
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    multiplyScalarY(scalar) {
+        this.y *= scalar;
+        return this;
+    }
+
+    /**
+     * Normalize
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    normalize() {
+        const length = this.length();
+
+        if (length === 0) {
+            this.x = 1;
+            this.y = 0;
+        } else {
+            this.divide(new Vector(length, length));
+        }
+        return this;
+    }
+
+    /**
+     * If the absolute vector axis is greater than `max`, multiplies the axis by `factor`
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.limit(80, 0.9);
+     *     vec.toString();
+     *     // => x:90, y:50
+     *
+     * @param {Number} max The maximum value for both x and y axis
+     * @param {Number} factor Factor by which the axis are to be multiplied with
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    limit(max, factor) {
+        if (Math.abs(this.x) > max) { this.x *= factor; }
+        if (Math.abs(this.y) > max) { this.y *= factor; }
+        return this;
+    }
+
+    /**
+     * Randomizes both vector axis with a value between 2 vectors
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.randomize(new Vector(50, 60), new Vector(70, 80`));
+     *     vec.toString();
+     *     // => x:67, y:73
+     *
+     * @param {Vector} topLeft first vector
+     * @param {Vector} bottomRight second vector
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    randomize(topLeft, bottomRight) {
+        this.randomizeX(topLeft, bottomRight);
+        this.randomizeY(topLeft, bottomRight);
 
         return this;
     }
 
     /**
-     * Move the vector towards the given vector by the given amount.
-     * @param  {Vector} v      The vector to move towards.
-     * @param  {Number} amount The distance to move towards the given vector.
+     * Randomizes the y axis with a value between 2 vectors
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.randomizeX(new Vector(50, 60), new Vector(70, 80`));
+     *     vec.toString();
+     *     // => x:55, y:50
+     *
+     * @param {Vector} topLeft first vector
+     * @param {Vector} bottomRight second vector
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    moveTowards(v, amount) {
-        // From http://stackoverflow.com/a/2625107/1460422
-        const dir = new Vector(v.x - this.x, v.y - this.y).limitTo(amount);
-        this.x += dir.x;
-        this.y += dir.y;
-
+    randomizeX(topLeft, bottomRight) {
+        const min = Math.min(topLeft.x, bottomRight.x);
+        const max = Math.max(topLeft.x, bottomRight.x);
+        this.x = this.random(min, max);
         return this;
     }
 
     /**
-     * Rounds the x and y components of this vector down to the next integer.
-     * @return	{Vector}	This vector - useful for diasy-chaining.
+     * Randomizes the y axis with a value between 2 vectors
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.randomizeY(new Vector(50, 60), new Vector(70, 80`));
+     *     vec.toString();
+     *     // => x:100, y:66
+     *
+     * @param {Vector} topLeft first vector
+     * @param {Vector} bottomRight second vector
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    floor() {
-        this.x = Math.floor(this.x);
-        this.y = Math.floor(this.y);
-
+    randomizeY(topLeft, bottomRight) {
+        const min = Math.min(topLeft.y, bottomRight.y);
+        const max = Math.max(topLeft.y, bottomRight.y);
+        this.y = this.random(min, max);
         return this;
     }
-    /**
-     * Rounds the x and y components of this vector up to the next integer.
-     * @return	{Vector}	This vector - useful for diasy-chaining.
-     */
-    ceil() {
-        this.x = Math.ceil(this.x);
-        this.y = Math.ceil(this.y);
 
+    /**
+     * Randomly randomizes either axis between 2 vectors
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.randomizeAny(new Vector(50, 60), new Vector(70, 80));
+     *     vec.toString();
+     *     // => x:100, y:77
+     *
+     * @param {Vector} topLeft first vector
+     * @param {Vector} bottomRight second vector
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    randomizeAny(topLeft, bottomRight) {
+        if (!! Math.round(Math.random())) {
+            this.randomizeX(topLeft, bottomRight);
+        } else {
+            this.randomizeY(topLeft, bottomRight);
+        }
         return this;
     }
+
     /**
-     * Rounds the x and y components of this vector to the nearest integer.
-     * @return	{Vector}	This vector - useful for diasy-chaining.
+     * Rounds both axis to an integer value
+     *
+     * ### Examples:
+     *     var vec = new Vector(100.2, 50.9);
+     *
+     *     vec.unfloat();
+     *     vec.toString();
+     *     // => x:100, y:51
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    round() {
+    unfloat() {
         this.x = Math.round(this.x);
         this.y = Math.round(this.y);
-
         return this;
     }
 
     /**
-     * Calculates the 'area' of this vector and returns the result.
-     * In other words, returns x * y. Useful if you're using a Vector to store
-     * a size.
-     * @return {Number} The 'area' of this vector.
+     * Rounds both axis to a certain precision
+     *
+     * ### Examples:
+     *     var vec = new Vector(100.2, 50.9);
+     *
+     *     vec.unfloat();
+     *     vec.toString();
+     *     // => x:100, y:51
+     *
+     * @param {Number} Precision (default: 8)
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    area() {
-        return this.x * this.y;
-    }
-
-    /**
-     * Snaps this vector to an imaginary square grid with the specified sized
-     * squares.
-     * @param	{Number}	grid_size	The size of the squares on the imaginary  grid to which to snap.
-     * @return	{Vector}	The current vector - useful for daisy-chaining.
-     */
-    snapTo(grid_size) {
-        this.x = Math.floor(this.x / grid_size) * grid_size;
-        this.y = Math.floor(this.y / grid_size) * grid_size;
-
+    toFixed(precision) {
+        if (typeof precision === 'undefined') { precision = 8; }
+        this.x = this.x.toFixed(precision);
+        this.y = this.y.toFixed(precision);
         return this;
     }
 
     /**
-     * Limit the length of the current vector to value without changing the
-     * direction in which the vector is pointing.
-     * @param  {Number} value The number to limit the current vector's length to.
-     * @return {Vector}	   The current vector. useful for daisy-chaining calls.
+     * Performs a linear blend / interpolation of the X axis towards another vector
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 100);
+     *     var vec2 = new Vector(200, 200);
+     *
+     *     vec1.mixX(vec2, 0.5);
+     *     vec.toString();
+     *     // => x:150, y:100
+     *
+     * @param {Vector} vector The other vector
+     * @param {Number} amount The blend amount (optional, default: 0.5)
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    limitTo(value) {
-        if (typeof value !== 'number') {
-            throw new Error('Can\'t limit to non-number value.');
+    mixX(vec, amount) {
+        if (typeof amount === 'undefined') {
+            amount = 0.5;
         }
 
-        this.divide(this.length);
-        this.multiply(value);
-
+        this.x = (1 - amount) * this.x + amount * vec.x;
         return this;
     }
 
     /**
-     * Return the dot product of the current vector and another vector.
-     * @param  {Vector} v   The other vector we should calculate the dot product with.
-     * @return {Vector}	 The current vector. Useful for daisy-chaining calls.
+     * Performs a linear blend / interpolation of the Y axis towards another vector
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 100);
+     *     var vec2 = new Vector(200, 200);
+     *
+     *     vec1.mixY(vec2, 0.5);
+     *     vec.toString();
+     *     // => x:100, y:150
+     *
+     * @param {Vector} vector The other vector
+     * @param {Number} amount The blend amount (optional, default: 0.5)
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
      */
-    dotProduct(v) {
-        return this.x * v.x + this.y * v.y;
-    }
-
-    /**
-     * Calculate the angle, in radians, from north to another vector.
-     * @param  {Vector} v The other vector to which to calculate the angle.
-     * @return {Vector}	 The current vector. useful for daisy-chaining calls.
-     */
-    angleFrom(v) {
-        // From http://stackoverflow.com/a/16340752/1460422
-        let angle = Math.atan2(v.y - this.y, v.x - this.x) - Math.PI / 2;
-        angle += Math.PI / 2;
-        if (angle < 0) {
-            angle += Math.PI * 2;
+    mixY(vec, amount) {
+        if (typeof amount === 'undefined') {
+            amount = 0.5;
         }
 
-        return angle;
+        this.y = (1 - amount) * this.y + amount * vec.y;
+        return this;
     }
 
     /**
-     * Clones the current vector.
-     * @return {Vector} A clone of the current vector. Very useful for passing around
-     * copies of a vector if you don't want the original to be altered.
+     * Performs a linear blend / interpolation towards another vector
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 100);
+     *     var vec2 = new Vector(200, 200);
+     *
+     *     vec1.mix(vec2, 0.5);
+     *     vec.toString();
+     *     // => x:150, y:150
+     *
+     * @param {Vector} vector The other vector
+     * @param {Number} amount The blend amount (optional, default: 0.5)
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    mix(vec, amount) {
+        this.mixX(vec, amount);
+        this.mixY(vec, amount);
+        return this;
+    }
+
+    /**
+     * # Products
+     */
+
+    /**
+     * Creates a clone of this vector
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = vec1.clone();
+     *
+     *     vec2.toString();
+     *     // => x:10, y:10
+     *
+     * @return {Vector} A clone of the vector
+     * @api public
      */
     clone() {
         return new Vector(this.x, this.y);
     }
 
-    /*
-       * Returns a representation of the current vector as a string.
-       * @returns {string} A representation of the current vector as a string.
-       */
+    /**
+     * Copies another vector's X component in to its own
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 20);
+     *     var vec2 = vec1.copyX(vec1);
+     *
+     *     vec2.toString();
+     *     // => x:20, y:10
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    copyX(vec) {
+        this.x = vec.x;
+        return this;
+    }
+
+    /**
+     * Copies another vector's Y component in to its own
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 20);
+     *     var vec2 = vec1.copyY(vec1);
+     *
+     *     vec2.toString();
+     *     // => x:10, y:20
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    copyY(vec) {
+        this.y = vec.y;
+        return this;
+    }
+
+    /**
+     * Copies another vector's X and Y components in to its own
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *     var vec2 = new Vector(20, 20);
+     *     var vec2 = vec1.copy(vec1);
+     *
+     *     vec2.toString();
+     *     // => x:20, y:20
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    copy(vec) {
+        this.copyX(vec);
+        this.copyY(vec);
+        return this;
+    }
+
+    /**
+     * Sets the vector to zero (0,0)
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(10, 10);
+     *		 var1.zero();
+     *     vec1.toString();
+     *     // => x:0, y:0
+     *
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    zero() {
+        this.x = this.y = 0;
+        return this;
+    }
+
+    /**
+     * Calculates the dot product of this vector and another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.dot(vec2);
+     *     // => 23000
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Dot product
+     * @api public
+     */
+    dot(vec2) {
+        return this.x * vec2.x + this.y * vec2.y;
+    }
+
+    cross(vec2) {
+        return (this.x * vec2.y ) - (this.y * vec2.x );
+    }
+
+    /**
+     * Projects a vector onto another vector, setting itself to the result.
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 0);
+     *     var vec2 = new Vector(100, 100);
+     *
+     *     vec.projectOnto(vec2);
+     *     vec.toString();
+     *     // => x:50, y:50
+     *
+     * @param {Vector} vector The other vector you want to project this vector onto
+     * @return {Vector} `this` for chaining capabilities
+     * @api public
+     */
+    projectOnto(vec2) {
+        const coeff = ( (this.x * vec2.x) + (this.y * vec2.y) ) / ((vec2.x * vec2.x) + (vec2.y * vec2.y));
+        this.x = coeff * vec2.x;
+        this.y = coeff * vec2.y;
+        return this;
+    }
+
+
+    horizontalAngle() {
+        return Math.atan2(this.y, this.x);
+    }
+
+    horizontalAngleDeg() {
+        return this.radian2degrees(this.horizontalAngle());
+    }
+
+    verticalAngle() {
+        return Math.atan2(this.x, this.y);
+    }
+
+    verticalAngleDeg() {
+        return this.radian2degrees(this.verticalAngle());
+    }
+
+    angle() {
+        return this.horizontalAngle();
+    }
+
+    angleDeg() {
+        return this.horizontalAngleDeg();
+    }
+
+    direction() {
+        return this.horizontalAngle();
+    }
+
+    rotate(angle) {
+        const nx = (this.x * Math.cos(angle)) - (this.y * Math.sin(angle));
+        const ny = (this.x * Math.sin(angle)) + (this.y * Math.cos(angle));
+
+        this.x = nx;
+        this.y = ny;
+
+        return this;
+    }
+
+    rotateDeg(angle) {
+        angle = this.degrees2radian(angle);
+        return this.rotate(angle);
+    }
+
+    rotateTo(rotation) {
+        return this.rotate(rotation - this.angle());
+    }
+
+    rotateToDeg(rotation) {
+        rotation = this.degrees2radian(rotation);
+        return this.rotateTo(rotation);
+    }
+
+    rotateBy(rotation) {
+        const angle = this.angle() + rotation;
+
+        return this.rotate(angle);
+    }
+
+    rotateByDeg(rotation) {
+        rotation = this.degrees2radian(rotation);
+        return this.rotateBy(rotation);
+    }
+
+    /**
+     * Calculates the distance of the X axis between this vector and another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.distanceX(vec2);
+     *     // => -100
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Distance
+     * @api public
+     */
+    distanceX(vec) {
+        return this.x - vec.x;
+    }
+
+    /**
+     * Same as `distanceX()` but always returns an absolute number
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.absDistanceX(vec2);
+     *     // => 100
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Absolute distance
+     * @api public
+     */
+    absDistanceX(vec) {
+        return Math.abs(this.distanceX(vec));
+    }
+
+    /**
+     * Calculates the distance of the Y axis between this vector and another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.distanceY(vec2);
+     *     // => -10
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Distance
+     * @api public
+     */
+    distanceY(vec) {
+        return this.y - vec.y;
+    }
+
+    /**
+     * Same as `distanceY()` but always returns an absolute number
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.distanceY(vec2);
+     *     // => 10
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Absolute distance
+     * @api public
+     */
+    absDistanceY(vec) {
+        return Math.abs(this.distanceY(vec));
+    }
+
+    /**
+     * Calculates the euclidean distance between this vector and another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.distance(vec2);
+     *     // => 100.4987562112089
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Distance
+     * @api public
+     */
+    distance(vec) {
+        return Math.sqrt(this.distanceSq(vec));
+    }
+
+    /**
+     * Calculates the squared euclidean distance between this vector and another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(200, 60);
+     *
+     *     vec1.distanceSq(vec2);
+     *     // => 10100
+     *
+     * @param {Vector} vector The second vector
+     * @return {Number} Distance
+     * @api public
+     */
+    distanceSq(vec) {
+        const dx = this.distanceX(vec),
+            dy = this.distanceY(vec);
+
+        return dx * dx + dy * dy;
+    }
+
+    /**
+     * Calculates the length or magnitude of the vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.length();
+     *     // => 111.80339887498948
+     *
+     * @return {Number} Length / Magnitude
+     * @api public
+     */
+    length() {
+        return Math.sqrt(this.lengthSq());
+    }
+
+    /**
+     * Squared length / magnitude
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *
+     *     vec.lengthSq();
+     *     // => 12500
+     *
+     * @return {Number} Length / Magnitude
+     * @api public
+     */
+    lengthSq() {
+        return this.x * this.x + this.y * this.y;
+    }
+
+    magnitude() {
+        return this.length();
+    }
+
+    /**
+     * Returns a true if vector is (0, 0)
+     *
+     * ### Examples:
+     *     var vec = new Vector(100, 50);
+     *     vec.zero();
+     *
+     *     // => true
+     *
+     * @return {Boolean}
+     * @api public
+     */
+    isZero() {
+        return this.x === 0 && this.y === 0;
+    }
+
+    /**
+     * Returns a true if this vector is the same as another
+     *
+     * ### Examples:
+     *     var vec1 = new Vector(100, 50);
+     *     var vec2 = new Vector(100, 50);
+     *     vec1.isEqualTo(vec2);
+     *
+     *     // => true
+     *
+     * @return {Boolean}
+     * @api public
+     */
+    isEqualTo(vec2) {
+        return this.x === vec2.x && this.y === vec2.y;
+    }
+
+    /**
+     * # Utility Methods
+     */
+
+    /**
+     * Returns an string representation of the vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(10, 20);
+     *
+     *     vec.toString();
+     *     // => x:10, y:20
+     *
+     * @return {String}
+     * @api public
+     */
     toString() {
-        return `(${this.x}, ${this.y})`;
+        return 'x:' + this.x + ', y:' + this.y;
     }
 
     /**
-     * Whether the vector is equal to another vector.
-     * @param  {Vector} v The vector to compare to.
-     * @return {boolean}  Whether the current vector is equal to the given vector.
+     * Returns an array representation of the vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(10, 20);
+     *
+     *     vec.toArray();
+     *     // => [10, 20]
+     *
+     * @return {Array}
+     * @api public
      */
-    equalTo(v) {
-        return this.x === v.x && this.y === v.y;
+    toArray() {
+        return [ this.x, this.y ];
     }
 
     /**
-     * Get the unit vector of the current vector - that is a vector pointing in the same direction with a length of 1.
-     * Note that this does *not* alter the original vector.
-     * @return {Vector} The current vector's unit form.
+     * Returns an object representation of the vector
+     *
+     * ### Examples:
+     *     var vec = new Vector(10, 20);
+     *
+     *     vec.toObject();
+     *     // => { x: 10, y: 20 }
+     *
+     * @return {Object}
+     * @api public
      */
-    get unitVector() {
-        const length = this.length;
-
-        return new Vector(this.x / length, this.y / length);
+    toObject() {
+        return { x: this.x, y: this.y };
     }
 
-    /**
-     * Get the length of the current vector.
-     * @return {Number} The length of the current vector.
-     */
-    get length() {
-        return Math.sqrt(this.x * this.x + this.y * this.y);
+    private random (min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
     }
 
-    /**
-     * Get the value of the minimum component of the vector.
-     * @return {Number} The minimum component of the vector.
-     */
-    get minComponent() {
-        return Math.min(this.x, this.y);
+    private radian2degrees (rad) {
+        return rad * this.degrees;
     }
 
-    /**
-     * Get the value of the maximum component of the vector.
-     * @return {Number} The maximum component of the vector.
-     */
-    get maxComponent() {
-        return Math.min(this.x, this.y);
+    private degrees2radian (deg) {
+        return deg / this.degrees;
     }
 }
-
-/**
-//  * Returns a new vector based on an angle and a length.
-//  * @param	{Number}	angle	The angle, in radians.
-//  * @param	{Number}	length	The length.
-//  * @return	{Vector}	A new vector that represents the (x, y) of the specified angle and length.
-//  */
-// Vector.fromBearing = function(angle, length) {
-//     return new Vector(length * Math.cos(angle), length * Math.sin(angle));
-// };
-//
-// Vector.zero = new Vector(0, 0);
-// Vector.one = new Vector(1, 1);

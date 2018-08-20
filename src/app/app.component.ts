@@ -31,6 +31,11 @@ export class AppComponent implements AfterViewInit {
         this.inputService.handleKeyDownEvent(event);
     }
 
+    @HostListener('window:mousemove', ['$event'])
+    mouseMove(event: MouseEvent) {
+        this.inputService.handleMouseMoveEvent(event);
+    }
+
     ngAfterViewInit() {
         this.canvasDrawer.setCanvas(this.displayCanvas.nativeElement);
         this.eventQueue.init();

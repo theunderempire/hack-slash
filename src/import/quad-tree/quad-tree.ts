@@ -1,4 +1,5 @@
 /*
+    FROM: https://github.com/mikechambers/ExamplesByMesh/tree/master/JavaScript/QuadTree
     The MIT License
 
     Copyright (c) 2011 Mike Chambers
@@ -39,11 +40,10 @@ import {BoundsNode} from './bounds-node';
 export class QuadTree {
     root: Node;
 
-    constructor(bounds, pointQuad, maxDepth, maxChildren) {
+    constructor(bounds, pointQuad, maxDepth = 4, maxChildren = 4) {
         let node;
 
         if (pointQuad) {
-
             node = new Node(bounds, 0, maxDepth, maxChildren);
         } else {
             node = new BoundsNode(bounds, 0, maxDepth, maxChildren);

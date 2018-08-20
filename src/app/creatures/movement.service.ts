@@ -6,6 +6,7 @@ import {CreatureService} from './creature.service';
 import {Direction} from '../map/direction.enum';
 import {Vector} from '../../import/vector/vector';
 import {Location} from '../map/location';
+import {MapObject} from '../map/map-object';
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +22,32 @@ export class MovementService {
         this.mousePosition = new Location(100, 100);
     }
 
+    private detectCollision(creature: Creature, candidate: MapObject): boolean {
+        let result = false;
+
+        if (creature !== candidate) {
+            const creatureBox = creature.getBounds();
+            const candidateBox = candidate.getBounds();
+
+            result = creatureBox.x < candidateBox.x + candidateBox.size &&
+                creatureBox.x + creatureBox.size > candidateBox.x &&
+                creatureBox.y < candidateBox.y + candidateBox.size &&
+                creatureBox.y + creatureBox.size > candidateBox.y;
+        }
+
+        return result;
+    }
+
+    private detectCollisionForCreature(creature: Creature) {
+        this.mapService.setCollisionObjects(this.creatureService.getCreatures());
+        const candidates = this.mapService.getCollisionCandidates(creature);
+
+        for (const candidate of candidates) {
+            if (this.detectCollision(creature, candidate)) {
+                this.reverseCreature(creature);
+            }
+        }
+    }
 
     private moveCreature(creature: Creature) {
         const directions = creature.getMovementDirections();
@@ -90,11 +117,32 @@ export class MovementService {
         }
     }
 
+    private reverseCreature(creature: Creature) {
+        const directions = creature.getMovementDirections();
+
+        if (directions[Direction.UP]) {
+            this.moveDown(creature);
+        }
+
+        if (directions[Direction.DOWN]) {
+            this.moveUp(creature);
+        }
+
+        if (directions[Direction.LEFT]) {
+            this.moveRight(creature);
+        }
+
+        if (directions[Direction.RIGHT]) {
+            this.moveLeft(creature);
+        }
+    }
+
     moveCreatures() {
         const creatures = this.creatureService.getCreatures();
 
         for (const creature of creatures) {
             this.moveCreature(creature);
+            this.detectCollisionForCreature(creature);
             this.updateCreatureFacing(creature);
         }
     }

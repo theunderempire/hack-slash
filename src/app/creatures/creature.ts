@@ -1,17 +1,20 @@
 import {Location} from '../map/location';
 import {Vector} from '../../import/vector/vector';
+import {MapObject} from '../map/map-object';
 
 
-export class Creature {
+export class Creature extends MapObject {
     private isMoving: {};
 
     constructor(
-        private location: Location,
+        location: Location,
         private facing: Vector,
-        private size: number,
+        size: number,
         private speed: number,
         private id: number
     ) {
+        super(location, size, false);
+
         this.isMoving = {
             Up: false,
             Down: false,
@@ -21,12 +24,7 @@ export class Creature {
     }
 
     private move(direction: string, dist?: number) {
-
-        if (this.isMoving[direction]) {
-            const moveSpeed = dist ? dist : this.speed;
-
-            this.location['move' + direction](moveSpeed);
-        }
+        this.location['move' + direction](dist ? dist : this.speed);
     }
 
     private startMoving(direction) {
@@ -87,14 +85,6 @@ export class Creature {
         ctx.lineTo(point4.x, point4.y);
         ctx.lineTo(point1.x, point1.y);
         this.stroke(ctx, 1, '#000');
-    }
-
-    getHalfSize() {
-        return this.size / 2;
-    }
-
-    getLocation() {
-        return this.location;
     }
 
     getMovementDirections() {

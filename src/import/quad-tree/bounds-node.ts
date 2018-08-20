@@ -1,12 +1,13 @@
 import {Node} from './node';
 
 export class BoundsNode extends Node {
-    _out = [];
-    _stuckChildren = null;
+    _out: BoundsNode[];
+    _stuckChildren: BoundsNode[];
 
     constructor(bounds, depth, maxChildren, maxDepth) {
         super(bounds, depth, maxChildren, maxDepth);
         this._stuckChildren = [];
+        this._out = [];
     }
 
     insert(item) {
@@ -15,10 +16,10 @@ export class BoundsNode extends Node {
             const node = this.nodes[index];
 
             // todo: make _bounds bounds
-            if (item.x >= node._bounds.x &&
-                item.x + item.width <= node._bounds.x + node._bounds.width &&
-                item.y >= node._bounds.y &&
-                item.y + item.height <= node._bounds.y + node._bounds.height) {
+            if (item.getLocation().x >= node._bounds.x &&
+                item.getLocation().x + item.getSize() <= node._bounds.x + node._bounds.width &&
+                item.getLocation().y >= node._bounds.y &&
+                item.getLocation().y + item.getSize() <= node._bounds.y + node._bounds.height) {
 
                 this.nodes[index].insert(item);
 
@@ -58,32 +59,40 @@ export class BoundsNode extends Node {
             const index = this._findIndex(item);
             const node = this.nodes[index];
 
-            if (item.x >= node._bounds.x &&
-                item.x + item.width <= node._bounds.x + node._bounds.width &&
-                item.y >= node._bounds.y &&
-                item.y + item.height <= node._bounds.y + node._bounds.height) {
+            if (item.getLocation().x >= node._bounds.x &&
+                item.getLocation().x + item.getSize() <= node._bounds.x + node._bounds.width &&
+                item.getLocation().y >= node._bounds.y &&
+                item.getLocation().y + item.getSize() <= node._bounds.y + node._bounds.height) {
 
                 out.push.apply(out, this.nodes[index].retrieve(item));
             } else {
                 // Part of the item are overlapping multiple child nodes. For each of the overlapping nodes, return all containing objects.
 
-                if (item.x <= this.nodes[this.TOP_RIGHT]._bounds.x) {
-                    if (item.y <= this.nodes[this.BOTTOM_LEFT]._bounds.y) {
-                        out.push.apply(out, this.nodes[this.TOP_LEFT].getAllContent());
+                if (item.getLocation().x <= this.nodes[this.TOP_RIGHT]._bounds.x) {
+                    if (item.getLocation().y <= this.nodes[this.BOTTOM_LEFT]._bounds.y) {
+                        if (typeof this.nodes[this.TOP_LEFT].getAllContent === 'function') {
+                            out.push.apply(out, this.nodes[this.TOP_LEFT].getAllContent());
+                        }
                     }
 
-                    if (item.y + item.height > this.nodes[this.BOTTOM_LEFT]._bounds.y) {
-                        out.push.apply(out, this.nodes[this.BOTTOM_LEFT].getAllContent());
+                    if (item.getLocation().y + item.getSize() > this.nodes[this.BOTTOM_LEFT]._bounds.y) {
+                        if (typeof this.nodes[this.BOTTOM_LEFT].getAllContent === 'function') {
+                            out.push.apply(out, this.nodes[this.BOTTOM_LEFT].getAllContent());
+                        }
                     }
                 }
 
-                if (item.x + item.width > this.nodes[this.TOP_RIGHT]._bounds.x) {// position+width bigger than middle x
-                    if (item.y <= this.nodes[this.BOTTOM_RIGHT]._bounds.y) {
-                        out.push.apply(out, this.nodes[this.TOP_RIGHT].getAllContent());
+                if (item.getLocation().x + item.getSize() > this.nodes[this.TOP_RIGHT]._bounds.x) {// position+width bigger than middle x
+                    if (item.getLocation().y <= this.nodes[this.BOTTOM_RIGHT]._bounds.y) {
+                        if (typeof this.nodes[this.TOP_RIGHT].getAllContent === 'function') {
+                            out.push.apply(out, this.nodes[this.TOP_RIGHT].getAllContent());
+                        }
                     }
 
-                    if (item.y + item.height > this.nodes[this.BOTTOM_RIGHT]._bounds.y) {
-                        out.push.apply(out, this.nodes[this.BOTTOM_RIGHT].getAllContent());
+                    if (item.getLocation().y + item.getSize() > this.nodes[this.BOTTOM_RIGHT]._bounds.y) {
+                        if (typeof this.nodes[this.BOTTOM_RIGHT].getAllContent === 'function') {
+                            out.push.apply(out, this.nodes[this.BOTTOM_RIGHT].getAllContent());
+                        }
                     }
                 }
             }

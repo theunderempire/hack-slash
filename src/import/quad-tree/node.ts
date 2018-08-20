@@ -67,8 +67,8 @@ export class Node {
 
     _findIndex(item) {
         const b = this._bounds;
-        const left = (item.x > b.x + b.width / 2) ? false : true;
-        const top = (item.y > b.y + b.height / 2) ? false : true;
+        const left = (item.getLocation().x > b.x + b.width / 2) ? false : true;
+        const top = (item.getLocation().y > b.y + b.height / 2) ? false : true;
 
         // top left
         let index = this.TOP_LEFT;

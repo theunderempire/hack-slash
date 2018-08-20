@@ -28,10 +28,21 @@ export class CanvasDrawerService {
         }
     }
 
+    private drawMapObjects() {
+        const mapObjects = this.mapService.getMapObjects();
+
+        if (mapObjects) {
+            for (const object of mapObjects) {
+                object.draw(this.ctx);
+            }
+        }
+    }
+
     draw() {
         if (this.ctx) {
-            this.ctx.canvas.width = window.innerWidth;
+            // this.ctx.canvas.width = window.innerWidth;
             this.clearCanvas();
+            this.drawMapObjects();
             this.drawCreatures();
         } else {
             console.error('err: no canvas to draw to');
@@ -46,5 +57,7 @@ export class CanvasDrawerService {
         this.canvas = canvas;
         this.ctx = this.canvas.getContext('2d');
         this.mapService.setCanvas(canvas);
+        this.ctx.canvas.width = 1400;
+        this.ctx.canvas.height = 650;
     }
 }

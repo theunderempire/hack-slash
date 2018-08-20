@@ -44,11 +44,9 @@
  * Added Vector support to divide()
  */
 
-class Vector {
+export class Vector {
     x: number;
     y: number;
-    zero: Vector;
-    one: Vector;
 
     // Constructor
     constructor(inX, inY) {
@@ -311,5 +309,3 @@ class Vector {
 //
 // Vector.zero = new Vector(0, 0);
 // Vector.one = new Vector(1, 1);
-
-export default Vector;

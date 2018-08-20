@@ -14,8 +14,7 @@ export class InputService {
 
     constructor(
         private creatureService: CreatureService,
-        private eventQueue: EventQueueService,
-        private movementService: MovementService
+        private eventQueue: EventQueueService
     ) {}
 
     handleKeyUpEvent(event: KeyboardEvent) {

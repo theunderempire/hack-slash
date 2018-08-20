@@ -8,6 +8,7 @@ import {Location} from './location';
 import {EventType} from './event-type.enum';
 import {MovementAction} from './movement-action.enum';
 import {MovementService} from './creatures/movement.service';
+import {Vector} from './import/vector';
 
 describe('EventQueueService', () => {
     let service;
@@ -49,6 +50,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -79,6 +81,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -92,6 +95,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -105,6 +109,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -118,6 +123,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -148,6 +154,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -161,6 +168,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -174,6 +182,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1
@@ -187,6 +196,7 @@ describe('EventQueueService', () => {
         service.addEvent(new Event(
             new Creature(
                 new Location(0, 0),
+                new Vector(0, 1),
                 10,
                 2,
                 1

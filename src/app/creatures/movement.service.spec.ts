@@ -5,6 +5,7 @@ import {Creature} from './creature';
 import {Location} from '../location';
 import {MapService} from '../map.service';
 import {CreatureService} from '../creature.service';
+import {Vector} from '../import/vector';
 
 describe('MovementService', () => {
     let creature;
@@ -18,7 +19,7 @@ describe('MovementService', () => {
             ]
         });
 
-        creature = new Creature(new Location(10, 10), 10, 1, 1);
+        creature = new Creature(new Location(10, 10), new Vector(0, 1), 10, 1, 1);
     });
 
     beforeEach(inject([MovementService], (ss) => {
@@ -65,7 +66,7 @@ describe('MovementService', () => {
     });
 
     it('should move as far as possible', () => {
-        creature = new Creature(new Location(89, 89), 10, 1, 1);
+        creature = new Creature(new Location(89, 89), new Vector(0, 1), 10, 1, 1);
         const creatureService = TestBed.get(CreatureService);
         const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([creature]);
 
@@ -78,5 +79,6 @@ describe('MovementService', () => {
         service.moveCreatures();
         expect(creature.getLocation().x).toBe(90);
         service.stopRight(creature);
+        expect(getCreaturesSpy).toHaveBeenCalledTimes(2);
     });
 });

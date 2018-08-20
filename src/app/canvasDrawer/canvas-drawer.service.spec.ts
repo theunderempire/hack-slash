@@ -4,6 +4,7 @@ import { CanvasDrawerService } from './canvas-drawer.service';
 import {CreatureService} from '../creature.service';
 import {Creature} from '../creatures/creature';
 import {Location} from '../location';
+import {Vector} from '../import/vector';
 
 describe('CanvasDrawerService', () => {
     let service;
@@ -52,8 +53,8 @@ describe('CanvasDrawerService', () => {
     });
 
     it('should draw creature', () => {
-        const player = new Creature(new Location(10, 10), 10, 2, 1);
-        const creature = new Creature(new Location(50, 50), 20, 1, 2);
+        const player = new Creature(new Location(10, 10), new Vector(0, 1), 10, 2, 1);
+        const creature = new Creature(new Location(50, 50), new Vector(0, 1), 20, 1, 2);
 
         const getCreaturesSpy = spyOn(TestBed.get(CreatureService), 'getCreatures').and.returnValue([
             player,

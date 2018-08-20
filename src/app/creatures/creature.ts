@@ -1,5 +1,5 @@
 import {Location} from '../location';
-import Vector from '../import/vector';
+import {Vector} from '../import/vector';
 
 
 export class Creature {
@@ -74,25 +74,33 @@ export class Creature {
     }
 
     draw(ctx: CanvasRenderingContext2D) {
-        const sqrt = Math.sqrt(this.size * this.size);
-        const midpoint = (sqrt / 2);
-        const centerPoint = new Location(this.location.x + (this.size / 2), this.location.y + (this.size / 2));
+        const halfSize = this.getHalfSize();
 
-        const facingAngle = new Vector(this.facing.x, this.facing.y).angleFrom(new Vector(0, 1));
+        ctx.rect(this.location.x - halfSize, this.location.y - halfSize, this.size, this.size);
+        ctx.stroke();
+        // const sqrt = Math.sqrt(this.size * this.size);
+        // const midpoint = (sqrt / 2);
+        // const centerPoint = new Location(this.location.x + (this.size / 2), this.location.y + (this.size / 2));
+        //
+        // const facingAngle = new Vector(this.facing.x, this.facing.y).angleFrom(new Vector(0, 1));
+        //
+        // let point1 = new Location(this.location.x, this.location.y);
+        // point1 = this.rotatePoint(centerPoint, point1, facingAngle);
+        // let point2 = new Location(this.location.x + this.size, this.location.y);
+        // point2 = this.rotatePoint(centerPoint, point2, facingAngle);
+        // let point3 = new Location(this.location.x + midpoint, this.location.y + midpoint);
+        // point3 = this.rotatePoint(centerPoint, point3, facingAngle);
+        //
+        // ctx.beginPath();
+        // ctx.moveTo(point1.x, point1.y);
+        // ctx.lineTo(point2.x, point2.y);
+        // ctx.lineTo(point3.x, point3.y);
+        // ctx.closePath();
+        // this.stroke(ctx);
+    }
 
-        let point1 = new Location(this.location.x, this.location.y);
-        point1 = this.rotatePoint(centerPoint, point1, facingAngle);
-        let point2 = new Location(this.location.x + this.size, this.location.y);
-        point2 = this.rotatePoint(centerPoint, point2, facingAngle);
-        let point3 = new Location(this.location.x + midpoint, this.location.y + midpoint);
-        point3 = this.rotatePoint(centerPoint, point3, facingAngle);
-
-        ctx.beginPath();
-        ctx.moveTo(point1.x, point1.y);
-        ctx.lineTo(point2.x, point2.y);
-        ctx.lineTo(point3.x, point3.y);
-        ctx.closePath();
-        this.stroke(ctx);
+    getHalfSize() {
+        return this.size / 2;
     }
 
     getLocation() {

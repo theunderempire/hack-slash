@@ -1,6 +1,7 @@
 import {Creature} from './creature';
 import {Location} from '../location';
 import {noop} from 'rxjs';
+import {Vector} from '../import/vector';
 
 let creature;
 
@@ -8,6 +9,7 @@ describe('Creature', () => {
     beforeEach(function () {
         creature = new Creature(
             new Location(10, 10),
+            new Vector(0, 1),
             10,
             2,
             1
@@ -19,9 +21,9 @@ describe('Creature', () => {
     });
 
     it('should draw itself', () => {
-        const ctx = {rect: noop, fill: noop};
+        const ctx = {rect: noop, fill: noop, stroke: noop};
         const canvasDrawSpy = spyOn(ctx, 'rect');
-        const canvasFillSpy = spyOn(ctx, 'fill');
+        const canvasFillSpy = spyOn(ctx, 'stroke');
 
         creature.draw(ctx);
 

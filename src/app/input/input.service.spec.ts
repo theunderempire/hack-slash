@@ -7,6 +7,7 @@ import {MovementAction} from '../movement-action.enum';
 import {Event} from '../event';
 import {Creature} from '../creatures/creature';
 import {Location} from '../location';
+import {Vector} from '../import/vector';
 
 describe('InputService', () => {
     let player;
@@ -17,7 +18,7 @@ describe('InputService', () => {
             providers: [InputService]
         });
 
-        player = new Creature(new Location(10, 10), 10, 2, 1);
+        player = new Creature(new Location(10, 10), new Vector(0, 1), 15, 2, 1);
     });
 
     beforeEach(inject([InputService], (ss) => {

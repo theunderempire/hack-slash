@@ -37,9 +37,10 @@ export class MovementService {
     }
 
     private moveUp(creature: Creature) {
-        const distFromTopEdge = creature.getLocation().y;
+        const halfSize = creature.getHalfSize();
+        const distFromTopEdge = creature.getLocation().y - halfSize;
 
-        if (creature.getLocation().y - creature.getSpeed() >= 0) {
+        if (creature.getLocation().y - halfSize - creature.getSpeed() >= 0) {
             creature.moveUp();
         } else if (distFromTopEdge > 0) {
             creature.moveUp(distFromTopEdge);
@@ -48,11 +49,11 @@ export class MovementService {
 
     private moveDown(creature: Creature) {
         const canvasHeight = this.mapService.canvas.height;
-        const creatureSize = creature.getSize();
+        const creatureHalfSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
-        const distFromBottomEdge = canvasHeight - (creatureLocation.y + creatureSize);
+        const distFromBottomEdge = canvasHeight - (creatureLocation.y + creatureHalfSize);
 
-        if (creatureLocation.y + creatureSize + creature.getSpeed() < canvasHeight) {
+        if (creatureLocation.y + creatureHalfSize + creature.getSpeed() < canvasHeight) {
             creature.moveDown();
         } else if (distFromBottomEdge > 0) {
             creature.moveDown(distFromBottomEdge);
@@ -60,9 +61,10 @@ export class MovementService {
     }
 
     private moveLeft(creature: Creature) {
-        const distFromLeftEdge = creature.getLocation().x;
+        const halfSize = creature.getHalfSize();
+        const distFromLeftEdge = creature.getLocation().x - halfSize;
 
-        if (creature.getLocation().x - creature.getSpeed() >= 0) {
+        if (creature.getLocation().x - halfSize - creature.getSpeed() >= 0) {
             creature.moveLeft();
         } else if (distFromLeftEdge > 0) {
             creature.moveLeft(distFromLeftEdge);
@@ -71,7 +73,7 @@ export class MovementService {
 
     private moveRight(creature: Creature) {
         const canvasWidth = this.mapService.canvas.width;
-        const creatureSize = creature.getSize();
+        const creatureSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
         const distFromRightEdge = canvasWidth - (creatureLocation.x + creatureSize);
 

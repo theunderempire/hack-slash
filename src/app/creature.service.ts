@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {Creature} from './creatures/creature';
 import {Location} from './location';
-import Vector from './import/vector';
+import {Vector} from './import/vector';
 
 @Injectable({
     providedIn: 'root'
@@ -13,9 +13,9 @@ export class CreatureService {
     constructor() {
         this.creatureQueue = [];
         this.player = new Creature(
-            new Location(0, 0),
-            new Vector(1, 0).unitVector,
-            20,
+            new Location(10, 10),
+            new Vector(0, 1).unitVector,
+            15,
             2,
             1
         );

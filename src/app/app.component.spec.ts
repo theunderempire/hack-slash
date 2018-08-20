@@ -56,4 +56,19 @@ describe('AppComponent', () => {
         expect(keyUpSpy).toHaveBeenCalledTimes(1);
         expect(keyUpSpy).toHaveBeenCalledWith(keyEventUp);
     }));
+
+    it('should handle the mouseMove event', async(() => {
+        const fixture = TestBed.createComponent(AppComponent);
+        const app = fixture.debugElement.componentInstance;
+        const mouseMoveSpy = spyOn(TestBed.get(InputService), 'handleMouseMoveEvent');
+        const mouseEvent = new MouseEvent('testevent', {
+            screenX: 1,
+            screenY: 1
+        });
+
+        app.mouseMove(mouseEvent);
+
+        expect(mouseMoveSpy).toHaveBeenCalledTimes(1);
+        expect(mouseMoveSpy).toHaveBeenCalledWith(mouseEvent);
+    }));
 });

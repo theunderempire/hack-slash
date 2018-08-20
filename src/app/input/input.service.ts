@@ -71,7 +71,7 @@ export class InputService {
         const player = this.creatureService.getPlayer();
 
         this.eventQueue.addEvent(
-            new MousePositionUpdateEvent(player, new Location(event.pageX - paddingFromEdge, event.pageY - paddingFromEdge))
+            new MousePositionUpdateEvent(player, new Location(event.clientX - paddingFromEdge, event.clientY - paddingFromEdge))
         );
     }
 }

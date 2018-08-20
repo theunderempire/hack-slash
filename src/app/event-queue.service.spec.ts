@@ -9,6 +9,7 @@ import {MovementAction} from './movement-action.enum';
 import {MovementService} from './creatures/movement.service';
 import {Vector} from '../import/vector';
 import {MovementEvent} from './movement-event';
+import {MousePositionUpdateEvent} from './mouse-position-update-event';
 
 describe('EventQueueService', () => {
     let service;
@@ -204,5 +205,26 @@ describe('EventQueueService', () => {
         expect(movementServiceSpyDown).toHaveBeenCalledTimes(1);
         expect(movementServiceSpyLeft).toHaveBeenCalledTimes(1);
         expect(movementServiceSpyRight).toHaveBeenCalledTimes(1);
+    }));
+
+    it('should call movement service for mouse movement', fakeAsync(() => {
+        const movementService  = TestBed.get(MovementService);
+        const intervalTime = 17;
+        const movementServiceMouseSpy = spyOn(movementService, 'updateMousePosition');
+
+        service.handleEvent(
+            new MousePositionUpdateEvent(
+                new Creature(
+                    new Location(10, 10),
+                    new Vector(0, 1),
+                    10,
+                    2,
+                    1
+                ),
+                new Location(0, 0)
+            )
+        );
+
+        expect(movementServiceMouseSpy).toHaveBeenCalledTimes(1);
     }));
 });

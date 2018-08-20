@@ -7,6 +7,7 @@ import {Location} from '../location';
 import {MovementAction} from '../movement-action.enum';
 import {Vector} from '../../import/vector';
 import {MovementEvent} from '../movement-event';
+import {MousePositionUpdateEvent} from '../mouse-position-update-event';
 
 describe('InputService', () => {
     let player;
@@ -100,5 +101,18 @@ describe('InputService', () => {
         expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.NONE));
 
         expect(eventSpy).toHaveBeenCalledTimes(5);
+    });
+
+    it('should correctly handle mouse move events', () => {
+        const eventSpy = spyOn(TestBed.get(EventQueueService), 'addEvent');
+        const mouseEvent = new MouseEvent('testEvent', {
+            clientX: 10,
+            clientY: 10
+        });
+
+        service.handleMouseMoveEvent(mouseEvent);
+
+        expect(eventSpy).toHaveBeenCalledTimes(1);
+        expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(player, new Location(1, 1)));
     });
 });

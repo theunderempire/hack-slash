@@ -66,19 +66,42 @@ describe('MovementService', () => {
     });
 
     it('should move as far as possible', () => {
-        creature = new Creature(new Location(89, 89), new Vector(0, 1), 10, 1, 1);
+        creature = new Creature(new Location(89, 89), new Vector(0, 1), 10, 10, 1);
         const creatureService = TestBed.get(CreatureService);
         const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([creature]);
 
         service.startDown(creature);
         service.moveCreatures();
-        expect(creature.getLocation().y).toBe(90);
+        expect(creature.getLocation().y).toBe(95);
         service.stopDown(creature);
 
         service.startRight(creature);
         service.moveCreatures();
-        expect(creature.getLocation().x).toBe(90);
+        expect(creature.getLocation().x).toBe(95);
+
         service.stopRight(creature);
         expect(getCreaturesSpy).toHaveBeenCalledTimes(2);
+
+        creature.location = new Location(10, 10);
+
+        creature.startUp();
+        service.moveCreatures();
+        expect(creature.location.y).toBe(5);
+        creature.stopUp();
+
+        creature.startLeft();
+        service.moveCreatures();
+        expect(creature.location.x).toBe(5);
+        creature.stopLeft();
+    });
+
+    it('should update mouse position', () => {
+        const newMousePosition = new Location(10, 10);
+
+        expect(service.mousePosition).toEqual(new Location(100, 100));
+
+        service.updateMousePosition(newMousePosition);
+
+        expect(service.mousePosition).toEqual(new Location(10, 10));
     });
 });

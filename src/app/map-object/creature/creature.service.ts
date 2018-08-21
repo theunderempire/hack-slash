@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {Creature} from './creature';
-import {Location} from '../map/location';
-import {Vector} from '../../import/vector/vector';
+import {Location} from '../../map/location';
+import {Vector} from '../../../import/vector/vector';
 
 @Injectable({
     providedIn: 'root'

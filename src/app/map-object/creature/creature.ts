@@ -1,7 +1,7 @@
-import {Location} from '../map/location';
-import {Vector} from '../../import/vector/vector';
-import {MapObject} from '../map/map-object';
-import {BoundingBox} from './bounding-box';
+import {Location} from '../../map/location';
+import {Vector} from '../../../import/vector/vector';
+import {MapObject} from '../map-object';
+import {BoundingBox} from '../bounding-box';
 
 
 export class Creature extends MapObject {

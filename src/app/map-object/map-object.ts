@@ -1,4 +1,4 @@
-import {BoundingBox} from '../creatures/bounding-box';
+import {BoundingBox} from './bounding-box';
 
 export class MapObject {
     constructor(protected location, protected size, private isPassable) {}

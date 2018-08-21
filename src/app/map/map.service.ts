@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import {MapObject} from './map-object';
+import {MapObject} from '../map-object/map-object';
 import {Location} from './location';
 import {QuadTree} from '../../import/quad-tree/quad-tree';
-import {Creature} from '../creatures/creature';
+import {Creature} from '../map-object/creature/creature';
 
 @Injectable({
     providedIn: 'root'

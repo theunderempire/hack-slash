@@ -1,4 +1,4 @@
-import {Creature} from '../../creatures/creature';
+import {Creature} from '../../map-object/creature/creature';
 import {Event} from './event';
 import {Location} from '../../map/location';
 

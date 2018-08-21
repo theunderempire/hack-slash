@@ -2,8 +2,8 @@ import { TestBed, inject } from '@angular/core/testing';
 
 import { CreatureService } from './creature.service';
 import {Creature} from './creature';
-import {Location} from '../map/location';
-import {Vector} from '../../import/vector/vector';
+import {Location} from '../../map/location';
+import {Vector} from '../../../import/vector/vector';
 
 describe('CreatureService', () => {
     let service;
@@ -23,7 +23,7 @@ describe('CreatureService', () => {
         expect(service.getPlayer()).toBeTruthy();
     });
 
-    it('should add creature to queue and get creatures', () => {
+    it('should add creature to queue and get map-object', () => {
         const creature = new Creature(new Location(0, 0), new Vector(0, 1), 50, .5, 2);
         let creatureList = service.getCreatures();
 

@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CanvasDrawerService } from './canvas-drawer.service';
-import {CreatureService} from '../../creatures/creature.service';
-import {Creature} from '../../creatures/creature';
+import {CreatureService} from '../../map-object/creature/creature.service';
+import {Creature} from '../../map-object/creature/creature';
 import {Location} from '../location';
 import {Vector} from '../../../import/vector/vector';
 import {MapService} from '../map.service';
@@ -37,7 +37,7 @@ describe('CanvasDrawerService', () => {
         expect(service.getCanvasHeight()).toEqual(650);
     });
 
-    it('should clear canvas then draw creatures', () => {
+    it('should clear canvas then draw map-object', () => {
         // const windowSpy = spyOn(window, 'innerWidth').and.returnValue(150);
         const clearCtxSpy = spyOn(ctx, 'clearRect');
 
@@ -46,7 +46,7 @@ describe('CanvasDrawerService', () => {
         expect(clearCtxSpy).toHaveBeenCalledTimes(1);
     });
 
-    it('should clear canvas then draw creatures', () => {
+    it('should clear canvas then draw map-object', () => {
         const mapServiceSpy = spyOn(TestBed.get(MapService), 'setCanvas');
         service.setCanvas({getContext: function () {
             return {

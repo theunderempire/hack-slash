@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 
-import {Creature} from '../creatures/creature';
+import {Creature} from '../map-object/creature/creature';
 import {InputService} from './input.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {Location} from '../map/location';

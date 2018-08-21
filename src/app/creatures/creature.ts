@@ -1,10 +1,13 @@
 import {Location} from '../map/location';
 import {Vector} from '../../import/vector/vector';
 import {MapObject} from '../map/map-object';
+import {BoundingBox} from './bounding-box';
 
 
 export class Creature extends MapObject {
     private isMoving: {};
+    private renderCanvas: HTMLCanvasElement;
+    private renderCtx: CanvasRenderingContext2D;
 
     constructor(
         location: Location,
@@ -21,10 +24,54 @@ export class Creature extends MapObject {
             Left: false,
             Right: false
         };
+
+        this.renderCanvas = document.createElement('canvas');
+        this.renderCtx = this.renderCanvas.getContext('2d');
+    }
+
+    private clearRenderCanvas() {
+        this.renderCtx.clearRect(0, 0, this.renderCanvas.width, this.renderCanvas.height);
+    }
+
+    private drawShape(points: Location[]) {
+        this.renderCtx.beginPath();
+        this.renderCtx.moveTo(points[0].x, points[0].y);
+        this.renderCtx.lineTo(points[1].x, points[1].y);
+        this.stroke(this.renderCtx, 1, '#F00');
+        this.renderCtx.closePath();
+
+        this.renderCtx.beginPath();
+        this.renderCtx.moveTo(points[1].x, points[1].y);
+        this.renderCtx.lineTo(points[2].x, points[2].y);
+        this.renderCtx.lineTo(points[3].x, points[3].y);
+        this.renderCtx.lineTo(points[0].x, points[0].y);
+        this.stroke(this.renderCtx, 1, '#000');
+        this.renderCtx.closePath();
     }
 
     private move(direction: string, dist?: number) {
         this.location['move' + direction](dist ? dist : this.speed);
+    }
+
+    private getRenderPoints(): Location[] {
+        const widestDimension = this.getWidestDimension();
+        const midpoint = new Location(widestDimension / 2, widestDimension / 2);
+        const halfSize = this.getHalfSize();
+        const facingAngle = this.facing.horizontalAngle();
+
+        return [
+            this.rotatePoint(midpoint, new Location(midpoint.x + halfSize, midpoint.y - halfSize), facingAngle),
+            this.rotatePoint(midpoint, new Location(midpoint.x + halfSize, midpoint.y + halfSize), facingAngle),
+            this.rotatePoint(midpoint, new Location(midpoint.x - halfSize, midpoint.y + halfSize), facingAngle),
+            this.rotatePoint(midpoint, new Location(midpoint.x - halfSize, midpoint.y - halfSize), facingAngle)
+        ];
+    }
+
+    private preRender() {
+        this.clearRenderCanvas();
+        this.drawShape(this.getRenderPoints());
+
+        return this.renderCanvas;
     }
 
     private startMoving(direction) {
@@ -62,29 +109,17 @@ export class Creature extends MapObject {
     }
 
     draw(ctx: CanvasRenderingContext2D): void {
-        const halfSize = this.getHalfSize();
-        const facingAngle = this.facing.horizontalAngle();
-
-        let point1 = new Location(this.location.x + halfSize, this.location.y - halfSize);
-        point1 = this.rotatePoint(this.location, point1, facingAngle);
-        let point2 = new Location(this.location.x + halfSize, this.location.y + halfSize);
-        point2 = this.rotatePoint(this.location, point2, facingAngle);
-        let point3 = new Location(this.location.x - halfSize, this.location.y + halfSize);
-        point3 = this.rotatePoint(this.location, point3, facingAngle);
-        let point4 = new Location(this.location.x - halfSize, this.location.y - halfSize);
-        point4 = this.rotatePoint(this.location, point4, facingAngle);
-
         ctx.beginPath();
-        ctx.moveTo(point1.x, point1.y);
-        ctx.lineTo(point2.x, point2.y);
-        this.stroke(ctx, 1, '#F00');
+        ctx.drawImage(this.preRender(), this.location.x, this.location.y);
+        ctx.closePath();
+    }
 
-        ctx.beginPath();
-        ctx.moveTo(point2.x, point2.y);
-        ctx.lineTo(point3.x, point3.y);
-        ctx.lineTo(point4.x, point4.y);
-        ctx.lineTo(point1.x, point1.y);
-        this.stroke(ctx, 1, '#000');
+    getBounds() {
+        return new BoundingBox(
+            this.location.x,
+            this.location.y,
+            this.getWidestDimension()
+        );
     }
 
     getMovementDirections() {

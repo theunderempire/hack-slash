@@ -35,4 +35,8 @@ export class MapObject {
     getSize() {
         return this.size;
     }
+
+    getWidestDimension() {
+        return Math.sqrt( (this.size * this.size) * 2 );
+    }
 }

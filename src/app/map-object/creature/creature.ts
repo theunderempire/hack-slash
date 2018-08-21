@@ -69,6 +69,10 @@ export class Creature extends MapObject {
 
     private preRender() {
         this.clearRenderCanvas();
+
+        // DEBUG show bounding box
+        // this.renderCtx.strokeRect(0, 0, this.getWidestDimension(), this.getWidestDimension());
+
         this.drawShape(this.getRenderPoints());
 
         return this.renderCanvas;
@@ -109,15 +113,19 @@ export class Creature extends MapObject {
     }
 
     draw(ctx: CanvasRenderingContext2D): void {
+        const halfSize = this.getWidestDimension() / 2;
+
         ctx.beginPath();
-        ctx.drawImage(this.preRender(), this.location.x, this.location.y);
+        ctx.drawImage(this.preRender(), this.location.x - halfSize, this.location.y - halfSize);
         ctx.closePath();
     }
 
-    getBounds() {
+    getBoundingBox() {
+        const halfWidest = this.getWidestDimension() / 2;
+
         return new BoundingBox(
-            this.location.x,
-            this.location.y,
+            this.location.x - halfWidest,
+            this.location.y - halfWidest,
             this.getWidestDimension()
         );
     }

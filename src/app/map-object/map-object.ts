@@ -10,7 +10,7 @@ export class MapObject {
         ctx.stroke();
     }
 
-    getBounds(): BoundingBox {
+    getBoundingBox(): BoundingBox {
         const halfSize = this.getHalfSize();
 
         return new BoundingBox(

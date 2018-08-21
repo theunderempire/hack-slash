@@ -26,13 +26,13 @@ export class MovementService {
         let result = false;
 
         if (creature !== candidate) {
-            const creatureBox = creature.getBounds();
-            const candidateBox = candidate.getBounds();
+            const creatureBox = creature.getBoundingBox();
+            const candidateBox = candidate.getBoundingBox();
 
-            result = creatureBox.x < candidateBox.x + candidateBox.size &&
-                creatureBox.x + creatureBox.size > candidateBox.x &&
-                creatureBox.y < candidateBox.y + candidateBox.size &&
-                creatureBox.y + creatureBox.size > candidateBox.y;
+            result = creatureBox.x <= candidateBox.x + candidateBox.size &&
+                creatureBox.x + creatureBox.size >= candidateBox.x &&
+                creatureBox.y <= candidateBox.y + candidateBox.size &&
+                creatureBox.y + creatureBox.size >= candidateBox.y;
         }
 
         return result;

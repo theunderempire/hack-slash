@@ -96,14 +96,10 @@ export class EventQueueService {
     }
 
     private startLoop() {
-        this.loop = window.setInterval(() => {
-            this.processEvents();
-            this.moveCreatures();
-            this.canvasDrawer.draw();
-        }, 1000 / 60);
+        this.processEvents();
+        this.moveCreatures();
+        this.canvasDrawer.draw();
 
-        // setTimeout(() => {
-        //     clearInterval(this.loop);
-        // }, 1000);
+        requestAnimationFrame(this.startLoop.bind(this));
     }
 }

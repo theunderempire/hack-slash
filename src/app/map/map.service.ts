@@ -17,10 +17,10 @@ export class MapService {
         this.objects = [];
         this.objects.push(
             new MapObject(new Location(100, 100), 50, false),
-            new MapObject(new Location(200, 100), 50, false),
+            new MapObject(new Location(400, 400), 50, false),
             new MapObject(new Location(400, 100), 50, false),
             new MapObject(new Location(100, 400), 50, false),
-            new MapObject(new Location(100, 100), 50, false)
+            new MapObject(new Location(250, 250), 50, false)
         );
     }
 

@@ -1,11 +1,13 @@
 import {Injectable} from '@angular/core';
 import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
-import {Event} from '../events/event';
-import {MovementService} from '../../map-object/movement.service';
-import {MovementAction} from '../events/movement-action.enum';
+import {Event} from '../../input/events/event';
+import {MovementService} from '../../map-object/handlers/movement.service';
+import {MovementAction} from '../../input/events/enums/movement-action.enum';
 import {DebugService} from '../../debug.service';
-import {MovementEvent} from '../events/movement-event';
-import {MousePositionUpdateEvent} from '../events/mouse-position-update-event';
+import {MovementEvent} from '../../input/events/movement-event';
+import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
+import {MouseClickEvent} from '../../input/events/mouse-click-event';
+import {CombatService} from '../../map-object/handlers/combat.service';
 
 @Injectable({
     providedIn: 'root'
@@ -17,6 +19,7 @@ export class EventQueueService {
     // This will be the thing that determines the loops and when things get drawn etc
     constructor(
         private canvasDrawer: CanvasDrawerService,
+        private combatService: CombatService,
         private debugService: DebugService,
         private movementService: MovementService,
     ) {
@@ -41,7 +44,17 @@ export class EventQueueService {
             this.handleMovementEvent(event);
         } else if (event instanceof MousePositionUpdateEvent) {
             this.handleMousePositionUpdateEvent(event);
+        } else if (event instanceof MouseClickEvent) {
+            this.handleMouseClickEvent(event);
         }
+    }
+
+    private handleMouseClickEvent(event: MouseClickEvent) {
+        if (this.debugService.debugEnabled) {
+            console.log('Executing event: ', event.constructor.name, event.button);
+        }
+
+        this.combatService.playerAttack();
     }
 
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {

@@ -25,6 +25,7 @@ export class Creature extends MapObject {
             Right: false
         };
 
+        this.facing = this.facing.normalize();
         this.renderCanvas = document.createElement('canvas');
         this.renderCtx = this.renderCanvas.getContext('2d');
     }
@@ -35,17 +36,19 @@ export class Creature extends MapObject {
 
     private drawShape(points: Location[]) {
         this.renderCtx.beginPath();
+        this.setStroke(this.renderCtx, 1, '#F00');
         this.renderCtx.moveTo(points[0].x, points[0].y);
         this.renderCtx.lineTo(points[1].x, points[1].y);
-        this.stroke(this.renderCtx, 1, '#F00');
+        this.renderCtx.stroke();
         this.renderCtx.closePath();
 
         this.renderCtx.beginPath();
+        this.setStroke(this.renderCtx, 1, '#000');
         this.renderCtx.moveTo(points[1].x, points[1].y);
         this.renderCtx.lineTo(points[2].x, points[2].y);
         this.renderCtx.lineTo(points[3].x, points[3].y);
         this.renderCtx.lineTo(points[0].x, points[0].y);
-        this.stroke(this.renderCtx, 1, '#000');
+        this.renderCtx.stroke();
         this.renderCtx.closePath();
     }
 
@@ -86,10 +89,9 @@ export class Creature extends MapObject {
         this.isMoving[direction] = false;
     }
 
-    private stroke(ctx: CanvasRenderingContext2D, width, color) {
+    protected setStroke(ctx: CanvasRenderingContext2D, width, color) {
         ctx.lineWidth = width;
         ctx.strokeStyle = color;
-        ctx.stroke();
     }
 
     // From https://stackoverflow.com/questions/2259476/rotating-a-point-about-another-point-2d
@@ -112,6 +114,10 @@ export class Creature extends MapObject {
         return pointToRotate;
     }
 
+    attack() {
+        // TODO
+    }
+
     draw(ctx: CanvasRenderingContext2D): void {
         const halfSize = this.getWidestDimension() / 2;
 
@@ -124,10 +130,14 @@ export class Creature extends MapObject {
         const halfWidest = this.getWidestDimension() / 2;
 
         return new BoundingBox(
-            this.location.x - halfWidest,
-            this.location.y - halfWidest,
+            new Location(this.location.x - halfWidest, this.location.y - halfWidest),
             this.getWidestDimension()
         );
+    }
+
+    getHitBox(): BoundingBox {
+        // TODO
+        return this.getBoundingBox();
     }
 
     getMovementDirections() {

@@ -4,10 +4,10 @@ import {Creature} from '../map-object/creature/creature';
 import {InputService} from './input.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {Location} from '../map/location';
-import {MovementAction} from '../events/events/movement-action.enum';
+import {MovementAction} from './events/enums/movement-action.enum';
 import {Vector} from '../../import/vector/vector';
-import {MovementEvent} from '../events/events/movement-event';
-import {MousePositionUpdateEvent} from '../events/events/mouse-position-update-event';
+import {MovementEvent} from './events/movement-event';
+import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
 
 describe('InputService', () => {
     let player;

@@ -2,14 +2,14 @@ import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
 
 import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
 import {Creature} from '../../map-object/creature/creature';
-import {Event} from '../events/event';
+import {Event} from '../../input/events/event';
 import {EventQueueService} from './event-queue.service';
 import {Location} from '../../map/location';
-import {MovementAction} from '../events/movement-action.enum';
-import {MovementService} from '../../map-object/movement.service';
+import {MovementAction} from '../../input/events/enums/movement-action.enum';
+import {MovementService} from '../../map-object/handlers/movement.service';
 import {Vector} from '../../../import/vector/vector';
-import {MovementEvent} from '../events/movement-event';
-import {MousePositionUpdateEvent} from '../events/mouse-position-update-event';
+import {MovementEvent} from '../../input/events/movement-event';
+import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 
 describe('EventQueueService', () => {
     let service;

@@ -1,9 +1,9 @@
-import {Creature} from '../../map-object/creature/creature';
 import {Event} from './event';
 import {Location} from '../../map/location';
+import {MapObject} from '../../map-object/map-object';
 
 export class MousePositionUpdateEvent extends Event {
-    constructor(public target: Creature, public position: Location) {
+    constructor(public target: MapObject, public position: Location) {
         super(target);
     }
 }

@@ -1,12 +1,12 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { MovementService } from './movement.service';
-import {Creature} from './creature/creature';
-import {Location} from '../map/location';
-import {MapService} from '../map/map.service';
-import {CreatureService} from './creature/creature.service';
-import {Vector} from '../../import/vector/vector';
-import {MapObject} from './map-object';
+import {Creature} from '../creature/creature';
+import {Location} from '../../map/location';
+import {MapService} from '../../map/map.service';
+import {CreatureService} from '../creature/creature.service';
+import {Vector} from '../../../import/vector/vector';
+import {MapObject} from '../map-object';
 
 describe('MovementService', () => {
     let creature;

@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
-import {MapService} from '../map/map.service';
-import {Creature} from './creature/creature';
-import {EventQueueService} from '../events/event-queue/event-queue.service';
-import {CreatureService} from './creature/creature.service';
-import {Direction} from '../map/direction.enum';
-import {Vector} from '../../import/vector/vector';
-import {Location} from '../map/location';
-import {MapObject} from './map-object';
+import {MapService} from '../../map/map.service';
+import {Creature} from '../creature/creature';
+import {EventQueueService} from '../../events/event-queue/event-queue.service';
+import {CreatureService} from '../creature/creature.service';
+import {Direction} from '../../map/direction.enum';
+import {Vector} from '../../../import/vector/vector';
+import {Location} from '../../map/location';
+import {MapObject} from '../map-object';
+import {Player} from '../creature/player/player';
 
 @Injectable({
     providedIn: 'root'
@@ -26,13 +27,17 @@ export class MovementService {
         let result = false;
 
         if (creature !== candidate) {
-            const creatureBox = creature.getBoundingBox();
             const candidateBox = candidate.getBoundingBox();
-
-            result = creatureBox.x <= candidateBox.x + candidateBox.size &&
-                creatureBox.x + creatureBox.size >= candidateBox.x &&
-                creatureBox.y <= candidateBox.y + candidateBox.size &&
-                creatureBox.y + creatureBox.size >= candidateBox.y;
+            const candidateLocation = candidateBox.getLocation();
+            const candidateSize = candidateBox.getSize();
+            const creatureBox = creature.getBoundingBox();
+            const creatureLocation = creatureBox.getLocation();
+            const creatureSize = creatureBox.getSize();
+            
+            result = creatureLocation.x <= candidateLocation.x + candidateSize &&
+                creatureLocation.x + creatureSize >= candidateLocation.x &&
+                creatureLocation.y <= candidateLocation.y + candidateSize &&
+                creatureLocation.y + creatureSize >= candidateLocation.y;
         }
 
         return result;
@@ -189,9 +194,14 @@ export class MovementService {
 
     updateCreatureFacing(creature: Creature) {
         const creatureLocation = creature.getLocation();
-        creature.setFacing(new Vector(
-            this.mousePosition.x - creatureLocation.x,
-            this.mousePosition.y - creatureLocation.y
-        ));
+
+        if (creature instanceof Player) {
+            creature.setFacing(new Vector(
+                this.mousePosition.x - creatureLocation.x,
+                this.mousePosition.y - creatureLocation.y
+            ));
+        } else {
+            // Do something else
+        }
     }
 }

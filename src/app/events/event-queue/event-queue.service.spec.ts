@@ -42,7 +42,7 @@ describe('EventQueueService', () => {
         tick(19);
         service.stopLoop();
 
-        expect(canvasSpy).toHaveBeenCalledTimes(1);
+        expect(canvasSpy).toHaveBeenCalledTimes(2);
     }));
 
     it('should add an event', fakeAsync(() => {
@@ -66,7 +66,7 @@ describe('EventQueueService', () => {
         service.stopLoop();
 
         expect(service.events.length).toBe(0);
-        expect(movementServiceSpy).toHaveBeenCalledTimes(1);
+        expect(movementServiceSpy).toHaveBeenCalledTimes(2);
     }));
 
     it('should call movement service for starts', fakeAsync(() => {

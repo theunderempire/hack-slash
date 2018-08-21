@@ -5,6 +5,7 @@ import {CreatureService} from '../../creatures/creature.service';
 import {Creature} from '../../creatures/creature';
 import {Location} from '../location';
 import {Vector} from '../../../import/vector/vector';
+import {MapService} from '../map.service';
 
 describe('CanvasDrawerService', () => {
     let service;
@@ -21,8 +22,6 @@ describe('CanvasDrawerService', () => {
 
         canvas = document.createElement('canvas');
         ctx = canvas.getContext('2d');
-        ctx.canvas.height = 100;
-        ctx.canvas.width = 150;
     });
 
     beforeEach(inject([CanvasDrawerService], (ss) => {
@@ -35,7 +34,7 @@ describe('CanvasDrawerService', () => {
     });
 
     it('should get canvas height', () => {
-        expect(service.getCanvasHeight()).toEqual(100);
+        expect(service.getCanvasHeight()).toEqual(650);
     });
 
     it('should clear canvas then draw creatures', () => {
@@ -48,8 +47,21 @@ describe('CanvasDrawerService', () => {
     });
 
     it('should clear canvas then draw creatures', () => {
-        service.setCanvas({getContext: function () { return null; }});
+        const mapServiceSpy = spyOn(TestBed.get(MapService), 'setCanvas');
+        service.setCanvas({getContext: function () {
+            return {
+                canvas: {
+                    height: 100,
+                    width: 100
+                },
+                clearRect: () => {},
+                rect: () => {},
+                stroke: () => {},
+            };
+        }});
         service.draw();
+
+        expect(mapServiceSpy).toHaveBeenCalledTimes(1);
     });
 
     it('should draw creature', () => {

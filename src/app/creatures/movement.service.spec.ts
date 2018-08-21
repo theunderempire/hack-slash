@@ -15,7 +15,11 @@ describe('MovementService', () => {
         TestBed.configureTestingModule({
             providers: [
                 MovementService,
-                {provide: MapService, useValue: {canvas: {height: 100, width: 100}}}
+                {provide: MapService, useValue: {
+                    canvas: {height: 100, width: 100},
+                        setCollisionObjects: function () {},
+                        getCollisionCandidates: function () { return []; }
+                }}
             ]
         });
 
@@ -62,7 +66,7 @@ describe('MovementService', () => {
         service.moveCreatures();
         expect(creature.getLocation().x).toBe(10);
 
-        expect(getCreaturesSpy).toHaveBeenCalledTimes(8);
+        expect(getCreaturesSpy).toHaveBeenCalledTimes(16);
     });
 
     it('should move as far as possible', () => {
@@ -80,7 +84,7 @@ describe('MovementService', () => {
         expect(creature.getLocation().x).toBe(95);
 
         service.stopRight(creature);
-        expect(getCreaturesSpy).toHaveBeenCalledTimes(2);
+        expect(getCreaturesSpy).toHaveBeenCalledTimes(4);
 
         creature.location = new Location(10, 10);
 

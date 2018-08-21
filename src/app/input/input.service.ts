@@ -19,7 +19,19 @@ export class InputService {
     ) {}
 
     handleMouseClickEvent(event: MouseEvent) {
-        const buttonType = event.button ? MouseButtonTypes.RIGHT_CLICK : MouseButtonTypes.LEFT_CLICK;
+        let buttonType;
+
+        switch (event.button) {
+            case 0:
+                buttonType = MouseButtonTypes.LEFT_CLICK;
+                break;
+            case 1:
+                buttonType = MouseButtonTypes.MIDDLE_CLICK;
+                break;
+            case 2:
+                buttonType = MouseButtonTypes.RIGHT_CLICK;
+                break;
+        }
 
         this.eventQueue.addEvent(
             new MouseClickEvent(this.creatureService.getPlayer(), buttonType)

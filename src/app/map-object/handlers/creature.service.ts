@@ -44,7 +44,6 @@ export class CreatureService {
     }
 
     removeCreature(creature: Creature) {
-        console.log('remove creature', creature);
         const creatureIndex = this.creatureQueue.indexOf(creature);
 
         this.creatureQueue.splice(creatureIndex, 1);

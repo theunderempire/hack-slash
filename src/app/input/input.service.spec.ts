@@ -8,8 +8,10 @@ import {MovementAction} from './events/enums/movement-action.enum';
 import {Vector} from '../../import/vector/vector';
 import {MovementEvent} from './events/movement-event';
 import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
+import {CreatureFactory} from '../map-object/creature/factory/creature.factory';
 
 describe('InputService', () => {
+    let creatureFactory;
     let player;
     let service;
 
@@ -18,7 +20,8 @@ describe('InputService', () => {
             providers: [InputService]
         });
 
-        player = new Creature(new Location(10, 10), new Vector(0, 1), 15, 2, 1);
+        creatureFactory = new CreatureFactory();
+        player = creatureFactory.getPlayer(new Location(10, 10), new Vector(0, 1));
     });
 
     beforeEach(inject([InputService], (ss) => {

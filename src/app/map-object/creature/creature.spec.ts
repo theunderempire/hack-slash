@@ -11,7 +11,9 @@ describe('Creature', () => {
             new Location(10, 10),
             new Vector(0, 1),
             10,
+            20,
             2,
+            [],
             1
         );
     });

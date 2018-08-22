@@ -4,8 +4,10 @@ import { CreatureService } from './creature.service';
 import {Creature} from '../creature/creature';
 import {Location} from '../../map/location';
 import {Vector} from '../../../import/vector/vector';
+import {CreatureFactory} from '../creature/factory/creature.factory';
 
 describe('CreatureService', () => {
+    let creatureFactory;
     let service;
 
     beforeEach(() => {
@@ -15,6 +17,7 @@ describe('CreatureService', () => {
     });
 
     beforeEach(inject([CreatureService], (ss) => {
+        creatureFactory = new CreatureFactory();
         service = ss;
     }));
 
@@ -24,19 +27,19 @@ describe('CreatureService', () => {
     });
 
     it('should add creature to queue and get map-object', () => {
-        const creature = new Creature(new Location(0, 0), new Vector(0, 1), 50, .5, 2);
+        const creature = creatureFactory.getGoblin(new Location(0, 0), new Vector(0, 1));
         let creatureList = service.getCreatures();
 
-        expect(creatureList.length).toBe(1);
+        expect(creatureList.length).toBe(2);
 
         service.addCreature(creature);
         creatureList = service.getCreatures();
 
-        expect(creatureList.length).toBe(2);
+        expect(creatureList.length).toBe(3);
     });
 
     it('should set player', () => {
-        const player = new Creature(new Location(0, 0), new Vector(0, 1), 10, .5, 2);
+        const player = new Creature(new Location(0, 0), new Vector(0, 1), 10, 20, .5, [], 1);
 
         service.setPlayer(player);
 

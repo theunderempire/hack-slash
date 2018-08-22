@@ -10,8 +10,10 @@ import {MovementService} from '../../map-object/handlers/movement.service';
 import {Vector} from '../../../import/vector/vector';
 import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
+import {CreatureFactory} from '../../map-object/creature/factory/creature.factory';
 
 describe('EventQueueService', () => {
+    let creatureFactory;
     let service;
 
     beforeEach(() => {
@@ -25,6 +27,7 @@ describe('EventQueueService', () => {
     });
 
     beforeEach(inject([EventQueueService], (ss) => {
+        creatureFactory = new CreatureFactory();
         service = ss;
     }));
 
@@ -49,13 +52,7 @@ describe('EventQueueService', () => {
         const movementServiceSpy = spyOn(TestBed.get(MovementService), 'moveCreatures');
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.NONE
         ));
 
@@ -79,52 +76,28 @@ describe('EventQueueService', () => {
 
         service.init();
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.START_MOVE_UP
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.START_MOVE_DOWN
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.START_MOVE_LEFT
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.START_MOVE_RIGHT
         ));
 
@@ -148,52 +121,28 @@ describe('EventQueueService', () => {
 
         service.init();
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.END_MOVE_UP
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.END_MOVE_DOWN
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.END_MOVE_LEFT
         ));
 
         tick(intervalTime);
 
         service.addEvent(new MovementEvent(
-            new Creature(
-                new Location(0, 0),
-                new Vector(0, 1),
-                10,
-                2,
-                1
-            ),
+            creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
             MovementAction.END_MOVE_RIGHT
         ));
 
@@ -214,13 +163,7 @@ describe('EventQueueService', () => {
 
         service.handleEvent(
             new MousePositionUpdateEvent(
-                new Creature(
-                    new Location(10, 10),
-                    new Vector(0, 1),
-                    10,
-                    2,
-                    1
-                ),
+                creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 1)),
                 new Location(0, 0)
             )
         );

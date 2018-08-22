@@ -6,10 +6,12 @@ import {Creature} from '../../map-object/creature/creature';
 import {Location} from '../location';
 import {Vector} from '../../../import/vector/vector';
 import {MapService} from '../map.service';
+import {CreatureFactory} from '../../map-object/creature/factory/creature.factory';
 
 describe('CanvasDrawerService', () => {
     let service;
     let canvas;
+    let creatureFactory;
     let ctx;
 
     beforeEach(() => {
@@ -21,6 +23,7 @@ describe('CanvasDrawerService', () => {
         });
 
         canvas = document.createElement('canvas');
+        creatureFactory = new CreatureFactory();
         ctx = canvas.getContext('2d');
     });
 
@@ -38,7 +41,6 @@ describe('CanvasDrawerService', () => {
     });
 
     it('should clear canvas then draw map-object', () => {
-        // const windowSpy = spyOn(window, 'innerWidth').and.returnValue(150);
         const clearCtxSpy = spyOn(ctx, 'clearRect');
 
         service.draw();
@@ -54,7 +56,10 @@ describe('CanvasDrawerService', () => {
                     height: 100,
                     width: 100
                 },
+                beginPath: () => {},
                 clearRect: () => {},
+                closePath: () => {},
+                drawImage: () => {},
                 rect: () => {},
                 stroke: () => {},
             };
@@ -65,8 +70,8 @@ describe('CanvasDrawerService', () => {
     });
 
     it('should draw creature', () => {
-        const player = new Creature(new Location(10, 10), new Vector(0, 1), 10, 2, 1);
-        const creature = new Creature(new Location(50, 50), new Vector(0, 1), 20, 1, 2);
+        const player = creatureFactory.getPlayer(new Location(10, 10), new Vector(0, 1));
+        const creature = creatureFactory.getGoblin(new Location(10, 10), new Vector(0, 1));
 
         const getCreaturesSpy = spyOn(TestBed.get(CreatureService), 'getCreatures').and.returnValue([
             player,

@@ -18,7 +18,7 @@ export class MapService {
     constructor() {
         this.quadTree = new QuadTree({x: 0, y: 0, width: 1400, height: 600}, false);
         this.objects = [];
-        const up = new Vector(0, 1);
+        const up = new Vector(0, -1);
         this.objects.push(
             new MapObject(new Location(100, 100), up, 50, false, []),
             new MapObject(new Location(400, 400), up, 50, false, []),

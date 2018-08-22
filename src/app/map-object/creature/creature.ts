@@ -7,8 +7,6 @@ import {Weapon} from '../item/weapon/weapon';
 
 export class Creature extends MapObject {
     private isMoving: {};
-    private renderCanvas: HTMLCanvasElement;
-    private renderCtx: CanvasRenderingContext2D;
 
     constructor(
         location: Location,
@@ -28,15 +26,9 @@ export class Creature extends MapObject {
         };
 
         this.facing = this.facing.normalize();
-        this.renderCanvas = document.createElement('canvas');
-        this.renderCtx = this.renderCanvas.getContext('2d');
     }
 
-    private clearRenderCanvas() {
-        this.renderCtx.clearRect(0, 0, this.renderCanvas.width, this.renderCanvas.height);
-    }
-
-    private drawShape(points: Location[]) {
+    protected drawShape(points: Location[]) {
         this.renderCtx.beginPath();
         this.setStroke(this.renderCtx, 1, '#F00');
         this.renderCtx.moveTo(points[0].x, points[0].y);
@@ -58,65 +50,12 @@ export class Creature extends MapObject {
         this.location['move' + direction](dist ? dist : this.speed);
     }
 
-    private getRenderPoints(): Location[] {
-        const widestDimension = this.getWidestDimension();
-        const midpoint = new Location(widestDimension / 2, widestDimension / 2);
-        const halfSize = this.getHalfSize();
-        const facingAngle = this.facing.horizontalAngle();
-
-        return [
-            this.rotatePoint(midpoint, new Location(midpoint.x + halfSize, midpoint.y - halfSize), facingAngle),
-            this.rotatePoint(midpoint, new Location(midpoint.x + halfSize, midpoint.y + halfSize), facingAngle),
-            this.rotatePoint(midpoint, new Location(midpoint.x - halfSize, midpoint.y + halfSize), facingAngle),
-            this.rotatePoint(midpoint, new Location(midpoint.x - halfSize, midpoint.y - halfSize), facingAngle)
-        ];
-    }
-
-    private preRender() {
-        this.clearRenderCanvas();
-
-        // DEBUG show bounding box
-        // this.renderCtx.strokeRect(0, 0, this.getWidestDimension(), this.getWidestDimension());
-
-        this.drawShape(this.getRenderPoints());
-
-        return this.renderCanvas;
-    }
-
     private startMoving(direction) {
         this.isMoving[direction] = true;
     }
 
     private stopMoving(direction: string) {
         this.isMoving[direction] = false;
-    }
-
-    // From https://stackoverflow.com/questions/2259476/rotating-a-point-about-another-point-2d
-    private rotatePoint(pivotPoint: Location, pointToRotate: Location, angle: number) {
-        const s = Math.sin(angle);
-        const c = Math.cos(angle);
-
-        // translate point back to origin:
-        pointToRotate.x -= pivotPoint.x;
-        pointToRotate.y -= pivotPoint.y;
-
-        // rotate point
-        const xNew = pointToRotate.x * c - pointToRotate.y * s;
-        const yNew = pointToRotate.x * s + pointToRotate.y * c;
-
-        // translate point back:
-        pointToRotate.x = xNew + pivotPoint.x;
-        pointToRotate.y = yNew + pivotPoint.y;
-
-        return pointToRotate;
-    }
-
-    draw(ctx: CanvasRenderingContext2D): void {
-        const halfSize = this.getWidestDimension() / 2;
-
-        ctx.beginPath();
-        ctx.drawImage(this.preRender(), this.location.x - halfSize, this.location.y - halfSize);
-        ctx.closePath();
     }
 
     getBoundingBox() {
@@ -127,11 +66,6 @@ export class Creature extends MapObject {
             this.facing,
             this.getWidestDimension()
         );
-    }
-
-    getHitBox(): BoundingBox {
-        // TODO
-        return this.getBoundingBox();
     }
 
     getMovementDirections() {

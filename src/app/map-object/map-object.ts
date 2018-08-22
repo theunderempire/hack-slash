@@ -13,12 +13,21 @@ export class MapObject extends BoundingBox {
         this.selectedWeapon = this.weapons[0];
     }
 
-    attack(): HitBox {
-        return this.selectedWeapon.attack(this.location, this);
+    protected drawShape(points: Location[]) {
+        this.renderCtx.beginPath();
+        this.setStroke(this.renderCtx, 1, '#000');
+        this.renderCtx.moveTo(points[0].x, points[0].y);
+        this.renderCtx.lineTo(points[1].x, points[1].y);
+        this.renderCtx.moveTo(points[1].x, points[1].y);
+        this.renderCtx.lineTo(points[2].x, points[2].y);
+        this.renderCtx.lineTo(points[3].x, points[3].y);
+        this.renderCtx.lineTo(points[0].x, points[0].y);
+        this.renderCtx.stroke();
+        this.renderCtx.closePath();
     }
 
-    getHitBox() {
-        return this.getBoundingBox();
+    attack(): HitBox {
+        return this.selectedWeapon.attack(this.location, this);
     }
 
     getBoundingBox(): BoundingBox {
@@ -45,9 +54,5 @@ export class MapObject extends BoundingBox {
 
     getSize() {
         return this.size;
-    }
-
-    getWidestDimension() {
-        return Math.sqrt( (this.size * this.size) * 2 );
     }
 }

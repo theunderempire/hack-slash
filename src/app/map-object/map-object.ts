@@ -1,26 +1,20 @@
-import {BoundingBox} from './bounding-box';
+import {BoundingBox} from './creature/bounding-box';
 import {Location} from '../map/location';
+import {Weapon} from './item/weapon/weapon';
+import {HitBox} from './creature/hit-box';
+import {Vector} from '../../import/vector/vector';
 
 export class MapObject extends BoundingBox {
-    constructor(protected location, protected size, private isPassable) {
-        super(location, size);
+    selectedWeapon: Weapon;
+
+    constructor(protected location, protected facing: Vector, protected size, private isPassable, protected weapons: Weapon[]) {
+        super(location, facing, size);
+        this.color = '#666';
+        this.selectedWeapon = this.weapons[0];
     }
 
-    protected setStroke(ctx, width: number, color: string) {
-        ctx.lineWidth = width;
-        ctx.strokeStyle = color;
-    }
-
-    draw(ctx: CanvasRenderingContext2D) {
-        const halfSize = this.getHalfSize();
-
-        ctx.save();
-        ctx.beginPath();
-        this.setStroke(ctx, 1, '#666');
-        ctx.rect(this.location.x - halfSize, this.location.y - halfSize, this.size, this.size);
-        ctx.stroke();
-        ctx.closePath();
-        ctx.restore();
+    attack(): HitBox {
+        return this.selectedWeapon.attack(this.location, this);
     }
 
     getHitBox() {
@@ -32,16 +26,17 @@ export class MapObject extends BoundingBox {
 
         return new BoundingBox(
             new Location(this.location.x - halfSize, this.location.y - halfSize),
+            this.facing,
             this.size
         );
     }
 
-    getIsPassable() {
-        return this.isPassable;
+    getFacing() {
+        return this.facing;
     }
 
-    getHalfSize() {
-        return this.size / 2;
+    getIsPassable() {
+        return this.isPassable;
     }
 
     getLocation() {

@@ -1,7 +1,8 @@
 import {Location} from '../../map/location';
 import {Vector} from '../../../import/vector/vector';
 import {MapObject} from '../map-object';
-import {BoundingBox} from '../bounding-box';
+import {BoundingBox} from './bounding-box';
+import {Weapon} from '../item/weapon/weapon';
 
 
 export class Creature extends MapObject {
@@ -11,12 +12,13 @@ export class Creature extends MapObject {
 
     constructor(
         location: Location,
-        private facing: Vector,
+        protected facing: Vector,
         size: number,
         private speed: number,
-        private id: number
+        protected weapons: Weapon[],
+        private id: number,
     ) {
-        super(location, size, false);
+        super(location, facing, size, false, weapons);
 
         this.isMoving = {
             Up: false,
@@ -89,11 +91,6 @@ export class Creature extends MapObject {
         this.isMoving[direction] = false;
     }
 
-    protected setStroke(ctx: CanvasRenderingContext2D, width, color) {
-        ctx.lineWidth = width;
-        ctx.strokeStyle = color;
-    }
-
     // From https://stackoverflow.com/questions/2259476/rotating-a-point-about-another-point-2d
     private rotatePoint(pivotPoint: Location, pointToRotate: Location, angle: number) {
         const s = Math.sin(angle);
@@ -114,10 +111,6 @@ export class Creature extends MapObject {
         return pointToRotate;
     }
 
-    attack() {
-        // TODO
-    }
-
     draw(ctx: CanvasRenderingContext2D): void {
         const halfSize = this.getWidestDimension() / 2;
 
@@ -131,6 +124,7 @@ export class Creature extends MapObject {
 
         return new BoundingBox(
             new Location(this.location.x - halfWidest, this.location.y - halfWidest),
+            this.facing,
             this.getWidestDimension()
         );
     }

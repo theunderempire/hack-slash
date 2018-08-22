@@ -2,7 +2,7 @@ import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@an
 import {InputService} from './input/input.service';
 import {CanvasDrawerService} from './map/canvasDrawer/canvas-drawer.service';
 import {EventQueueService} from './events/event-queue/event-queue.service';
-import {CreatureService} from './map-object/creature/creature.service';
+import {CreatureService} from './map-object/handlers/creature.service';
 
 @Component({
     selector: 'app-root',

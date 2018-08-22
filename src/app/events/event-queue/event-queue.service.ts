@@ -8,6 +8,8 @@ import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 import {MouseClickEvent} from '../../input/events/mouse-click-event';
 import {CombatService} from '../../map-object/handlers/combat.service';
+import {AttackEvent} from '../attack-event';
+import {MapService} from '../../map/map.service';
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +23,7 @@ export class EventQueueService {
         private canvasDrawer: CanvasDrawerService,
         private combatService: CombatService,
         private debugService: DebugService,
+        private mapService: MapService,
         private movementService: MovementService,
     ) {
         this.events = [];
@@ -39,8 +42,18 @@ export class EventQueueService {
         clearInterval(this.loop);
     }
 
+    private clearHitBoxes() {
+        this.mapService.clearHitBoxes();
+    }
+
+    private handleAttackEvent(event: AttackEvent) {
+        console.log('attack', event);
+    }
+
     private handleEvent(event: Event) {
-        if (event instanceof MovementEvent) {
+        if (event instanceof AttackEvent) {
+            this.handleAttackEvent(event);
+        } else if (event instanceof MovementEvent) {
             this.handleMovementEvent(event);
         } else if (event instanceof MousePositionUpdateEvent) {
             this.handleMousePositionUpdateEvent(event);
@@ -54,7 +67,7 @@ export class EventQueueService {
             console.log('Executing event: ', event.constructor.name, event.button);
         }
 
-        this.combatService.playerAttack();
+        this.combatService.initAttack(event.target);
     }
 
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
@@ -109,6 +122,7 @@ export class EventQueueService {
     }
 
     private startLoop() {
+        this.clearHitBoxes();
         this.processEvents();
         this.moveCreatures();
         this.canvasDrawer.draw();

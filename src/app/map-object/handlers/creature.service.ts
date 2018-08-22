@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import {Creature} from './creature';
+import {Creature} from '../creature/creature';
 import {Location} from '../../map/location';
 import {Vector} from '../../../import/vector/vector';
-import {CreatureFactory} from './factory/creature.factory';
-import {Player} from './player/player';
+import {CreatureFactory} from '../creature/factory/creature.factory';
+import {Player} from '../creature/player/player';
 
 @Injectable({
     providedIn: 'root'
@@ -43,7 +43,7 @@ export class CreatureService {
         return this.player;
     }
 
-    setPlayer(player: Creature) {
+    setPlayer(player: Player) {
         this.player = player;
     }
 }

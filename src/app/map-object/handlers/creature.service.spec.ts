@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CreatureService } from './creature.service';
-import {Creature} from './creature';
+import {Creature} from '../creature/creature';
 import {Location} from '../../map/location';
 import {Vector} from '../../../import/vector/vector';
 

@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {KeyCodes} from './events/enums/key-codes.enum';
-import {CreatureService} from '../map-object/creature/creature.service';
+import {CreatureService} from '../map-object/handlers/creature.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {MovementAction} from './events/enums/movement-action.enum';
 import {MovementEvent} from './events/movement-event';

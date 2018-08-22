@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { CanvasDrawerService } from './canvas-drawer.service';
-import {CreatureService} from '../../map-object/creature/creature.service';
+import {CreatureService} from '../../map-object/handlers/creature.service';
 import {Creature} from '../../map-object/creature/creature';
 import {Location} from '../location';
 import {Vector} from '../../../import/vector/vector';

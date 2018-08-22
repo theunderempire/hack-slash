@@ -4,7 +4,7 @@ import { MovementService } from './movement.service';
 import {Creature} from '../creature/creature';
 import {Location} from '../../map/location';
 import {MapService} from '../../map/map.service';
-import {CreatureService} from '../creature/creature.service';
+import {CreatureService} from './creature.service';
 import {Vector} from '../../../import/vector/vector';
 import {MapObject} from '../map-object';
 

@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
-import {CreatureService} from '../creature/creature.service';
+import {MapObject} from '../map-object';
+import {MapService} from '../../map/map.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class CombatService {
 
-    constructor(private creatureService: CreatureService) {}
+    constructor(private mapService: MapService) {}
 
-    playerAttack() {
-        this.creatureService.getPlayer().attack();
+    initAttack(mapObject: MapObject) {
+        this.mapService.addMapObject(mapObject.attack());
     }
 }

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {MapObject} from '../map-object';
 import {HitBox} from '../creature/hit-box';
+import {Location} from '../../map/location';
 
 @Injectable({
     providedIn: 'root'
@@ -19,10 +20,7 @@ export class CollisionService {
             const creatureLocation = creatureBox.getLocation();
             const creatureSize = creatureBox.getSize();
 
-            result = creatureLocation.x <= candidateLocation.x + candidateSize &&
-                creatureLocation.x + creatureSize >= candidateLocation.x &&
-                creatureLocation.y <= candidateLocation.y + candidateSize &&
-                creatureLocation.y + creatureSize >= candidateLocation.y;
+            result = this.doesCollide(creatureLocation, creatureSize, candidateLocation, candidateSize);
         }
 
         return result;
@@ -39,12 +37,22 @@ export class CollisionService {
             const creatureLocation = creatureBox.getLocation();
             const creatureSize = creatureBox.getSize();
 
-            result = creatureLocation.x <= candidateLocation.x + candidateSize &&
-                creatureLocation.x + creatureSize >= candidateLocation.x &&
-                creatureLocation.y <= candidateLocation.y + candidateSize &&
-                creatureLocation.y + creatureSize >= candidateLocation.y;
+            result = this.doesCollide(creatureLocation, creatureSize, candidateLocation, candidateSize);
         }
 
         return result;
+    }
+
+    private static doesCollide(
+        creatureLocation: Location,
+        creatureSize: number,
+        candidateLocation: Location,
+        candidateSize: number
+    ) {
+        // TODO: for rotated boxes, rotate the location back to straight up and down, then compare
+        return creatureLocation.x <= candidateLocation.x + candidateSize &&
+            creatureLocation.x + creatureSize >= candidateLocation.x &&
+            creatureLocation.y <= candidateLocation.y + candidateSize &&
+            creatureLocation.y + creatureSize >= candidateLocation.y;
     }
 }

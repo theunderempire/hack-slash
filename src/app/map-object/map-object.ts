@@ -6,10 +6,20 @@ import {Vector} from '../../import/vector/vector';
 
 export class MapObject extends BoundingBox {
     selectedWeapon: Weapon;
+    protected currentHealth: number;
 
-    constructor(protected location, protected facing: Vector, protected size, private isPassable, protected weapons: Weapon[]) {
+    constructor(
+        protected location,
+        protected facing: Vector,
+        protected size,
+        protected health: number,
+        protected damageable: boolean,
+        private isPassable,
+        protected weapons: Weapon[]
+    ) {
         super(location, facing, size);
         this.color = '#666';
+        this.currentHealth = health;
         this.selectedWeapon = this.weapons[0];
     }
 
@@ -40,6 +50,10 @@ export class MapObject extends BoundingBox {
         );
     }
 
+    getCurrentHealth() {
+        return this.currentHealth;
+    }
+
     getFacing() {
         return this.facing;
     }
@@ -54,5 +68,9 @@ export class MapObject extends BoundingBox {
 
     getSize() {
         return this.size;
+    }
+
+    takeDamage(damage: number) {
+        this.currentHealth -= damage;
     }
 }

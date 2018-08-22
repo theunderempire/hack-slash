@@ -5,6 +5,6 @@ import {WeaponFactory} from '../../item/weapon/factory/weapon-factory';
 
 export class Goblin extends Creature {
     constructor(location: Location, facing: Vector, id: number) {
-        super(location, facing, 10, 3, [WeaponFactory.getDagger()], id);
+        super(location, facing, 10, 5, 3, [WeaponFactory.getDagger()], id);
     }
 }

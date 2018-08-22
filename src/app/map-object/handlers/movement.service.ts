@@ -8,6 +8,7 @@ import {Vector} from '../../../import/vector/vector';
 import {Location} from '../../map/location';
 import {MapObject} from '../map-object';
 import {Player} from '../creature/player/player';
+import {CollisionService} from '../service/collision.service';
 
 @Injectable({
     providedIn: 'root'
@@ -23,32 +24,12 @@ export class MovementService {
         this.mousePosition = new Location(100, 100);
     }
 
-    private detectCollision(creature: Creature, candidate: MapObject): boolean {
-        let result = false;
-
-        if (creature !== candidate) {
-            const candidateBox = candidate.getBoundingBox();
-            const candidateLocation = candidateBox.getLocation();
-            const candidateSize = candidateBox.getSize();
-            const creatureBox = creature.getBoundingBox();
-            const creatureLocation = creatureBox.getLocation();
-            const creatureSize = creatureBox.getSize();
-            
-            result = creatureLocation.x <= candidateLocation.x + candidateSize &&
-                creatureLocation.x + creatureSize >= candidateLocation.x &&
-                creatureLocation.y <= candidateLocation.y + candidateSize &&
-                creatureLocation.y + creatureSize >= candidateLocation.y;
-        }
-
-        return result;
-    }
-
     private detectCollisionForCreature(creature: Creature) {
         this.mapService.setCollisionObjects(this.creatureService.getCreatures());
         const candidates = this.mapService.getCollisionCandidates(creature);
 
         for (const candidate of candidates) {
-            if (this.detectCollision(creature, candidate)) {
+            if (CollisionService.detectCollision(creature, candidate)) {
                 this.reverseCreature(creature);
             }
         }

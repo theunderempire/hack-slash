@@ -3,7 +3,7 @@ import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service'
 import {Event} from '../../input/events/event';
 import {MovementService} from '../../map-object/handlers/movement.service';
 import {MovementAction} from '../../input/events/enums/movement-action.enum';
-import {DebugService} from '../../debug.service';
+import {DebugService} from '../../services/debug.service';
 import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 import {MouseClickEvent} from '../../input/events/mouse-click-event';
@@ -44,6 +44,10 @@ export class EventQueueService {
 
     private clearHitBoxes() {
         this.mapService.clearHitBoxes();
+    }
+
+    private detectHits() {
+        this.combatService.detectHits();
     }
 
     private handleAttackEvent(event: AttackEvent) {
@@ -124,6 +128,7 @@ export class EventQueueService {
     private startLoop() {
         this.clearHitBoxes();
         this.processEvents();
+        this.detectHits();
         this.moveCreatures();
         this.canvasDrawer.draw();
 

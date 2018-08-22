@@ -10,13 +10,14 @@ export class Creature extends MapObject {
 
     constructor(
         location: Location,
-        protected facing: Vector,
+        facing: Vector,
         size: number,
+        health: number,
         private speed: number,
-        protected weapons: Weapon[],
+        weapons: Weapon[],
         private id: number,
     ) {
-        super(location, facing, size, false, weapons);
+        super(location, facing, size, health, true, false, weapons);
 
         this.isMoving = {
             Up: false,
@@ -66,6 +67,10 @@ export class Creature extends MapObject {
             this.facing,
             this.getWidestDimension()
         );
+    }
+
+    getHealth() {
+        return this.health;
     }
 
     getMovementDirections() {

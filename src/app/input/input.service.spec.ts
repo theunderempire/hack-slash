@@ -1,6 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
-
-import {Creature} from '../map-object/creature/creature';
+import {inject, TestBed} from '@angular/core/testing';
 import {InputService} from './input.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {Location} from '../map/location';
@@ -9,6 +7,8 @@ import {Vector} from '../../import/vector/vector';
 import {MovementEvent} from './events/movement-event';
 import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
 import {CreatureFactory} from '../map-object/creature/factory/creature.factory';
+import {MouseClickEvent} from './events/mouse-click-event';
+import {MouseButtonTypes} from './events/enums/mouse-button-types.enum';
 
 describe('InputService', () => {
     let creatureFactory;
@@ -117,5 +117,33 @@ describe('InputService', () => {
 
         expect(eventSpy).toHaveBeenCalledTimes(1);
         expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(player, new Location(1, 1)));
+    });
+
+    it('should correctly handle mouse click events', () => {
+        const eventSpy = spyOn(TestBed.get(EventQueueService), 'addEvent');
+        let mouseEvent = new MouseEvent('testEvent', {
+            button: 0
+        });
+
+        service.handleMouseClickEvent(mouseEvent);
+
+        expect(eventSpy).toHaveBeenCalledTimes(1);
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.LEFT_CLICK));
+
+        mouseEvent = new MouseEvent('testEvent', {
+            button: 1
+        });
+        service.handleMouseClickEvent(mouseEvent);
+
+        expect(eventSpy).toHaveBeenCalledTimes(2);
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.MIDDLE_CLICK));
+
+        mouseEvent = new MouseEvent('testEvent', {
+            button: 2
+        });
+        service.handleMouseClickEvent(mouseEvent);
+
+        expect(eventSpy).toHaveBeenCalledTimes(3);
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.RIGHT_CLICK));
     });
 });

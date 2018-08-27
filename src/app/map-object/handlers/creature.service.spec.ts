@@ -45,4 +45,8 @@ describe('CreatureService', () => {
 
         expect(service.getPlayer()).toBe(player);
     });
+
+    it('should remove creature', () => {
+        // TODO:
+    });
 });

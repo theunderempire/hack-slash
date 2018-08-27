@@ -31,7 +31,10 @@ export class CombatService {
             const candidates = this.mapService.getCollisionCandidates(hitBox);
 
             for (const candidate of candidates) {
-                if (CollisionService.detectHitBoxCollision(hitBox, candidate) && candidate.canTakeDamage()) {
+                if (hitBox.getOwner() !== candidate &&
+                    CollisionService.detectHitBoxCollision(hitBox, candidate) &&
+                    candidate.canTakeDamage()
+                ) {
                     this.dealDamageToObject(candidate, hitBox.getDamage());
                 }
             }

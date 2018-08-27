@@ -69,10 +69,6 @@ export class Creature extends MapObject {
         );
     }
 
-    getHealth() {
-        return this.health;
-    }
-
     getMovementDirections() {
         return this.isMoving;
     }

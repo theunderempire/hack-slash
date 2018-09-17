@@ -10,6 +10,7 @@ import {MouseClickEvent} from '../../input/events/mouse-click-event';
 import {CombatService} from '../../map-object/handlers/combat.service';
 import {AttackEvent} from '../attack-event';
 import {MapService} from '../../map/map.service';
+import {MapObject} from '../../map-object/map-object';
 
 @Injectable({
     providedIn: 'root'
@@ -51,7 +52,7 @@ export class EventQueueService {
     }
 
     private handleAttackEvent(event: AttackEvent) {
-        console.log('attack', event);
+        this.initAttack(event.target);
     }
 
     private handleEvent(event: Event) {
@@ -71,7 +72,7 @@ export class EventQueueService {
             console.log('Executing event: ', event.constructor.name, event.button);
         }
 
-        this.combatService.initAttack(event.target);
+        this.initAttack(event.target);
     }
 
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
@@ -113,6 +114,10 @@ export class EventQueueService {
                 this.movementService.startRight(event.target);
                 break;
         }
+    }
+
+    private initAttack(attacker: MapObject) {
+        this.combatService.initAttack(attacker);
     }
 
     private moveCreatures() {

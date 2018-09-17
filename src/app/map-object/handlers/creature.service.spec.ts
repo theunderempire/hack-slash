@@ -47,6 +47,17 @@ describe('CreatureService', () => {
     });
 
     it('should remove creature', () => {
-        // TODO:
+        const goblin = creatureFactory.getGoblin(
+            new Location(10, 10),
+            new Vector(0, 1)
+        );
+
+        service.addCreature(goblin);
+
+        expect(service.getCreatures().length).toBe(3);
+
+        service.removeCreature(goblin);
+
+        expect(service.getCreatures().length).toBe(2);
     });
 });

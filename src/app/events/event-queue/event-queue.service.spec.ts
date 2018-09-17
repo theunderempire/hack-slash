@@ -1,8 +1,6 @@
 import {fakeAsync, inject, TestBed, tick} from '@angular/core/testing';
 
 import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
-import {Creature} from '../../map-object/creature/creature';
-import {Event} from '../../input/events/event';
 import {EventQueueService} from './event-queue.service';
 import {Location} from '../../map/location';
 import {MovementAction} from '../../input/events/enums/movement-action.enum';
@@ -11,6 +9,11 @@ import {Vector} from '../../../import/vector/vector';
 import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 import {CreatureFactory} from '../../map-object/creature/factory/creature.factory';
+import {MouseClickEvent} from '../../input/events/mouse-click-event';
+import {MouseButtonTypes} from '../../input/events/enums/mouse-button-types.enum';
+import {CombatService} from '../../map-object/handlers/combat.service';
+import {DebugService} from '../../services/debug.service';
+import {AttackEvent} from '../attack-event';
 
 describe('EventQueueService', () => {
     let creatureFactory;
@@ -20,6 +23,7 @@ describe('EventQueueService', () => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: CanvasDrawerService, useValue: {draw: function () {}}},
+                {provide: DebugService, useValue: {debugEnabled: false}},
                 EventQueueService,
                 MovementService
             ]
@@ -158,7 +162,6 @@ describe('EventQueueService', () => {
 
     it('should call movement service for mouse movement', fakeAsync(() => {
         const movementService  = TestBed.get(MovementService);
-        const intervalTime = 17;
         const movementServiceMouseSpy = spyOn(movementService, 'updateMousePosition');
 
         service.handleEvent(
@@ -169,5 +172,43 @@ describe('EventQueueService', () => {
         );
 
         expect(movementServiceMouseSpy).toHaveBeenCalledTimes(1);
+    }));
+
+    it('should call movement service for mouse click event', fakeAsync(() => {
+        const combatServiceSpy = spyOn(TestBed.get(CombatService), 'initAttack');
+        const goblin = creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 0));
+
+        service.init();
+
+        service.addEvent(
+            new MouseClickEvent(
+                goblin,
+                MouseButtonTypes.LEFT_CLICK
+            )
+        );
+
+        tick(100);
+
+        expect(combatServiceSpy).toHaveBeenCalledTimes(1);
+        expect(combatServiceSpy).toHaveBeenCalledWith(goblin);
+    }));
+
+    it('should call movement service for attack event', fakeAsync(() => {
+        const combatServiceSpy = spyOn(TestBed.get(CombatService), 'initAttack');
+        const goblin = creatureFactory.getGoblin(new Location(10, 10), new Vector(1, 0));
+
+        service.init();
+
+        service.addEvent(
+            new AttackEvent(
+                goblin,
+                goblin.attack()
+            )
+        );
+
+        tick(100);
+
+        expect(combatServiceSpy).toHaveBeenCalledTimes(1);
+        expect(combatServiceSpy).toHaveBeenCalledWith(goblin);
     }));
 });

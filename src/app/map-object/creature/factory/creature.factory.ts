@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {Player} from '../player/player';
 import {Vector} from '../../../../import/vector/vector';
 import {Location} from '../../../map/location';
-import {Goblin} from '../types/goblin';
+import {Goblin} from '../types/goblin/goblin';
 import {WeaponFactory} from '../../item/weapon/factory/weapon-factory';
 
 @Injectable({

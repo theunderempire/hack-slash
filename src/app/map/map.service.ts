@@ -18,9 +18,10 @@ export class MapService {
     private quadTree: QuadTree;
 
     constructor(private creatureService: CreatureService) {
+        const up = new Vector(0, -1);
+
         this.quadTree = new QuadTree({x: 0, y: 0, width: 1400, height: 600}, false);
         this.objects = [];
-        const up = new Vector(0, -1);
         this.objects.push(
             MapObjectFactory.getWall(new Location(100, 100), up),
             MapObjectFactory.getWall(new Location(400, 400), up),

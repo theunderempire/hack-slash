@@ -27,4 +27,12 @@ describe('Location', () => {
         location.moveRight(10);
         expect(location.x).toBe(10);
     });
+
+    it('should clone itself', () => {
+        location.x = 20;
+        const clone = location.clone();
+
+        expect(clone.x).toEqual(20);
+        expect(clone.y).toEqual(10);
+    });
 });

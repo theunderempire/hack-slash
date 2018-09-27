@@ -19,7 +19,14 @@ export class EventQueueService {
     events: Event[];
     loop: number;
 
-    // This will be the thing that determines the loops and when things get drawn etc
+    /**
+     * Handles all events that are created throughout the execution of the application
+     * @param canvasDrawer
+     * @param combatService
+     * @param debugService
+     * @param mapService
+     * @param movementService
+     */
     constructor(
         private canvasDrawer: CanvasDrawerService,
         private combatService: CombatService,
@@ -31,30 +38,54 @@ export class EventQueueService {
         this.movementService.setEventQueue(this);
     }
 
-    init() {
-        this.startLoop();
-    }
-
+    /**
+     * Adds an event to the queue
+     * @param event
+     */
     addEvent(event: Event) {
         this.events.push(event);
     }
 
+    /**
+     * Initialization function
+     */
+    init() {
+        this.startLoop();
+    }
+
+    /**
+     * Stops the event processing loop
+     */
     stopLoop() {
         clearInterval(this.loop);
     }
 
+    /**
+     * Removes all HitBoxes from the MapService
+     */
     private clearHitBoxes() {
         this.mapService.clearHitBoxes();
     }
 
+    /**
+     * Calls the CombatService to detect if a hit occurs
+     */
     private detectHits() {
         this.combatService.detectHits();
     }
 
+    /**
+     * Handles an attack event
+     * @param event
+     */
     private handleAttackEvent(event: AttackEvent) {
         this.initAttack(event.target);
     }
 
+    /**
+     * Handles the various types of events
+     * @param event
+     */
     private handleEvent(event: Event) {
         if (event instanceof AttackEvent) {
             this.handleAttackEvent(event);
@@ -67,6 +98,10 @@ export class EventQueueService {
         }
     }
 
+    /**
+     * Handles a MouseClickEvent
+     * @param event
+     */
     private handleMouseClickEvent(event: MouseClickEvent) {
         if (this.debugService.debugEnabled) {
             console.log('Executing event: ', event.constructor.name, event.button);
@@ -75,6 +110,10 @@ export class EventQueueService {
         this.initAttack(event.target);
     }
 
+    /**
+     * Handles a MousePositionUpdateEvent
+     * @param event
+     */
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
         if (this.debugService.debugEnabled) {
             console.log('Executing event: ', event.constructor.name, event.position);
@@ -83,6 +122,10 @@ export class EventQueueService {
         this.movementService.updateMousePosition(event.position);
     }
 
+    /**
+     * Handles a MovementEvent
+     * @param event
+     */
     private handleMovementEvent(event: MovementEvent) {
         if (this.debugService.debugEnabled) {
             console.log('Executing event: ', event.constructor.name, event.action);
@@ -116,20 +159,33 @@ export class EventQueueService {
         }
     }
 
+    /**
+     * Initiates an attack from a MapObject
+     * @param attacker
+     */
     private initAttack(attacker: MapObject) {
         this.combatService.initAttack(attacker);
     }
 
+    /**
+     * Updates the creatures' positions
+     */
     private moveCreatures() {
         this.movementService.moveCreatures();
     }
 
+    /**
+     * Processes any events in the queue
+     */
     private processEvents() {
         while (this.events.length) {
             this.handleEvent(this.events.shift());
         }
     }
 
+    /**
+     * Begins the event processing loop
+     */
     private startLoop() {
         this.clearHitBoxes();
         this.processEvents();

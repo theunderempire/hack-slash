@@ -13,10 +13,14 @@ import {CreatureService} from '../map-object/handlers/creature.service';
     providedIn: 'root'
 })
 export class MapService {
-    canvas: HTMLCanvasElement;
+    private canvas: HTMLCanvasElement;
     private objects: BoundingBox[];
     private quadTree: QuadTree;
 
+    /**
+     * Holds all MapObjects (Non-creatures) during the execution of the application
+     * @param creatureService
+     */
     constructor(private creatureService: CreatureService) {
         const up = new Vector(0, -1);
 
@@ -31,46 +35,70 @@ export class MapService {
         );
     }
 
-    private removeMapObject(object: MapObject) {
-        const objectIndex = this.objects.indexOf(object);
-
-        this.objects.splice(objectIndex, 1);
-    }
-
+    /**
+     * Adds a BoundingBox to the objects array
+     * @param mapObject BoundingBox
+     */
     addMapObject(mapObject: BoundingBox) {
         this.objects.push(mapObject);
     }
 
+    /**
+     * Clears all HitBoxes from the objects array
+     */
     clearHitBoxes() {
         this.objects = this.objects.filter((object) => {
             return !(object instanceof HitBox);
         });
     }
 
+    /**
+     * Returns the canvas element
+     */
+    getCanvas(): HTMLCanvasElement {
+        return this.canvas;
+    }
+
+    /**
+     * Returns the possible collision candidates with the BoundingBox passed
+     * @param creature
+     */
     getCollisionCandidates(creature: BoundingBox): MapObject[] {
         return this.quadTree.retrieve(creature);
     }
 
+    /**
+     * Returns all HitBoxes currently on the map
+     */
     getHitBoxes(): HitBox[] {
-        const hitBoxes = [];
+        let hitBoxes;
 
-        for (const object of this.objects) {
-            if (object instanceof HitBox) {
-                hitBoxes.push(object);
-            }
-        }
+        hitBoxes = this.objects.filter(function (object: BoundingBox) {
+            return object instanceof HitBox;
+        });
 
         return hitBoxes;
     }
 
+    /**
+     * Returns all non-creatures on the map
+     */
     getMapObjects(): BoundingBox[] {
         return this.objects;
     }
 
+    /**
+     * Sets the canvas element
+     * @param canvas
+     */
     setCanvas(canvas: HTMLCanvasElement) {
         this.canvas = canvas;
     }
 
+    /**
+     * Removes the passed object from the correct object array, whether creature or map object
+     * @param object
+     */
     removeObject(object: MapObject) {
         if (object instanceof Creature) {
             this.creatureService.removeCreature(object);
@@ -79,9 +107,23 @@ export class MapService {
         }
     }
 
+    /**
+     * Fills the collision detection with all eligible objects
+     * @param creatures
+     */
     setCollisionObjects(creatures: Creature[]) {
         this.quadTree.clear();
         this.quadTree.insert(this.objects);
         this.quadTree.insert(creatures);
+    }
+
+    /**
+     * Removes map objects from this object array
+     * @param object
+     */
+    private removeMapObject(object: MapObject) {
+        const objectIndex = this.objects.indexOf(object);
+
+        this.objects.splice(objectIndex, 1);
     }
 }

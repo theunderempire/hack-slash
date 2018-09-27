@@ -10,10 +10,16 @@ import {CreatureService} from './map-object/handlers/creature.service';
     styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements AfterViewInit {
+    @ViewChild('displayCanvas') displayCanvas: ElementRef;
     title = 'hack/slash';
 
-    @ViewChild('displayCanvas') displayCanvas: ElementRef;
-
+    /**
+     * Main application component
+     * @param canvasDrawer
+     * @param creatureService
+     * @param eventQueue
+     * @param inputService
+     */
     constructor(
         private canvasDrawer: CanvasDrawerService,
         private creatureService: CreatureService,
@@ -21,26 +27,45 @@ export class AppComponent implements AfterViewInit {
         private inputService: InputService
     ) {}
 
-    @HostListener('window:keyup', ['$event'])
-    keyUp(event: KeyboardEvent) {
-        this.inputService.handleKeyUpEvent(event);
-    }
-
+    /**
+     * Handles keyDown events
+     * @param event
+     */
     @HostListener('window:keydown', ['$event'])
     keyDown(event: KeyboardEvent) {
         this.inputService.handleKeyDownEvent(event);
     }
 
-    @HostListener('window:mousemove', ['$event'])
-    mouseMove(event: MouseEvent) {
-        this.inputService.handleMouseMoveEvent(event);
+    /**
+     * Handles keyUp events
+     * @param event
+     */
+    @HostListener('window:keyup', ['$event'])
+    keyUp(event: KeyboardEvent) {
+        this.inputService.handleKeyUpEvent(event);
     }
 
+    /**
+     * Handles mouse click events
+     * @param event
+     */
     @HostListener('window:click', ['$event'])
     mouseClick(event: MouseEvent) {
         this.inputService.handleMouseClickEvent(event);
     }
 
+    /**
+     * Handles mouse move events
+     * @param event
+     */
+    @HostListener('window:mousemove', ['$event'])
+    mouseMove(event: MouseEvent) {
+        this.inputService.handleMouseMoveEvent(event);
+    }
+
+    /**
+     * Init
+     */
     ngAfterViewInit() {
         this.canvasDrawer.setCanvas(this.displayCanvas.nativeElement);
         this.eventQueue.init();

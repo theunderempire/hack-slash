@@ -116,7 +116,7 @@ describe('InputService', () => {
         service.handleMouseMoveEvent(mouseEvent);
 
         expect(eventSpy).toHaveBeenCalledTimes(1);
-        expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(player, new Location(1, 1)));
+        expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(player, new Location(-437, 1)));
     });
 
     it('should correctly handle mouse click events', () => {

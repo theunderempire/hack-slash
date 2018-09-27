@@ -67,7 +67,7 @@ export class MovementService {
     }
 
     private moveDown(creature: Creature) {
-        const canvasHeight = this.mapService.canvas.height;
+        const canvasHeight = this.mapService.getCanvas().height;
         const creatureHalfSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
         const distFromBottomEdge = canvasHeight - (creatureLocation.y + creatureHalfSize);
@@ -91,7 +91,7 @@ export class MovementService {
     }
 
     private moveRight(creature: Creature) {
-        const canvasWidth = this.mapService.canvas.width;
+        const canvasWidth = this.mapService.getCanvas().width;
         const creatureSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
         const distFromRightEdge = canvasWidth - (creatureLocation.x + creatureSize);

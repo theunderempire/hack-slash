@@ -7,7 +7,7 @@
       "jasmine",
       "node"
     ],
-    "sourceMap": false
+    "sourceMap": true
   },
   "files": [
     "test.ts",
@@ -16,5 +16,8 @@
   "include": [
     "**/*.spec.ts",
     "**/*.d.ts"
+  ],
+  "lib": [
+    "dom"
   ]
 }

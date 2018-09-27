@@ -18,11 +18,14 @@ describe('MovementService', () => {
         TestBed.configureTestingModule({
             providers: [
                 MovementService,
-                {provide: MapService, useValue: {
-                    canvas: {height: 100, width: 100},
+                {
+                    provide: MapService, useValue: {
+                        canvas: {height: 100, width: 100},
                         setCollisionObjects: function () {},
-                        getCollisionCandidates: function () { return []; }
-                }}
+                        getCollisionCandidates: function () { return []; },
+                        getCanvas: function () {return {height: 100, width: 100}; }
+                    }
+                }
             ]
         });
 

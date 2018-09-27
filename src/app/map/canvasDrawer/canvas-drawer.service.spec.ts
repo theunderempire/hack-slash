@@ -36,10 +36,6 @@ describe('CanvasDrawerService', () => {
         expect(service).toBeTruthy();
     });
 
-    it('should get canvas height', () => {
-        expect(service.getCanvasHeight()).toEqual(650);
-    });
-
     it('should clear canvas then draw map-object', () => {
         const clearCtxSpy = spyOn(ctx, 'clearRect');
 

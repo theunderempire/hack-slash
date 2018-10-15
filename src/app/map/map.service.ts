@@ -7,7 +7,6 @@ import {BoundingBox} from '../map-object/creature/bounding-box';
 import {HitBox} from '../map-object/creature/hit-box';
 import {Vector} from '../../import/vector/vector';
 import {MapObjectFactory} from '../map-object/service/map-object-factory';
-import {CreatureService} from '../map-object/handlers/creature.service';
 
 @Injectable({
     providedIn: 'root'
@@ -19,9 +18,8 @@ export class MapService {
 
     /**
      * Holds all MapObjects (Non-creatures) during the execution of the application
-     * @param creatureService
      */
-    constructor(private creatureService: CreatureService) {
+    constructor() {
         const up = new Vector(0, -1);
 
         this.quadTree = new QuadTree({x: 0, y: 0, width: 1400, height: 600}, false);
@@ -96,18 +94,6 @@ export class MapService {
     }
 
     /**
-     * Removes the passed object from the correct object array, whether creature or map object
-     * @param object
-     */
-    removeObject(object: MapObject) {
-        if (object instanceof Creature) {
-            this.creatureService.removeCreature(object);
-        } else if (object instanceof MapObject) {
-            this.removeMapObject(object);
-        }
-    }
-
-    /**
      * Fills the collision detection with all eligible objects
      * @param creatures
      */
@@ -121,7 +107,7 @@ export class MapService {
      * Removes map objects from this object array
      * @param object
      */
-    private removeMapObject(object: MapObject) {
+    removeMapObject(object: MapObject) {
         const objectIndex = this.objects.indexOf(object);
 
         this.objects.splice(objectIndex, 1);

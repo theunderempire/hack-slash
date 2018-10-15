@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import {MapObject} from '../map-object';
 import {MapService} from '../../map/map.service';
 import {CollisionService} from '../service/collision.service';
+import { CreatureService } from './creature.service';
+import { Creature } from '../creature/creature';
 
 @Injectable({
     providedIn: 'root'
@@ -9,6 +11,7 @@ import {CollisionService} from '../service/collision.service';
 export class CombatService {
 
     constructor(
+        private creatureService: CreatureService,
         private mapService: MapService
     ) {}
 
@@ -19,8 +22,11 @@ export class CombatService {
 
     private checkIfDestroyed(object: MapObject) {
         if (object.getCurrentHealth() <= 0) {
-
-            this.mapService.removeObject(object);
+            if (object instanceof Creature) {
+                this.creatureService.removeCreature(object);
+            } else if (object instanceof MapObject) {
+                this.mapService.removeMapObject(object);
+            }
         }
     }
 

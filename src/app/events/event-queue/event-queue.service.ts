@@ -11,6 +11,7 @@ import {CombatService} from '../../map-object/handlers/combat.service';
 import {AttackEvent} from '../attack-event';
 import {MapService} from '../../map/map.service';
 import {MapObject} from '../../map-object/map-object';
+import { CreatureService } from '../../map-object/handlers/creature.service';
 
 @Injectable({
     providedIn: 'root'
@@ -30,12 +31,12 @@ export class EventQueueService {
     constructor(
         private canvasDrawer: CanvasDrawerService,
         private combatService: CombatService,
+        private creatureService: CreatureService,
         private debugService: DebugService,
         private mapService: MapService,
         private movementService: MovementService,
     ) {
         this.events = [];
-        this.movementService.setEventQueue(this);
     }
 
     /**
@@ -171,7 +172,7 @@ export class EventQueueService {
      * Updates the creatures' positions
      */
     private moveCreatures() {
-        this.movementService.moveCreatures();
+        this.movementService.moveCreatures(this.creatureService.getCreatures());
     }
 
     /**

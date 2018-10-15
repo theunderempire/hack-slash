@@ -16,13 +16,11 @@ export class AppComponent implements AfterViewInit {
     /**
      * Main application component
      * @param canvasDrawer
-     * @param creatureService
      * @param eventQueue
      * @param inputService
      */
     constructor(
         private canvasDrawer: CanvasDrawerService,
-        private creatureService: CreatureService,
         private eventQueue: EventQueueService,
         private inputService: InputService
     ) {}

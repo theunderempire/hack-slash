@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import {MapService} from '../../map/map.service';
 import {Creature} from '../creature/creature';
-import {EventQueueService} from '../../events/event-queue/event-queue.service';
-import {CreatureService} from './creature.service';
 import {Direction} from '../../map/direction.enum';
 import {Vector} from '../../../import/vector/vector';
 import {Location} from '../../map/location';
@@ -13,16 +11,13 @@ import {CollisionService} from '../service/collision.service';
     providedIn: 'root'
 })
 export class MovementService {
-    private eventQueue: EventQueueService;
     private mousePosition: Location;
 
     /**
      * The service that handles the movement of creatures
-     * @param creatureService
      * @param mapService
      */
     constructor(
-        private creatureService: CreatureService,
         private mapService: MapService
     ) {
         this.mousePosition = new Location(100, 100);
@@ -31,22 +26,12 @@ export class MovementService {
     /**
      * Move, detects collisions, and updates facings for each creature
      */
-    moveCreatures() {
-        const creatures = this.creatureService.getCreatures();
-
+    moveCreatures(creatures: Creature[]) {
         for (const creature of creatures) {
             this.moveCreature(creature);
-            this.checkForCreatureCollision(creature);
+            this.checkForCreatureCollision(creature, creatures);
             this.updateCreatureFacing(creature);
         }
-    }
-
-    /**
-     * Sets the reference to the EventQueueService
-     * @param eq
-     */
-    setEventQueue(eq: EventQueueService) {
-        this.eventQueue = eq;
     }
 
     /**
@@ -142,8 +127,8 @@ export class MovementService {
      * Checks for collision of passed creature with other objects, if collides, stops movement
      * @param creature
      */
-    private checkForCreatureCollision(creature: Creature) {
-        if (this.detectCollisionForCreature(creature)) {
+    private checkForCreatureCollision(creature: Creature, creatures: Creature[]) {
+        if (this.detectCollisionForCreature(creature, creatures)) {
             this.reverseCreature(creature);
         }
     }
@@ -152,8 +137,8 @@ export class MovementService {
      * Detects if the passed creature collides with anything
      * @param creature
      */
-    private detectCollisionForCreature(creature: Creature): boolean {
-        this.mapService.setCollisionObjects(this.creatureService.getCreatures());
+    private detectCollisionForCreature(creature: Creature, creatures: Creature[]): boolean {
+        this.mapService.setCollisionObjects(creatures);
         const candidates = this.mapService.getCollisionCandidates(creature);
 
         for (const candidate of candidates) {

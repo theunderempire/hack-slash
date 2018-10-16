@@ -46,10 +46,15 @@ export class CanvasDrawerService {
      * @param canvas
      */
     setCanvas(canvas: HTMLCanvasElement) {
-        this.canvas = canvas;
-        this.ctx = this.canvas.getContext('2d');
-        this.ctx.canvas.height = this.canvasHeight;
-        this.ctx.canvas.width = this.canvasWidth;
+        if (typeof canvas.getContext === 'function') {
+            this.canvas = canvas;
+            this.ctx = this.canvas.getContext('2d');
+            this.ctx.canvas.height = this.canvasHeight;
+            this.ctx.canvas.width = this.canvasWidth;
+        } else {
+            this.canvas = null;
+            this.ctx = null;
+        }
     }
 
     /**

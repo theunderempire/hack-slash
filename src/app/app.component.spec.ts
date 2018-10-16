@@ -3,6 +3,7 @@ import { AppComponent } from './app.component';
 import {InputService} from './input/input.service';
 import {CanvasDrawerService} from './map/canvasDrawer/canvas-drawer.service';
 import {EventQueueService} from './events/event-queue/event-queue.service';
+
 describe('AppComponent', () => {
     beforeEach(async(() => {
         TestBed.configureTestingModule({
@@ -56,6 +57,18 @@ describe('AppComponent', () => {
         expect(keyUpSpy).toHaveBeenCalledTimes(1);
         expect(keyUpSpy).toHaveBeenCalledWith(keyEventUp);
     }));
+
+    it('should handle the mouseClick event', () => {
+        const fixture = TestBed.createComponent(AppComponent);
+        const app = fixture.debugElement.componentInstance;
+        const mouseClickSpy = spyOn(TestBed.get(InputService), 'handleMouseClickEvent');
+        const clickEvent = new MouseEvent('testevent', {});
+
+        app.mouseClick(clickEvent);
+
+        expect(mouseClickSpy).toHaveBeenCalledTimes(1);
+        expect(mouseClickSpy).toHaveBeenCalledWith(clickEvent);
+    });
 
     it('should handle the mouseMove event', async(() => {
         const fixture = TestBed.createComponent(AppComponent);

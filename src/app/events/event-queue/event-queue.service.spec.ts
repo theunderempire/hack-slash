@@ -23,7 +23,7 @@ describe('EventQueueService', () => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: CanvasDrawerService, useValue: {draw: function () {}}},
-                {provide: DebugService, useValue: {debugEnabled: false}},
+                {provide: DebugService, useValue: {printMsg: function () {}}},
                 EventQueueService,
                 MovementService
             ]

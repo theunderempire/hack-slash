@@ -103,9 +103,7 @@ export class EventQueueService {
      * @param event
      */
     private handleMouseClickEvent(event: MouseClickEvent) {
-        if (this.debugService.debugEnabled) {
-            console.log('Executing event: ', event.constructor.name, event.button);
-        }
+        this.debugService.printMsg('Executing event: ' + event.constructor.name + event.button);
 
         this.initAttack(event.target);
     }
@@ -115,9 +113,7 @@ export class EventQueueService {
      * @param event
      */
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
-        if (this.debugService.debugEnabled) {
-            console.log('Executing event: ', event.constructor.name, event.position);
-        }
+        this.debugService.printMsg('Executing event: ' + event.constructor.name + event.position);
 
         this.movementService.updateMousePosition(event.position);
     }
@@ -127,9 +123,7 @@ export class EventQueueService {
      * @param event
      */
     private handleMovementEvent(event: MovementEvent) {
-        if (this.debugService.debugEnabled) {
-            console.log('Executing event: ', event.constructor.name, event.action);
-        }
+        this.debugService.printMsg('Executing event: ' + event.constructor.name + event.action);
 
         this.movementService.directionAction(event.target, event.action);
     }

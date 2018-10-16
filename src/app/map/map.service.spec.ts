@@ -31,14 +31,6 @@ describe('MapService', () => {
         expect(service).toBeTruthy();
     });
 
-    it('should set canvas', () => {
-        const canvas = document.createElement('canvas');
-
-        service.setCanvas(canvas);
-
-        expect(service.canvas).toBe(canvas);
-    });
-
     it('should add a map object', () => {
         expect(service.getMapObjects().length).toEqual(5);
 
@@ -76,25 +68,16 @@ describe('MapService', () => {
         expect(quadSpy).toHaveBeenCalledWith(goblin);
     });
 
-    it('should remove creature', () => {
-        const creatureServiceSpy = spyOn(TestBed.get(CreatureService), 'removeCreature');
-
-        service.removeObject(goblin);
-
-        expect(creatureServiceSpy).toHaveBeenCalledTimes(1);
-        expect(creatureServiceSpy).toHaveBeenCalledWith(goblin);
-    });
-
     it('should remove mapObject', () => {
         const wall = service.getMapObjects()[0];
 
         expect(service.getMapObjects().length).toBe(5);
 
-        service.removeObject(wall);
+        service.removeMapObject(wall);
 
         expect(service.getMapObjects().length).toBe(4);
 
-        service.removeObject([]);
+        service.removeMapObject([]);
     });
 
     it('should add all collision objects', () => {

@@ -9,6 +9,7 @@ import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
 import {CreatureFactory} from '../map-object/creature/factory/creature.factory';
 import {MouseClickEvent} from './events/mouse-click-event';
 import {MouseButtonTypes} from './events/enums/mouse-button-types.enum';
+import { DebugService } from '../services/debug.service';
 
 describe('InputService', () => {
     let creatureFactory;
@@ -17,7 +18,10 @@ describe('InputService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [InputService]
+            providers: [
+                {provide: DebugService, useValue: {printMsg: function () {}}},
+                InputService
+            ]
         });
 
         creatureFactory = new CreatureFactory();

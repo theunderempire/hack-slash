@@ -2,10 +2,8 @@ import { TestBed, inject } from '@angular/core/testing';
 
 import { CanvasDrawerService } from './canvas-drawer.service';
 import {CreatureService} from '../../map-object/handlers/creature.service';
-import {Creature} from '../../map-object/creature/creature';
 import {Location} from '../location';
 import {Vector} from '../../../import/vector/vector';
-import {MapService} from '../map.service';
 import {CreatureFactory} from '../../map-object/creature/factory/creature.factory';
 
 describe('CanvasDrawerService', () => {
@@ -44,27 +42,6 @@ describe('CanvasDrawerService', () => {
         expect(clearCtxSpy).toHaveBeenCalledTimes(1);
     });
 
-    it('should clear canvas then draw map-object', () => {
-        const mapServiceSpy = spyOn(TestBed.get(MapService), 'setCanvas');
-        service.setCanvas({getContext: function () {
-            return {
-                canvas: {
-                    height: 100,
-                    width: 100
-                },
-                beginPath: () => {},
-                clearRect: () => {},
-                closePath: () => {},
-                drawImage: () => {},
-                rect: () => {},
-                stroke: () => {},
-            };
-        }});
-        service.draw();
-
-        expect(mapServiceSpy).toHaveBeenCalledTimes(1);
-    });
-
     it('should draw creature', () => {
         const player = creatureFactory.getPlayer(new Location(10, 10), new Vector(0, 1));
         const creature = creatureFactory.getGoblin(new Location(10, 10), new Vector(0, 1));
@@ -81,5 +58,14 @@ describe('CanvasDrawerService', () => {
         expect(getCreaturesSpy).toHaveBeenCalledTimes(1);
         expect(playerDrawSpy).toHaveBeenCalledTimes(1);
         expect(creatureDrawSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should print an error', () => {
+        const consoleSpy = spyOn(console, 'error');
+        service.setCanvas({});
+
+        service.draw();
+
+        expect(consoleSpy).toHaveBeenCalledWith('err: no canvas to draw to');
     });
 });

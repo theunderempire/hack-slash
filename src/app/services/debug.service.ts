@@ -9,4 +9,10 @@ export class DebugService {
     constructor() {
         this.debugEnabled = false;
     }
+
+    printMsg(message: string) {
+        if (this.debugEnabled) {
+            console.log(message);
+        }
+    }
 }

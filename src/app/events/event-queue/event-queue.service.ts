@@ -2,7 +2,6 @@ import {Injectable} from '@angular/core';
 import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
 import {Event} from '../../input/events/event';
 import {MovementService} from '../../map-object/handlers/movement.service';
-import {MovementAction} from '../../input/events/enums/movement-action.enum';
 import {DebugService} from '../../services/debug.service';
 import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
@@ -132,32 +131,7 @@ export class EventQueueService {
             console.log('Executing event: ', event.constructor.name, event.action);
         }
 
-        switch (event.action) {
-            case MovementAction.END_MOVE_UP:
-                this.movementService.stopUp(event.target);
-                break;
-            case MovementAction.END_MOVE_DOWN:
-                this.movementService.stopDown(event.target);
-                break;
-            case MovementAction.END_MOVE_LEFT:
-                this.movementService.stopLeft(event.target);
-                break;
-            case MovementAction.END_MOVE_RIGHT:
-                this.movementService.stopRight(event.target);
-                break;
-            case MovementAction.START_MOVE_UP:
-                this.movementService.startUp(event.target);
-                break;
-            case MovementAction.START_MOVE_DOWN:
-                this.movementService.startDown(event.target);
-                break;
-            case MovementAction.START_MOVE_LEFT:
-                this.movementService.startLeft(event.target);
-                break;
-            case MovementAction.START_MOVE_RIGHT:
-                this.movementService.startRight(event.target);
-                break;
-        }
+        this.movementService.directionAction(event.target, event.action);
     }
 
     /**

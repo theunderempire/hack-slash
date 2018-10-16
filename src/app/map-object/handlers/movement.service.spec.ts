@@ -7,7 +7,6 @@ import {CreatureService} from './creature.service';
 import {Vector} from '../../../import/vector/vector';
 import {CreatureFactory} from '../creature/factory/creature.factory';
 import {MapObjectFactory} from '../service/map-object-factory';
-import {EventQueueService} from '../../events/event-queue/event-queue.service';
 
 describe('MovementService', () => {
     let player;
@@ -41,47 +40,36 @@ describe('MovementService', () => {
         expect(service).toBeTruthy();
     });
 
-    it('should set event queue', () => {
-        const eq = {};
-
-        service.setEventQueue(eq);
-
-        expect(service.eventQueue).toBe(eq);
-    });
-
     it('should move full speed correctly', () => {
-        const creatureService = TestBed.get(CreatureService);
-        const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([player]);
+        const creatures = [player];
 
         service.startUp(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().y).toBe(10 - player.getSpeed());
         service.stopUp(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().y).toBe(10 - player.getSpeed());
 
         service.startDown(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().y).toBe(10);
         service.stopDown(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().y).toBe(10);
 
         service.startLeft(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().x).toBe(10 - player.getSpeed());
         service.stopLeft(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().x).toBe(10 - player.getSpeed());
 
         service.startRight(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().x).toBe(10);
         service.stopRight(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().x).toBe(10);
-
-        expect(getCreaturesSpy).toHaveBeenCalledTimes(16);
     });
 
     it('should move as far as possible', () => {
@@ -89,30 +77,27 @@ describe('MovementService', () => {
         const yPos = 91;
 
         player = creatureFactory.getPlayer(new Location(xPos, yPos), new Vector(0, 1));
-        const creatureService = TestBed.get(CreatureService);
-        const getCreaturesSpy = spyOn(creatureService, 'getCreatures').and.returnValue([player]);
+        const creatures = [player];
 
         service.startDown(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().y).toBe(100 - player.getHalfSize());
         service.stopDown(player);
 
         service.startRight(player);
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.getLocation().x).toBe(100 - player.getHalfSize());
-
         service.stopRight(player);
-        expect(getCreaturesSpy).toHaveBeenCalledTimes(4);
 
         player.location = new Location(8, 8);
 
         player.startUp();
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.location.y).toBe(player.getHalfSize());
         player.stopUp();
 
         player.startLeft();
-        service.moveCreatures();
+        service.moveCreatures(creatures);
         expect(player.location.x).toBe(player.getHalfSize());
         player.stopLeft();
     });

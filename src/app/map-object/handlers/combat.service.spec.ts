@@ -59,7 +59,7 @@ describe('CombatService', () => {
             goblin
         ]);
         const collisionSpy = spyOn(CollisionService, 'detectHitBoxCollision').and.returnValue(true);
-        const removeObjSpy = spyOn(TestBed.get(MapService), 'removeObject');
+        const removeObjSpy = spyOn(TestBed.get(MapService), 'removeMapObject');
 
         service.detectHits();
 
@@ -71,7 +71,7 @@ describe('CombatService', () => {
 
         service.detectHits();
 
-        expect(removeObjSpy).toHaveBeenCalledTimes(1);
+        expect(removeObjSpy).toHaveBeenCalledTimes(0);
     });
 
     it('should detect no hits from owner', () => {
@@ -89,7 +89,7 @@ describe('CombatService', () => {
             goblin
         ]);
         const collisionSpy = spyOn(CollisionService, 'detectHitBoxCollision').and.returnValue(true);
-        const removeObjSpy = spyOn(TestBed.get(MapService), 'removeObject');
+        const removeObjSpy = spyOn(TestBed.get(MapService), 'removeMapObject');
 
         service.detectHits();
 

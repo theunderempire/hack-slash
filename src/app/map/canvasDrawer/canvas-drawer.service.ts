@@ -48,7 +48,6 @@ export class CanvasDrawerService {
     setCanvas(canvas: HTMLCanvasElement) {
         this.canvas = canvas;
         this.ctx = this.canvas.getContext('2d');
-        this.mapService.setCanvas(canvas);
         this.ctx.canvas.height = this.canvasHeight;
         this.ctx.canvas.width = this.canvasWidth;
     }

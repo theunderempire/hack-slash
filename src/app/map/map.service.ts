@@ -12,7 +12,6 @@ import {MapObjectFactory} from '../map-object/service/map-object-factory';
     providedIn: 'root'
 })
 export class MapService {
-    private canvas: HTMLCanvasElement;
     private objects: BoundingBox[];
     private quadTree: QuadTree;
 
@@ -51,13 +50,6 @@ export class MapService {
     }
 
     /**
-     * Returns the canvas element
-     */
-    getCanvas(): HTMLCanvasElement {
-        return this.canvas;
-    }
-
-    /**
      * Returns the possible collision candidates with the BoundingBox passed
      * @param creature
      */
@@ -83,14 +75,6 @@ export class MapService {
      */
     getMapObjects(): BoundingBox[] {
         return this.objects;
-    }
-
-    /**
-     * Sets the canvas element
-     * @param canvas
-     */
-    setCanvas(canvas: HTMLCanvasElement) {
-        this.canvas = canvas;
     }
 
     /**

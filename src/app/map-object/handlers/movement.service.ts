@@ -6,6 +6,8 @@ import {Vector} from '../../../import/vector/vector';
 import {Location} from '../../map/location';
 import {Player} from '../creature/player/player';
 import {CollisionService} from '../service/collision.service';
+import { MovementAction } from '../../input/events/enums/movement-action.enum';
+import { CanvasGlobalsService } from '../../canvas-globals.service';
 
 @Injectable({
     providedIn: 'root'
@@ -18,6 +20,7 @@ export class MovementService {
      * @param mapService
      */
     constructor(
+        private canvasGlobals: CanvasGlobalsService,
         private mapService: MapService
     ) {
         this.mousePosition = new Location(100, 100);
@@ -34,68 +37,33 @@ export class MovementService {
         }
     }
 
-    /**
-     * Enables the creature to move down
-     * @param creature
-     */
-    startDown(creature: Creature) {
-        creature.startDown();
-    }
-
-    /**
-     * Enables the creature to move left
-     * @param creature
-     */
-    startLeft(creature: Creature) {
-        creature.startLeft();
-    }
-
-    /**
-     * Enables the creature to move right
-     * @param creature
-     */
-    startRight(creature: Creature) {
-        creature.startRight();
-    }
-
-    /**
-     * Enables the creature to move up
-     * @param creature
-     */
-    startUp(creature: Creature) {
-        creature.startUp();
-    }
-
-    /**
-     * Disables the creature from moving down
-     * @param creature
-     */
-    stopDown(creature: Creature) {
-        creature.stopDown();
-    }
-
-    /**
-     * Disables the creature from moving left
-     * @param creature
-     */
-    stopLeft(creature: Creature) {
-        creature.stopLeft();
-    }
-
-    /**
-     * Disables the creature from moving right
-     * @param creature
-     */
-    stopRight(creature: Creature) {
-        creature.stopRight();
-    }
-
-    /**
-     * Disables the creature from moving up
-     * @param creature
-     */
-    stopUp(creature: Creature) {
-        creature.stopUp();
+    directionAction(target: Creature, action: MovementAction) {
+        switch (action) {
+            case MovementAction.END_MOVE_UP:
+                this.stopUp(target);
+                break;
+            case MovementAction.END_MOVE_DOWN:
+                this.stopDown(target);
+                break;
+            case MovementAction.END_MOVE_LEFT:
+                this.stopLeft(target);
+                break;
+            case MovementAction.END_MOVE_RIGHT:
+                this.stopRight(target);
+                break;
+            case MovementAction.START_MOVE_UP:
+                this.startUp(target);
+                break;
+            case MovementAction.START_MOVE_DOWN:
+                this.startDown(target);
+                break;
+            case MovementAction.START_MOVE_LEFT:
+                this.startLeft(target);
+                break;
+            case MovementAction.START_MOVE_RIGHT:
+                this.startRight(target);
+                break;
+        }
     }
 
     /**
@@ -194,7 +162,7 @@ export class MovementService {
      * @param creature
      */
     private moveDown(creature: Creature) {
-        const canvasHeight = this.mapService.getCanvas().height;
+        const canvasHeight = this.canvasGlobals.canvasHeight;
         const creatureHalfSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
         const distFromBottomEdge = canvasHeight - (creatureLocation.y + creatureHalfSize);
@@ -226,7 +194,7 @@ export class MovementService {
      * @param creature
      */
     private moveRight(creature: Creature) {
-        const canvasWidth = this.mapService.getCanvas().width;
+        const canvasWidth = this.canvasGlobals.canvasWidth;
         const creatureSize = creature.getHalfSize();
         const creatureLocation = creature.getLocation();
         const distFromRightEdge = canvasWidth - (creatureLocation.x + creatureSize);
@@ -260,5 +228,69 @@ export class MovementService {
         if (directions[Direction.RIGHT]) {
             this.moveLeft(creature);
         }
+    }
+
+    /**
+     * Enables the creature to move down
+     * @param creature
+     */
+    private startDown(creature: Creature) {
+        creature.startDown();
+    }
+
+    /**
+     * Enables the creature to move left
+     * @param creature
+     */
+    private startLeft(creature: Creature) {
+        creature.startLeft();
+    }
+
+    /**
+     * Enables the creature to move right
+    * @param creature
+     */
+    private startRight(creature: Creature) {
+        creature.startRight();
+    }
+
+    /**
+     * Enables the creature to move up
+     * @param creature
+     */
+    private startUp(creature: Creature) {
+        creature.startUp();
+    }
+
+    /**
+     * Disables the creature from moving down
+     * @param creature
+     */
+    private stopDown(creature: Creature) {
+        creature.stopDown();
+    }
+
+    /**
+     * Disables the creature from moving left
+     * @param creature
+     */
+    private stopLeft(creature: Creature) {
+        creature.stopLeft();
+    }
+
+    /**
+     * Disables the creature from moving right
+     * @param creature
+     */
+    private stopRight(creature: Creature) {
+        creature.stopRight();
+    }
+
+    /**
+     * Disables the creature from moving up
+     * @param creature
+     */
+    private stopUp(creature: Creature) {
+        creature.stopUp();
     }
 }

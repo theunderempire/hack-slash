@@ -46,16 +46,11 @@ describe('CanvasDrawerService', () => {
         const player = creatureFactory.getPlayer(new Location(10, 10), new Vector(0, 1));
         const creature = creatureFactory.getGoblin(new Location(10, 10), new Vector(0, 1));
 
-        const getCreaturesSpy = spyOn(TestBed.get(CreatureService), 'getCreatures').and.returnValue([
-            player,
-            creature
-        ]);
         const playerDrawSpy = spyOn(player, 'draw');
         const creatureDrawSpy = spyOn(creature, 'draw');
 
-        service.draw();
+        service.draw([player, creature], []);
 
-        expect(getCreaturesSpy).toHaveBeenCalledTimes(1);
         expect(playerDrawSpy).toHaveBeenCalledTimes(1);
         expect(creatureDrawSpy).toHaveBeenCalledTimes(1);
     });

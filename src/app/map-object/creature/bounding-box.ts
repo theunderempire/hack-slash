@@ -10,6 +10,12 @@ export class BoundingBox {
     protected readonly renderCanvas: HTMLCanvasElement;
     protected readonly renderCtx: CanvasRenderingContext2D;
 
+    /**
+     * The base class of anything that is on the map
+     * @param location
+     * @param facing
+     * @param size
+     */
     constructor(protected location: Location, protected facing: Vector, protected size) {
         this.damageable = false;
         this.color = '#F00';
@@ -17,10 +23,17 @@ export class BoundingBox {
         this.renderCtx = this.renderCanvas.getContext('2d');
     }
 
+    /**
+     * Clears the canvas used to draw this object
+     */
     private clearRenderCanvas() {
         this.renderCtx.clearRect(0, 0, this.renderCanvas.width, this.renderCanvas.height);
     }
 
+    /**
+     * Draws the bounding box square
+     * @param points
+     */
     protected drawShape(points: Location[]) {
         this.renderCtx.beginPath();
         this.setStroke(this.renderCtx, 1, '#F00');
@@ -34,6 +47,10 @@ export class BoundingBox {
         this.renderCtx.closePath();
     }
 
+    /**
+     * Returns the 4 points of the bounding box
+     * @returns Location[]
+     */
     private getRenderPoints(): Location[] {
         const widestDimension = this.getWidestDimension();
         const midpoint = new Location(widestDimension / 2, widestDimension / 2);
@@ -50,7 +67,11 @@ export class BoundingBox {
         ];
     }
 
-    private preRender() {
+    /**
+     * Draws the shape to the pre-render canvas and returns that canvas
+     * @returns HTMLCanvasElement
+     */
+    private preRender(): HTMLCanvasElement {
         this.clearRenderCanvas();
 
         // DEBUG show bounding box
@@ -61,15 +82,24 @@ export class BoundingBox {
         return this.renderCanvas;
     }
 
+    /**
+     * Sets the stroke style
+     */
     protected setStroke(ctx, width: number, color: string) {
         ctx.lineWidth = width;
         ctx.strokeStyle = color;
     }
 
+    /**
+     * Returns whether the object can take damage
+     */
     canTakeDamage() {
         return this.damageable;
     }
 
+    /**
+     * Draws the bounding box
+     */
     draw(ctx: CanvasRenderingContext2D): void {
         const halfSize = this.getWidestDimension() / 2;
 
@@ -78,26 +108,45 @@ export class BoundingBox {
         ctx.closePath();
     }
 
-    getHalfSize() {
+    /**
+     * Returns the half-size of the bounding box
+     */
+    getHalfSize(): number {
         return this.size / 2;
     }
 
-    getLocation() {
+    /**
+     * Returns the location of the bounding box
+     */
+    getLocation(): Location {
         return this.location;
     }
 
+    /**
+     * Returns the owner of the bounding box
+     */
     getOwner() {
         return this.owner;
     }
 
+    /**
+     * Returns the full size of the bounding box
+     */
     getSize() {
         return this.size;
     }
 
+    /**
+     * Returns the widest dimension of the bouding box
+     */
     getWidestDimension() {
         return Math.sqrt( (this.size * this.size) * 2 );
     }
 
+    /**
+     * Sets the owner of the bounding box
+     * @param owner 
+     */
     setOwner(owner: MapObject) {
         this.owner = owner;
     }

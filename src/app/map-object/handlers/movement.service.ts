@@ -151,9 +151,9 @@ export class MovementService {
         const distFromTopEdge = creature.getLocation().y - halfSize;
 
         if (creature.getLocation().y - halfSize - creature.getSpeed() >= 0) {
-            creature.moveUp();
+            creature.moveDirection(Direction.UP);
         } else if (distFromTopEdge > 0) {
-            creature.moveUp(distFromTopEdge);
+            creature.moveDirection(Direction.UP, distFromTopEdge);
         }
     }
 
@@ -168,9 +168,9 @@ export class MovementService {
         const distFromBottomEdge = canvasHeight - (creatureLocation.y + creatureHalfSize);
 
         if (creatureLocation.y + creatureHalfSize + creature.getSpeed() < canvasHeight) {
-            creature.moveDown();
+            creature.moveDirection(Direction.DOWN);
         } else if (distFromBottomEdge > 0) {
-            creature.moveDown(distFromBottomEdge);
+            creature.moveDirection(Direction.DOWN, distFromBottomEdge);
         }
     }
 
@@ -183,9 +183,9 @@ export class MovementService {
         const distFromLeftEdge = creature.getLocation().x - halfSize;
 
         if (creature.getLocation().x - halfSize - creature.getSpeed() >= 0) {
-            creature.moveLeft();
+            creature.moveDirection(Direction.LEFT);
         } else if (distFromLeftEdge > 0) {
-            creature.moveLeft(distFromLeftEdge);
+            creature.moveDirection(Direction.LEFT, distFromLeftEdge);
         }
     }
 
@@ -200,9 +200,9 @@ export class MovementService {
         const distFromRightEdge = canvasWidth - (creatureLocation.x + creatureSize);
 
         if (creatureLocation.x + creatureSize + creature.getSpeed() < canvasWidth) {
-            creature.moveRight();
+            creature.moveDirection(Direction.RIGHT);
         } else if (distFromRightEdge > 0) {
-            creature.moveRight(distFromRightEdge);
+            creature.moveDirection(Direction.RIGHT, distFromRightEdge);
         }
     }
 
@@ -235,7 +235,7 @@ export class MovementService {
      * @param creature
      */
     private startDown(creature: Creature) {
-        creature.startDown();
+        creature.startDirection(Direction.DOWN);
     }
 
     /**
@@ -243,7 +243,7 @@ export class MovementService {
      * @param creature
      */
     private startLeft(creature: Creature) {
-        creature.startLeft();
+        creature.startDirection(Direction.LEFT);
     }
 
     /**
@@ -251,7 +251,7 @@ export class MovementService {
     * @param creature
      */
     private startRight(creature: Creature) {
-        creature.startRight();
+        creature.startDirection(Direction.RIGHT);
     }
 
     /**
@@ -259,7 +259,7 @@ export class MovementService {
      * @param creature
      */
     private startUp(creature: Creature) {
-        creature.startUp();
+        creature.startDirection(Direction.UP);
     }
 
     /**
@@ -267,7 +267,7 @@ export class MovementService {
      * @param creature
      */
     private stopDown(creature: Creature) {
-        creature.stopDown();
+        creature.stopDirection(Direction.DOWN);
     }
 
     /**
@@ -275,7 +275,7 @@ export class MovementService {
      * @param creature
      */
     private stopLeft(creature: Creature) {
-        creature.stopLeft();
+        creature.stopDirection(Direction.LEFT);
     }
 
     /**
@@ -283,7 +283,7 @@ export class MovementService {
      * @param creature
      */
     private stopRight(creature: Creature) {
-        creature.stopRight();
+        creature.stopDirection(Direction.RIGHT);
     }
 
     /**
@@ -291,6 +291,6 @@ export class MovementService {
      * @param creature
      */
     private stopUp(creature: Creature) {
-        creature.stopUp();
+        creature.stopDirection(Direction.UP);
     }
 }

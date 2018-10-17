@@ -2,6 +2,7 @@ import {Creature} from './creature';
 import {Location} from '../../map/location';
 import {noop} from 'rxjs';
 import {Vector} from '../../../import/vector/vector';
+import { Direction } from '../../map/direction.enum';
 
 let creature;
 
@@ -45,81 +46,81 @@ describe('Creature', () => {
     it('should move up correctly', () => {
         let movementDirections;
         const moveSpy = spyOn(creature.getLocation(), 'moveUp');
-        creature.moveUp();
+        creature.moveDirection(Direction.UP);
         expect(moveSpy).toHaveBeenCalledTimes(1);
 
-        creature.startUp();
+        creature.startDirection(Direction.UP);
         movementDirections = creature.getMovementDirections();
-        creature.moveUp();
+        creature.moveDirection(Direction.UP);
 
         expect(movementDirections.Up).toBe(true);
         expect(moveSpy).toHaveBeenCalledTimes(2);
         expect(moveSpy).toHaveBeenCalledWith(creature.getSpeed());
 
-        creature.stopUp();
+        creature.stopDirection(Direction.UP);
         movementDirections = creature.getMovementDirections();
         expect(movementDirections.Up).toBe(false);
-        creature.moveUp();
+        creature.moveDirection(Direction.UP);
         expect(moveSpy).toHaveBeenCalledTimes(3);
     });
 
     it('should move down correctly', () => {
         let movementDirections;
         const moveSpy = spyOn(creature.getLocation(), 'moveDown');
-        creature.moveDown();
+        creature.moveDirection(Direction.DOWN);
         expect(moveSpy).toHaveBeenCalledTimes(1);
 
-        creature.startDown();
+        creature.startDirection(Direction.DOWN);
         movementDirections = creature.getMovementDirections();
-        creature.moveDown();
+        creature.moveDirection(Direction.DOWN);
 
         expect(movementDirections.Down).toBe(true);
         expect(moveSpy).toHaveBeenCalledTimes(2);
 
-        creature.stopDown();
+        creature.stopDirection(Direction.DOWN);
         movementDirections = creature.getMovementDirections();
         expect(movementDirections.Down).toBe(false);
-        creature.moveDown();
+        creature.moveDirection(Direction.DOWN);
         expect(moveSpy).toHaveBeenCalledTimes(3);
     });
 
     it('should move left correctly', () => {
         let movementDirections;
         const moveSpy = spyOn(creature.getLocation(), 'moveLeft');
-        creature.moveLeft();
+        creature.moveDirection(Direction.LEFT);
         expect(moveSpy).toHaveBeenCalledTimes(1);
 
-        creature.startLeft();
+        creature.startDirection(Direction.LEFT);
         movementDirections = creature.getMovementDirections();
-        creature.moveLeft();
+        creature.moveDirection(Direction.LEFT);
 
         expect(movementDirections.Left).toBe(true);
         expect(moveSpy).toHaveBeenCalledTimes(2);
 
-        creature.stopLeft();
+        creature.stopDirection(Direction.LEFT);
         movementDirections = creature.getMovementDirections();
         expect(movementDirections.Left).toBe(false);
-        creature.moveLeft();
+        creature.moveDirection(Direction.LEFT);
         expect(moveSpy).toHaveBeenCalledTimes(3);
     });
 
     it('should move right correctly', () => {
         let movementDirections;
         const moveSpy = spyOn(creature.getLocation(), 'moveRight');
-        creature.moveRight();
+        creature.moveDirection(Direction.RIGHT);
         expect(moveSpy).toHaveBeenCalledTimes(1);
 
-        creature.startRight();
+        creature.startDirection(Direction.RIGHT);
         movementDirections = creature.getMovementDirections();
-        creature.moveRight();
+        creature.moveDirection(Direction.RIGHT);
 
         expect(movementDirections.Right).toBe(true);
         expect(moveSpy).toHaveBeenCalledTimes(2);
 
-        creature.stopRight();
+        creature.stopDirection(Direction.RIGHT);
         movementDirections = creature.getMovementDirections();
         expect(movementDirections.Right).toBe(false);
-        creature.moveRight();
+        creature.moveDirection(Direction.RIGHT);
         expect(moveSpy).toHaveBeenCalledTimes(3);
     });
 
@@ -130,14 +131,14 @@ describe('Creature', () => {
         const moveSpyLeft = spyOn(creature.getLocation(), 'moveLeft');
         const moveSpyRight = spyOn(creature.getLocation(), 'moveRight');
 
-        creature.startUp();
-        creature.startDown();
-        creature.startLeft();
-        creature.startRight();
-        creature.moveUp(moveDist);
-        creature.moveDown(moveDist);
-        creature.moveLeft(moveDist);
-        creature.moveRight(moveDist);
+        creature.startDirection(Direction.UP);
+        creature.startDirection(Direction.DOWN);
+        creature.startDirection(Direction.LEFT);
+        creature.startDirection(Direction.RIGHT);
+        creature.moveDirection(Direction.UP, moveDist);
+        creature.moveDirection(Direction.DOWN, moveDist);
+        creature.moveDirection(Direction.LEFT, moveDist);
+        creature.moveDirection(Direction.RIGHT, moveDist);
 
         expect(moveSpyUp).toHaveBeenCalledTimes(1);
         expect(moveSpyUp).toHaveBeenCalledWith(moveDist);

@@ -3,10 +3,10 @@ import { TestBed, inject } from '@angular/core/testing';
 import { MovementService } from './movement.service';
 import {Location} from '../../map/location';
 import {MapService} from '../../map/map.service';
-import {CreatureService} from './creature.service';
 import {Vector} from '../../../import/vector/vector';
 import {CreatureFactory} from '../creature/factory/creature.factory';
 import {MapObjectFactory} from '../service/map-object-factory';
+import { Direction } from '../../map/direction.enum';
 
 describe('MovementService', () => {
     let canvas;
@@ -94,15 +94,15 @@ describe('MovementService', () => {
 
         player.location = new Location(8, 8);
 
-        player.startUp();
+        player.startDirection(Direction.UP);
         service.moveCreatures(creatures);
         expect(player.location.y).toBe(player.getHalfSize());
-        player.stopUp();
+        player.stopDirection(Direction.DOWN);
 
-        player.startLeft();
+        player.startDirection(Direction.LEFT);
         service.moveCreatures(creatures);
         expect(player.location.x).toBe(player.getHalfSize());
-        player.stopLeft();
+        player.stopDirection(Direction.LEFT);
     });
 
     it('should update mouse position', () => {
@@ -120,31 +120,31 @@ describe('MovementService', () => {
 
         const collisionCandidatesSpy = spyOn(TestBed.get(MapService), 'getCollisionCandidates')
             .and.returnValue([MapObjectFactory.getWall(new Location(30, 20), new Vector(0, -1))]);
-        const creatureMoveSpy = spyOn(player, 'moveUp');
-        const creatureReverseSpy = spyOn(player, 'moveDown');
+        const creatureMoveSpy = spyOn(player, 'moveDirection');
 
-        player.startUp();
+        player.startDirection(Direction.UP);
         service.moveCreatures([player]);
-        player.stopUp();
+        player.stopDirection(Direction.UP);
 
         expect(collisionCandidatesSpy).toHaveBeenCalledTimes(1);
-        expect(creatureMoveSpy).toHaveBeenCalledTimes(1);
-        expect(creatureReverseSpy).toHaveBeenCalledTimes(1);
+        expect(creatureMoveSpy).toHaveBeenCalledTimes(2);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.UP);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.DOWN);
     });
 
     it('should detect collision to down', () => {
         const collisionCandidatesSpy = spyOn(TestBed.get(MapService), 'getCollisionCandidates')
             .and.returnValue([MapObjectFactory.getWall(new Location(30, 20), new Vector(0, -1))]);
-        const creatureMoveSpy = spyOn(player, 'moveDown');
-        const creatureReverseSpy = spyOn(player, 'moveUp');
+        const creatureMoveSpy = spyOn(player, 'moveDirection');
 
-        player.startDown();
+        player.startDirection(Direction.DOWN);
         service.moveCreatures([player]);
-        player.stopDown();
+        player.stopDirection(Direction.DOWN);
 
         expect(collisionCandidatesSpy).toHaveBeenCalledTimes(1);
-        expect(creatureMoveSpy).toHaveBeenCalledTimes(1);
-        expect(creatureReverseSpy).toHaveBeenCalledTimes(1);
+        expect(creatureMoveSpy).toHaveBeenCalledTimes(2);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.DOWN);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.UP);
     });
 
     it('should detect collision to left', () => {
@@ -152,30 +152,30 @@ describe('MovementService', () => {
 
         const collisionCandidatesSpy = spyOn(TestBed.get(MapService), 'getCollisionCandidates')
             .and.returnValue([MapObjectFactory.getWall(new Location(30, 20), new Vector(0, -1))]);
-        const creatureMoveSpy = spyOn(player, 'moveLeft');
-        const creatureReverseSpy = spyOn(player, 'moveRight');
+        const creatureMoveSpy = spyOn(player, 'moveDirection');
 
-        player.startLeft();
+        player.startDirection(Direction.LEFT);
         service.moveCreatures([player]);
-        player.stopLeft();
+        player.stopDirection(Direction.LEFT);
 
         expect(collisionCandidatesSpy).toHaveBeenCalledTimes(1);
-        expect(creatureMoveSpy).toHaveBeenCalledTimes(1);
-        expect(creatureReverseSpy).toHaveBeenCalledTimes(1);
+        expect(creatureMoveSpy).toHaveBeenCalledTimes(2);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.LEFT);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.RIGHT);
     });
 
     it('should detect collision to right', () => {
         const collisionCandidatesSpy = spyOn(TestBed.get(MapService), 'getCollisionCandidates')
             .and.returnValue([MapObjectFactory.getWall(new Location(30, 20), new Vector(0, -1))]);
-        const creatureMoveSpy = spyOn(player, 'moveRight');
-        const creatureReverseSpy = spyOn(player, 'moveLeft');
+        const creatureMoveSpy = spyOn(player, 'moveDirection');
 
-        player.startRight();
+        player.startDirection(Direction.RIGHT);
         service.moveCreatures([player]);
-        player.stopRight();
+        player.stopDirection(Direction.RIGHT);
 
         expect(collisionCandidatesSpy).toHaveBeenCalledTimes(1);
-        expect(creatureMoveSpy).toHaveBeenCalledTimes(1);
-        expect(creatureReverseSpy).toHaveBeenCalledTimes(1);
+        expect(creatureMoveSpy).toHaveBeenCalledTimes(2);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.RIGHT);
+        expect(creatureMoveSpy).toHaveBeenCalledWith(Direction.LEFT);
     });
 });

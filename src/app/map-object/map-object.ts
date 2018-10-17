@@ -8,6 +8,16 @@ export class MapObject extends BoundingBox {
     selectedWeapon: Weapon;
     protected currentHealth: number;
 
+    /**
+     * An object that will be seen on the map, usually inanimate
+     * @param location
+     * @param facing
+     * @param size
+     * @param health
+     * @param damageable
+     * @param isPassable
+     * @param weapons
+     */
     constructor(
         protected location,
         protected facing: Vector,
@@ -23,6 +33,59 @@ export class MapObject extends BoundingBox {
         this.selectedWeapon = this.weapons[0];
     }
 
+    /**
+     * Returns a HitBox representing an attack from this object
+     */
+    attack(): HitBox {
+        return this.selectedWeapon.attack(this.location, this);
+    }
+
+    /**
+     * Returns the underlying HitBox
+     */
+    getBoundingBox(): BoundingBox {
+        const halfSize = this.getHalfSize();
+
+        return new BoundingBox(
+            new Location(this.location.x - halfSize, this.location.y - halfSize),
+            this.facing,
+            this.size
+        );
+    }
+
+    /**
+     * Returns the current health of the map object
+     */
+    getCurrentHealth() {
+        return this.currentHealth;
+    }
+
+    /**
+     * Returns the facing of the map object
+     */
+    getFacing() {
+        return this.facing;
+    }
+
+    /**
+     * Returns whether or not this object is passable
+     */
+    getIsPassable() {
+        return this.isPassable;
+    }
+
+    /**
+     * 
+     * @param damage Returns wether or not this map object can take damage
+     */
+    takeDamage(damage: number) {
+        this.currentHealth -= damage;
+    }
+
+    /**
+     * Draws the map object to the render canvas
+     * @param points
+     */
     protected drawShape(points: Location[]) {
         this.renderCtx.beginPath();
         this.setStroke(this.renderCtx, 1, '#000');
@@ -34,43 +97,5 @@ export class MapObject extends BoundingBox {
         this.renderCtx.lineTo(points[0].x, points[0].y);
         this.renderCtx.stroke();
         this.renderCtx.closePath();
-    }
-
-    attack(): HitBox {
-        return this.selectedWeapon.attack(this.location, this);
-    }
-
-    getBoundingBox(): BoundingBox {
-        const halfSize = this.getHalfSize();
-
-        return new BoundingBox(
-            new Location(this.location.x - halfSize, this.location.y - halfSize),
-            this.facing,
-            this.size
-        );
-    }
-
-    getCurrentHealth() {
-        return this.currentHealth;
-    }
-
-    getFacing() {
-        return this.facing;
-    }
-
-    getIsPassable() {
-        return this.isPassable;
-    }
-
-    getLocation() {
-        return this.location;
-    }
-
-    getSize() {
-        return this.size;
-    }
-
-    takeDamage(damage: number) {
-        this.currentHealth -= damage;
     }
 }

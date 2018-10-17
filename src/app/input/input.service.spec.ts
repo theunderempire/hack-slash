@@ -1,4 +1,8 @@
-import {inject, TestBed} from '@angular/core/testing';
+
+    /**
+     * Stops the creature moving in the passed direction
+     */import {inject, TestBed} from '@angular/core/testing';
+
 import {InputService} from './input.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {Location} from '../map/location';
@@ -60,15 +64,15 @@ describe('InputService', () => {
         });
 
         service.handleKeyDownEvent(keyEventUp);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_UP));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.START_MOVE_UP));
         service.handleKeyDownEvent(keyEventDown);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_DOWN));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.START_MOVE_DOWN));
         service.handleKeyDownEvent(keyEventLeft);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_LEFT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.START_MOVE_LEFT));
         service.handleKeyDownEvent(keyEventRight);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.START_MOVE_RIGHT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.START_MOVE_RIGHT));
         service.handleKeyDownEvent(keyEventNone);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.NONE));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.NONE));
 
         expect(eventSpy).toHaveBeenCalledTimes(5);
     });
@@ -97,15 +101,15 @@ describe('InputService', () => {
         });
 
         service.handleKeyUpEvent(keyEventUp);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_UP));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.END_MOVE_UP));
         service.handleKeyUpEvent(keyEventDown);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_DOWN));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.END_MOVE_DOWN));
         service.handleKeyUpEvent(keyEventLeft);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_LEFT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.END_MOVE_LEFT));
         service.handleKeyUpEvent(keyEventRight);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.END_MOVE_RIGHT));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.END_MOVE_RIGHT));
         service.handleKeyUpEvent(keyEventNone);
-        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(player, MovementAction.NONE));
+        expect(eventSpy).toHaveBeenCalledWith(new MovementEvent(null, MovementAction.NONE));
 
         expect(eventSpy).toHaveBeenCalledTimes(5);
     });
@@ -120,7 +124,7 @@ describe('InputService', () => {
         service.handleMouseMoveEvent(mouseEvent);
 
         expect(eventSpy).toHaveBeenCalledTimes(1);
-        expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(player, new Location(-77, 1)));
+        expect(eventSpy).toHaveBeenCalledWith(new MousePositionUpdateEvent(null, new Location(10, 10)));
     });
 
     it('should correctly handle mouse click events', () => {
@@ -132,7 +136,7 @@ describe('InputService', () => {
         service.handleMouseClickEvent(mouseEvent);
 
         expect(eventSpy).toHaveBeenCalledTimes(1);
-        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.LEFT_CLICK));
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(null, MouseButtonTypes.LEFT_CLICK));
 
         mouseEvent = new MouseEvent('testEvent', {
             button: 1
@@ -140,7 +144,7 @@ describe('InputService', () => {
         service.handleMouseClickEvent(mouseEvent);
 
         expect(eventSpy).toHaveBeenCalledTimes(2);
-        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.MIDDLE_CLICK));
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(null, MouseButtonTypes.MIDDLE_CLICK));
 
         mouseEvent = new MouseEvent('testEvent', {
             button: 2
@@ -148,6 +152,6 @@ describe('InputService', () => {
         service.handleMouseClickEvent(mouseEvent);
 
         expect(eventSpy).toHaveBeenCalledTimes(3);
-        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(player, MouseButtonTypes.RIGHT_CLICK));
+        expect(eventSpy).toHaveBeenCalledWith(new MouseClickEvent(null, MouseButtonTypes.RIGHT_CLICK));
     });
 });

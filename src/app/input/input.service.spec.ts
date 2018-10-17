@@ -13,7 +13,7 @@ import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
 import {CreatureFactory} from '../map-object/creature/factory/creature.factory';
 import {MouseClickEvent} from './events/mouse-click-event';
 import {MouseButtonTypes} from './events/enums/mouse-button-types.enum';
-import { DebugService } from '../services/debug.service';
+import { DebugService } from '../services/debug/debug.service';
 
 describe('InputService', () => {
     let creatureFactory;

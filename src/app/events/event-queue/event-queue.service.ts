@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {CanvasDrawerService} from '../../map/canvasDrawer/canvas-drawer.service';
 import {Event} from '../../input/events/event';
 import {MovementService} from '../../map-object/handlers/movement.service';
-import {DebugService} from '../../services/debug.service';
+import {DebugService} from '../../services/debug/debug.service';
 import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 import {MouseClickEvent} from '../../input/events/mouse-click-event';

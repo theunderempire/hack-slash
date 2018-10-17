@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {Location} from '../map/location';
+import {Location} from '../../map/location';
 
 @Injectable({
   providedIn: 'root'

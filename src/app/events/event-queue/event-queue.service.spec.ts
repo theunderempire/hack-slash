@@ -12,7 +12,7 @@ import {CreatureFactory} from '../../map-object/creature/factory/creature.factor
 import {MouseClickEvent} from '../../input/events/mouse-click-event';
 import {MouseButtonTypes} from '../../input/events/enums/mouse-button-types.enum';
 import {CombatService} from '../../map-object/handlers/combat.service';
-import {DebugService} from '../../services/debug.service';
+import {DebugService} from '../../services/debug/debug.service';
 import {AttackEvent} from '../attack-event';
 
 describe('EventQueueService', () => {

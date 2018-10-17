@@ -1,7 +1,7 @@
 import {Location} from '../../map/location';
 import {MapObject} from '../map-object';
 import {Vector} from '../../../import/vector/vector';
-import {MathService} from '../../services/math.service';
+import {MathService} from '../../services/math/math.service';
 
 export class BoundingBox {
     protected damageable: boolean;

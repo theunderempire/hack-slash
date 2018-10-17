@@ -11,6 +11,8 @@ import {AttackEvent} from '../attack-event';
 import {MapService} from '../../map/map.service';
 import {MapObject} from '../../map-object/map-object';
 import { CreatureService } from '../../map-object/handlers/creature.service';
+import { Location } from '../../map/location';
+import { CanvasGlobalsService } from '../../canvas-globals.service';
 
 @Injectable({
     providedIn: 'root'
@@ -22,13 +24,16 @@ export class EventQueueService {
     /**
      * Handles all events that are created throughout the execution of the application
      * @param canvasDrawer
+     * @param canvasGlobals
      * @param combatService
+     * @param creatureService
      * @param debugService
      * @param mapService
      * @param movementService
      */
     constructor(
         private canvasDrawer: CanvasDrawerService,
+        private canvasGlobals: CanvasGlobalsService,
         private combatService: CombatService,
         private creatureService: CreatureService,
         private debugService: DebugService,
@@ -105,6 +110,10 @@ export class EventQueueService {
     private handleMouseClickEvent(event: MouseClickEvent) {
         this.debugService.printMsg('Executing event: ' + event.constructor.name + event.button);
 
+        if (!event.target) {
+            event.target = this.creatureService.getPlayer();
+        }
+
         this.initAttack(event.target);
     }
 
@@ -115,7 +124,11 @@ export class EventQueueService {
     private handleMousePositionUpdateEvent(event: MousePositionUpdateEvent) {
         this.debugService.printMsg('Executing event: ' + event.constructor.name + event.position);
 
-        this.movementService.updateMousePosition(event.position);
+        if (!event.target) {
+            event.target = this.creatureService.getPlayer();
+        }
+
+        this.movementService.updateMousePosition(this.modifyMousePosition(event.position));
     }
 
     /**
@@ -124,6 +137,10 @@ export class EventQueueService {
      */
     private handleMovementEvent(event: MovementEvent) {
         this.debugService.printMsg('Executing event: ' + event.constructor.name + event.action);
+
+        if (!event.target) {
+            event.target = this.creatureService.getPlayer();
+        }
 
         this.movementService.directionAction(event.target, event.action);
     }
@@ -134,6 +151,20 @@ export class EventQueueService {
      */
     private initAttack(attacker: MapObject) {
         this.combatService.initAttack(attacker);
+    }
+
+    /**
+     * The passed in position is relative to the corner of teh screen, not the canvas
+     * so we need to remove the distance between the corner and canvas
+     */
+    private modifyMousePosition(location: Location) {
+        const paddingFromLeftEdge = (window.innerWidth - this.canvasGlobals.canvasWidth - (this.canvasGlobals.canvasBorderWidth * 2)) / 2;
+        const paddingFromTopEdge = 9; // The margin on the canvas + it's border width (8 + 1)
+
+        location.x = location.x - paddingFromLeftEdge;
+        location.y = location.y - paddingFromTopEdge;
+
+        return location;
     }
 
     /**
@@ -160,7 +191,10 @@ export class EventQueueService {
         this.processEvents();
         this.detectHits();
         this.moveCreatures();
-        this.canvasDrawer.draw();
+        this.canvasDrawer.draw(
+            this.mapService.getMapObjects(),
+            this.creatureService.getCreatures()
+        );
 
         requestAnimationFrame(this.startLoop.bind(this));
     }

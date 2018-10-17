@@ -1,6 +1,5 @@
 import {Injectable} from '@angular/core';
 import {KeyCodes} from './events/enums/key-codes.enum';
-import {CreatureService} from '../map-object/handlers/creature.service';
 import {EventQueueService} from '../events/event-queue/event-queue.service';
 import {MovementAction} from './events/enums/movement-action.enum';
 import {MovementEvent} from './events/movement-event';
@@ -8,7 +7,6 @@ import {MousePositionUpdateEvent} from './events/mouse-position-update-event';
 import {Location} from '../map/location';
 import {MouseClickEvent} from './events/mouse-click-event';
 import {MouseButtonTypes} from './events/enums/mouse-button-types.enum';
-import {CanvasGlobalsService} from '../canvas-globals.service';
 
 @Injectable({
     providedIn: 'root'
@@ -16,13 +14,9 @@ import {CanvasGlobalsService} from '../canvas-globals.service';
 export class InputService {
     /**
      * Handles all input events from the user
-     * @param canvasGlobals
-     * @param creatureService
      * @param eventQueue
      */
     constructor(
-        private canvasGlobals: CanvasGlobalsService,
-        private creatureService: CreatureService,
         private eventQueue: EventQueueService
     ) {}
 
@@ -32,7 +26,7 @@ export class InputService {
      */
     handleKeyDownEvent(event: KeyboardEvent) {
         let playerEvent;
-        const player = this.creatureService.getPlayer();
+        const player = null;
 
         switch (event.code) {
             case KeyCodes.MOVE_UP:
@@ -61,7 +55,7 @@ export class InputService {
      */
     handleKeyUpEvent(event: KeyboardEvent) {
         let playerEvent;
-        const player = this.creatureService.getPlayer();
+        const player = null;
 
         switch (event.code) {
             case KeyCodes.MOVE_UP:
@@ -104,7 +98,7 @@ export class InputService {
         }
 
         this.eventQueue.addEvent(
-            new MouseClickEvent(this.creatureService.getPlayer(), buttonType)
+            new MouseClickEvent(null, buttonType)
         );
     }
 
@@ -113,13 +107,10 @@ export class InputService {
      * @param event
      */
     handleMouseMoveEvent(event: MouseEvent) {
-        const paddingFromLeftEdge = (window.innerWidth - this.canvasGlobals.canvasWidth - (this.canvasGlobals.canvasBorderWidth * 2)) / 2;
-        const paddingFromTopEdge = 9; // The margin on the canvas + it's border width (8 + 1)
-
         this.eventQueue.addEvent(
             new MousePositionUpdateEvent(
-                this.creatureService.getPlayer(),
-                new Location(event.clientX - paddingFromLeftEdge, event.clientY - paddingFromTopEdge)
+                null,
+                new Location(event.clientX, event.clientY)
             )
         );
     }

@@ -1,8 +1,7 @@
 import {BoundingBox} from '../../map-object/creature/bounding-box';
 import {CanvasGlobalsService} from '../../canvas-globals.service';
-import {CreatureService} from '../../map-object/handlers/creature.service';
 import {Injectable} from '@angular/core';
-import {MapService} from '../map.service';
+import { Creature } from '../../map-object/creature/creature';
 
 @Injectable({
     providedIn: 'root'
@@ -16,13 +15,9 @@ export class CanvasDrawerService {
     /**
      * Draws all objects to the canvas
      * @param canvasGlobals
-     * @param creatureService
-     * @param mapService
      */
     constructor(
         private canvasGlobals: CanvasGlobalsService,
-        private creatureService: CreatureService,
-        private mapService: MapService,
     ) {
         this.canvasHeight = this.canvasGlobals.canvasHeight;
         this.canvasWidth = this.canvasGlobals.canvasWidth;
@@ -31,11 +26,11 @@ export class CanvasDrawerService {
     /**
      * The drawing loop
      */
-    draw() {
+    draw(mapObjects: BoundingBox[], creatures: Creature[]) {
         if (this.ctx) {
             this.clearCanvas();
-            this.drawMapObjects();
-            this.drawCreatures();
+            this.drawMapObjects(mapObjects);
+            this.drawCreatures(creatures);
         } else {
             console.error('err: no canvas to draw to');
         }
@@ -68,15 +63,15 @@ export class CanvasDrawerService {
     /**
      * Draws every creature in the Creature Service
      */
-    private drawCreatures() {
-        this.drawObjects(this.creatureService.getCreatures());
+    private drawCreatures(creatures: Creature[]) {
+        this.drawObjects(creatures);
     }
 
     /**
      * Draws all MapObjects from the Map Service
      */
-    private drawMapObjects() {
-        this.drawObjects(this.mapService.getMapObjects());
+    private drawMapObjects(mapObjects: BoundingBox[]) {
+        this.drawObjects(mapObjects);
     }
 
     /**

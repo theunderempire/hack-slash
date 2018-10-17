@@ -8,6 +8,9 @@ import {Player} from '../creature/player/player';
 import {CollisionService} from '../service/collision.service';
 import { MovementAction } from '../../input/events/enums/movement-action.enum';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
+import { PathfinderService } from '../../services/pathfinder/pathfinder.service';
+import { MapObject } from '../map-object';
+import { BoundingBox } from '../creature/bounding-box';
 
 @Injectable({
     providedIn: 'root'
@@ -21,7 +24,8 @@ export class MovementService {
      */
     constructor(
         private canvasGlobals: CanvasGlobalsService,
-        private mapService: MapService
+        private mapService: MapService,
+        private pathfinder: PathfinderService
     ) {
         this.mousePosition = new Location(100, 100);
     }
@@ -29,14 +33,27 @@ export class MovementService {
     /**
      * Move, detects collisions, and updates facings for each creature
      */
-    moveCreatures(creatures: Creature[]) {
+    moveCreatures(creatures: Creature[], mapObjects: BoundingBox[]) {
+        let player;
+
+        if (creatures[0] instanceof Player) {
+            player = creatures[0];
+        }
+
         for (const creature of creatures) {
+            if (player && creature !== player) {
+                this.setPath(creature, player, creatures, mapObjects);
+            }
+
             this.moveCreature(creature);
             this.checkForCreatureCollision(creature, creatures);
             this.updateCreatureFacing(creature);
         }
     }
 
+    /**
+     * Starts or stops a movement in a passed direction
+     */
     directionAction(target: Creature, action: MovementAction) {
         switch (action) {
             case MovementAction.END_MOVE_UP:
@@ -64,6 +81,13 @@ export class MovementService {
                 this.startRight(target);
                 break;
         }
+    }
+
+    /**
+     * Sets the path for the passed creature
+     */
+    setPath(creature: Creature, player: Player, creatures: Creature[], mapObjects: BoundingBox[]) {
+        this.pathfinder.findPath(creature.getLocation(), player.getLocation(), creatures, mapObjects);
     }
 
     /**

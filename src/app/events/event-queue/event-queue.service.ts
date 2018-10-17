@@ -171,7 +171,7 @@ export class EventQueueService {
      * Updates the creatures' positions
      */
     private moveCreatures() {
-        this.movementService.moveCreatures(this.creatureService.getCreatures());
+        this.movementService.moveCreatures(this.creatureService.getCreatures(), this.mapService.getMapObjects());
     }
 
     /**

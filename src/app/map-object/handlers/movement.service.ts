@@ -9,7 +9,6 @@ import {CollisionService} from '../service/collision.service';
 import { MovementAction } from '../../input/events/enums/movement-action.enum';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
 import { PathfinderService } from '../../services/pathfinder/pathfinder.service';
-import { MapObject } from '../map-object';
 import { BoundingBox } from '../creature/bounding-box';
 
 @Injectable({
@@ -30,10 +29,22 @@ export class MovementService {
         this.mousePosition = new Location(100, 100);
     }
 
+    setPaths(creatures: Creature[], mapObjects: BoundingBox[]) {
+        const player = creatures[0];
+
+        if (player instanceof Player) {
+            for (const creature of creatures) {
+                if (player && creature !== player) {
+                    this.setPath(creature, player, creatures, mapObjects);
+                }
+            }
+        }
+    }
+
     /**
      * Move, detects collisions, and updates facings for each creature
      */
-    moveCreatures(creatures: Creature[], mapObjects: BoundingBox[]) {
+    moveCreatures(creatures: Creature[]) {
         let player;
 
         if (creatures[0] instanceof Player) {
@@ -41,11 +52,7 @@ export class MovementService {
         }
 
         for (const creature of creatures) {
-            if (player && creature !== player) {
-                this.setPath(creature, player, creatures, mapObjects);
-            }
-
-            this.moveCreature(creature);
+            this.moveCreature(creature, player);
             this.checkForCreatureCollision(creature, creatures);
             this.updateCreatureFacing(creature);
         }
@@ -87,7 +94,9 @@ export class MovementService {
      * Sets the path for the passed creature
      */
     setPath(creature: Creature, player: Player, creatures: Creature[], mapObjects: BoundingBox[]) {
-        this.pathfinder.findPath(creature.getLocation(), player.getLocation(), creatures, mapObjects);
+        const path = this.pathfinder.findPath(creature, player, creatures, mapObjects);
+        creature.setPath(path);
+        creature.updateMovementDirections();
     }
 
     /**
@@ -146,7 +155,12 @@ export class MovementService {
      * Moves a creature in all directions it is enabled to move
      * @param creature
      */
-    private moveCreature(creature: Creature) {
+    private moveCreature(creature: Creature, player: Player) {
+
+        if (creature !== player) {
+            creature.updateMovementDirections();
+        }
+
         const directions = creature.getMovementDirections();
 
         if (directions[Direction.UP]) {

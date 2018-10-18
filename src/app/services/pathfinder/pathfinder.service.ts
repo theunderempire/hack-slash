@@ -5,6 +5,7 @@ import { BoundingBox } from '../../map-object/creature/bounding-box';
 import { PathfindingNode } from './pathfinding-node';
 import { Vector } from '../../../import/vector/vector';
 import { MathService } from '../math/math.service';
+import { CanvasGlobalsService } from '../../canvas-globals.service';
 
 @Injectable({
     providedIn: 'root'
@@ -16,29 +17,36 @@ export class PathfinderService {
     start: Location;
     targetNode: PathfindingNode;
 
-    constructor() {
+    constructor(private canvasGlobals: CanvasGlobalsService) {
         this.reset();
     }
 
     findPath(
-        startLocation: Location,
-        endLocation: Location,
+        movingCreature: Creature,
+        targetCreature: Creature,
         creatures: Creature[],
         mapObjects: BoundingBox[]
-    ) {
+    ): PathfindingNode[] {
         let q: PathfindingNode;
+        let path;
 
-        this.reset();
-        this.roundStartAndEndLocations(startLocation, endLocation);
-        this.open.push(new PathfindingNode(startLocation, null));
+        this.roundStartAndEndLocations(
+            movingCreature.getLocation(),
+            targetCreature.getLocation()
+        );
+        this.open.push(new PathfindingNode(this.start, null));
 
         while (this.open.length > 0) {
             this.sortOpenList();
             q = this.open.shift();
-            this.checkSuccessors(q);
+            this.checkSuccessors(q, 20, movingCreature.getLineOfSight());
+            this.closed.push(q);
         }
 
+        path = this.getPath();
         this.reset();
+
+        return path;
     }
 
     /**
@@ -52,41 +60,48 @@ export class PathfinderService {
         this.targetNode = null;
     }
 
-    private buildSuccessorList(q: PathfindingNode) {
-        return [
+    private buildSuccessorList(q: PathfindingNode, speed: number) {
+        const successors = [
             new PathfindingNode(
-                new Location(q.location.x - 1, q.location.y - 1),
+                new Location(q.location.x - speed, q.location.y - speed),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x, q.location.y - 1),
+                new Location(q.location.x, q.location.y - speed),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x + 1, q.location.y - 1),
+                new Location(q.location.x + speed, q.location.y - speed),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x - 1, q.location.y),
+                new Location(q.location.x - speed, q.location.y),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x + 1, q.location.y),
+                new Location(q.location.x + speed, q.location.y),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x - 1, q.location.y + 1),
+                new Location(q.location.x - speed, q.location.y + speed),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x, q.location.y + 1),
+                new Location(q.location.x, q.location.y + speed),
                 q
             ),
             new PathfindingNode(
-                new Location(q.location.x + 1, q.location.y + 1),
+                new Location(q.location.x + speed, q.location.y + speed),
                 q
             ),
         ];
+
+        return successors.filter((node: PathfindingNode) => {
+            return node.location.x >= 0 &&
+            node.location.y >= 0 &&
+            node.location.x < this.canvasGlobals.canvasWidth &&
+            node.location.y < this.canvasGlobals.canvasHeight;
+        });
     }
 
     /**
@@ -101,11 +116,11 @@ export class PathfinderService {
     /**
      * Generates the 8 successors of the passed node q
      */
-    private checkSuccessors(q: PathfindingNode) {
-        const successors = this.buildSuccessorList(q);
+    private checkSuccessors(q: PathfindingNode, speed: number, lineOfSight: number) {
+        const successors = this.buildSuccessorList(q, speed);
 
         successors.some((node: PathfindingNode) => {
-            if (node.location.x === this.end.x && node.location.y === this.end.y) {
+            if (this.nodeIsWithinAMove(node, speed)) {
                 this.open.length = 0;
                 this.targetNode = node;
 
@@ -114,32 +129,66 @@ export class PathfinderService {
                 this.calculateHAndGValues(node, q);
 
                 if (this.skipThisNode(node, this.open)) {
-                    node.remove = true;
+                    node.skip = true;
                 }
 
                 if (this.skipThisNode(node, this.closed)) {
-                    node.remove = true;
+                    node.skip = true;
                 }
 
-                if (!node.remove) {
+                if (node.getF() > lineOfSight) {
+                    node.skip = true;
+                }
+
+                if (!node.skip) {
                     this.open.push(node);
                 }
             }
         });
-
-        this.closed.push(q);
     }
 
-    private skipThisNode(checkNode: PathfindingNode, checkList: PathfindingNode[]): boolean {
-        checkList.forEach((openNode: PathfindingNode) => {
-            if (checkNode.location.x === openNode.location.x &&
-                checkNode.location.y === openNode.location.y &&
-                openNode.getF() < checkNode.getF()) {
+    private getPath() {
+        const path = [];
+        let thisNode: PathfindingNode;
+
+        if (this.targetNode) {
+            thisNode = this.targetNode;
+
+            while (thisNode) {
+                path.push(thisNode);
+                thisNode = thisNode.parent;
+            }
+        }
+
+        return path;
+    }
+
+    /**
+     * Returns true if the passed node is within speed of the target
+     * @param node
+     * @param speed
+     */
+    private nodeIsWithinAMove(node: PathfindingNode, speed: number): boolean {
+        return node.location.x <= (this.end.x + speed) &&
+        node.location.x >= (this.end.x - speed) &&
+        node.location.y <= (this.end.y + speed) &&
+        node.location.y >= (this.end.y - speed);
+    }
+
+    private skipThisNode(successorNode: PathfindingNode, checkList: PathfindingNode[]): boolean {
+        let skipNode = false;
+
+        checkList.some((checkNode: PathfindingNode) => {
+            if (successorNode.location.x === checkNode.location.x &&
+                successorNode.location.y === checkNode.location.y &&
+                checkNode.getF() < successorNode.getF()) {
+                skipNode = true;
+
                 return true;
             }
         });
 
-        return false;
+        return skipNode;
     }
 
     /**
@@ -175,11 +224,9 @@ export class PathfinderService {
     /**
      * Returns the node with the lowest F cost from the open array
      */
-    private sortOpenList(): PathfindingNode {
+    private sortOpenList() {
         this.open.sort((a: PathfindingNode, b: PathfindingNode) => {
             return a.getF() - b.getF();
         });
-
-        return this.open[0];
     }
 }

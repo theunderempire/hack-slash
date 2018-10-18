@@ -18,6 +18,7 @@ import { CanvasGlobalsService } from '../../canvas-globals.service';
     providedIn: 'root'
 })
 export class EventQueueService {
+    cycleCount: number;
     events: Event[];
     loop: number;
 
@@ -40,6 +41,7 @@ export class EventQueueService {
         private mapService: MapService,
         private movementService: MovementService,
     ) {
+        this.cycleCount = 0;
         this.events = [];
     }
 
@@ -171,7 +173,7 @@ export class EventQueueService {
      * Updates the creatures' positions
      */
     private moveCreatures() {
-        this.movementService.moveCreatures(this.creatureService.getCreatures(), this.mapService.getMapObjects());
+        this.movementService.moveCreatures(this.creatureService.getCreatures());
     }
 
     /**
@@ -184,18 +186,31 @@ export class EventQueueService {
     }
 
     /**
+     * Updates the paths of the creatures
+     */
+    private setPaths() {
+        if (!(this.cycleCount % 10)) {
+            this.movementService.setPaths(
+                this.creatureService.getCreatures(),
+                this.mapService.getMapObjects()
+            );
+        }
+    }
+
+    /**
      * Begins the event processing loop
      */
     private startLoop() {
         this.clearHitBoxes();
         this.processEvents();
         this.detectHits();
+        this.setPaths();
         this.moveCreatures();
         this.canvasDrawer.draw(
             this.mapService.getMapObjects(),
             this.creatureService.getCreatures()
         );
-
+        this.cycleCount++;
         requestAnimationFrame(this.startLoop.bind(this));
     }
 }

@@ -26,8 +26,9 @@ export class MathService {
     }
 
     static getDistanceBetweenLocations(a: Location, b: Location): number {
-    return Math.sqrt(
-            Math.pow( (b.x - a.x), 2) + Math.pow((b.y - a.y), 2)
-        );
+        const p1 = b.x - a.x;
+        const p2 = b.y - a.y;
+
+        return Math.sqrt( p1 * p1 + p2 * p2 );
     }
 }

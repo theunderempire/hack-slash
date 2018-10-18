@@ -3,7 +3,7 @@ import { Location } from '../../map/location';
 export class PathfindingNode {
     public h: number;
     public g: number;
-    public remove: boolean;
+    public skip: boolean;
 
     /**
      * A node used to calculate a path in the A* algorithm
@@ -12,9 +12,12 @@ export class PathfindingNode {
     constructor(public location: Location, public parent: PathfindingNode) {
         this.h = 0;
         this.g = 0;
-        this.remove = false;
+        this.skip = false;
     }
 
+    /**
+     * Returns the f value, which is h + g
+     */
     getF() {
         return this.h + this.g;
     }

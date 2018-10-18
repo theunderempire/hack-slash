@@ -4,10 +4,12 @@ import {MapObject} from '../map-object';
 import {BoundingBox} from './bounding-box';
 import {Weapon} from '../item/weapon/weapon';
 import { Direction } from '../../map/direction.enum';
+import { PathfindingNode } from '../../services/pathfinder/pathfinding-node';
 
 
 export class Creature extends MapObject {
     private isMoving: {};
+    private path: PathfindingNode[];
 
     /**
      * A moveable, animate creature
@@ -25,6 +27,7 @@ export class Creature extends MapObject {
         size: number,
         health: number,
         private speed: number,
+        private lineOfSight: number,
         weapons: Weapon[],
         private id: number,
     ) {
@@ -38,6 +41,11 @@ export class Creature extends MapObject {
         };
 
         this.facing = this.facing.normalize();
+        this.path = null;
+    }
+
+    clearPath() {
+        this.path = null;
     }
 
     /**
@@ -51,6 +59,10 @@ export class Creature extends MapObject {
             this.facing,
             this.getWidestDimension()
         );
+    }
+
+    getLineOfSight(): number {
+        return this.lineOfSight;
     }
 
     /**
@@ -98,6 +110,14 @@ export class Creature extends MapObject {
     }
 
     /**
+     * Sets the creatures path toward the player
+     * @param path
+     */
+    setPath(path: PathfindingNode[]) {
+        this.path = path;
+    }
+
+    /**
      * Starts the creature moving in the passed direction
      * @param direction
      */
@@ -136,6 +156,40 @@ export class Creature extends MapObject {
             case Direction.UP:
                 this.stopMoving('Up');
             break;
+        }
+    }
+
+    updateMovementDirections() {
+        this.clearMovementDirections();
+        let location;
+
+        if (this.path) {
+            location = this.path[0];
+
+            if (location && this.location.x <= location.location.x + this.speed &&
+                this.location.x >= location.location.x - this.speed &&
+                this.location.y <= location.location.y + this.speed &&
+                this.location.y >= location.location.y - this.speed
+               ) {
+                this.path.shift();
+            }
+
+            if (location) {
+                const directions = new Vector( location.location.x, location.location.y)
+                    .subtract( new Vector(this.location.x, this.location.y)).normalize();
+
+                if (directions.x > 0) {
+                    this.move(Direction.RIGHT);
+                } else if (directions.x < 0) {
+                    this.move(Direction.LEFT);
+                }
+
+                if (directions.y > 0) {
+                    this.move(Direction.DOWN);
+                } else if (directions.y < 0) {
+                    this.move(Direction.UP);
+                }
+            }
         }
     }
 
@@ -183,5 +237,12 @@ export class Creature extends MapObject {
      */
     private stopMoving(direction: string) {
         this.isMoving[direction] = false;
+    }
+
+    private clearMovementDirections() {
+        this.isMoving[Direction.DOWN] = false;
+        this.isMoving[Direction.LEFT] = false;
+        this.isMoving[Direction.RIGHT] = false;
+        this.isMoving[Direction.UP] = false;
     }
 }

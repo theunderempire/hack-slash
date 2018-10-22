@@ -13,11 +13,13 @@ import {MapObject} from '../../map-object/map-object';
 import { CreatureService } from '../../map-object/handlers/creature.service';
 import { Location } from '../../map/location';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
+import { AnimationFrameScheduler } from 'rxjs/internal/scheduler/AnimationFrameScheduler';
 
 @Injectable({
     providedIn: 'root'
 })
 export class EventQueueService {
+    animationRequestId: number;
     cycleCount: number;
     events: Event[];
     loop: number;
@@ -64,7 +66,7 @@ export class EventQueueService {
      * Stops the event processing loop
      */
     stopLoop() {
-        clearInterval(this.loop);
+        cancelAnimationFrame(this.animationRequestId);
     }
 
     /**
@@ -189,7 +191,7 @@ export class EventQueueService {
      * Updates the paths of the creatures
      */
     private setPaths() {
-        if (!(this.cycleCount % 10)) {
+        if (!(this.cycleCount % 40)) {
             this.movementService.setPaths(
                 this.creatureService.getCreatures(),
                 this.mapService.getMapObjects()
@@ -211,6 +213,6 @@ export class EventQueueService {
             this.creatureService.getCreatures()
         );
         this.cycleCount++;
-        requestAnimationFrame(this.startLoop.bind(this));
+        this.animationRequestId = requestAnimationFrame(this.startLoop.bind(this));
     }
 }

@@ -25,7 +25,7 @@ export class CreatureService {
 
         this.addCreature(
             this.creatureFactory.getGoblin(
-                new Location(1000, 600),
+                new Location(550, 550),
                 new Vector(-1, -1)
             )
         );

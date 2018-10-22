@@ -48,6 +48,24 @@ export class Creature extends MapObject {
         this.path = null;
     }
 
+    draw(ctx: CanvasRenderingContext2D) {
+        const halfSize = this.getWidestDimension() / 2;
+
+        ctx.beginPath();
+        ctx.drawImage(this.preRender(), this.location.x - halfSize, this.location.y - halfSize);
+        ctx.closePath();
+
+        if (this.path && this.path.length) {
+            ctx.beginPath();
+            ctx.moveTo(this.location.x, this.location.y);
+            for (let i = 0; i < this.path.length; i++) {
+                ctx.lineTo(this.path[i].location.x, this.path[i].location.y);
+            }
+            ctx.stroke();
+            ctx.closePath();
+        }
+    }
+
     /**
      * Returns the underlying bounding box for this creature
      */
@@ -166,14 +184,6 @@ export class Creature extends MapObject {
         if (this.path) {
             location = this.path[0];
 
-            if (location && this.location.x <= location.location.x + this.speed &&
-                this.location.x >= location.location.x - this.speed &&
-                this.location.y <= location.location.y + this.speed &&
-                this.location.y >= location.location.y - this.speed
-               ) {
-                this.path.shift();
-            }
-
             if (location) {
                 const directions = new Vector( location.location.x, location.location.y)
                     .subtract( new Vector(this.location.x, this.location.y)).normalize();
@@ -189,6 +199,7 @@ export class Creature extends MapObject {
                 } else if (directions.y < 0) {
                     this.move(Direction.UP);
                 }
+
             }
         }
     }

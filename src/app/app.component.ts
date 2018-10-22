@@ -68,4 +68,9 @@ export class AppComponent implements AfterViewInit {
         this.canvasDrawer.setCanvas(this.displayCanvas.nativeElement);
         this.eventQueue.init();
     }
+
+    stopLoop() {
+        console.log('stop');
+        this.eventQueue.stopLoop();
+    }
 }

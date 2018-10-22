@@ -6,22 +6,30 @@ import { PathfindingNode } from './pathfinding-node';
 import { Vector } from '../../../import/vector/vector';
 import { MathService } from '../math/math.service';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
+import { MapService } from '../../map/map.service';
+import { MapObject } from '../../map-object/map-object';
+import { CollisionService } from '../../map-object/service/collision.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class PathfinderService {
-    closed: PathfindingNode[];
-    end: Location;
-    open: PathfindingNode[];
-    start: Location;
-    targetNode: PathfindingNode;
+    private closed: PathfindingNode[];
+    private creatures: Creature[];
+    private end: Location;
+    private movingCreature: Creature;
+    private open: PathfindingNode[];
+    private start: Location;
+    private targetNode: PathfindingNode;
 
     /**
      * Finds a path from an enemy to the player
      * @param canvasGlobals
      */
-    constructor(private canvasGlobals: CanvasGlobalsService) {
+    constructor(
+        private canvasGlobals: CanvasGlobalsService,
+        private mapService: MapService
+    ) {
         this.reset();
     }
 
@@ -40,7 +48,10 @@ export class PathfinderService {
     ): PathfindingNode[] {
         let q: PathfindingNode;
         let path;
+        this.creatures = creatures;
+        this.movingCreature = movingCreature;
 
+        this.mapService.setCollisionObjects(this.creatures);
         this.roundStartAndEndLocations(
             movingCreature.getLocation(),
             targetCreature.getLocation()
@@ -122,10 +133,7 @@ export class PathfinderService {
      */
     private filterSuccessors(successors: PathfindingNode[]): PathfindingNode[] {
         return successors.filter((node: PathfindingNode) => {
-            return node.location.x >= 0 &&
-            node.location.y >= 0 &&
-            node.location.x < this.canvasGlobals.canvasWidth &&
-            node.location.y < this.canvasGlobals.canvasHeight;
+            return this.nodeIsInBounds(node) && !this.nodeWillCollide(node);
         });
     }
 
@@ -145,7 +153,16 @@ export class PathfinderService {
             }
         }
 
+        path.reverse().shift();
+
         return path;
+    }
+
+    private nodeIsInBounds(node: PathfindingNode): boolean {
+            return node.location.x >= 0 &&
+            node.location.y >= 0 &&
+            node.location.x < this.canvasGlobals.canvasWidth &&
+            node.location.y < this.canvasGlobals.canvasHeight;
     }
 
     /**
@@ -177,6 +194,29 @@ export class PathfinderService {
         if (node.getF() > lineOfSight) {
             node.skip = true;
         }
+    }
+
+    /**
+     * Returns true if the node will collide with something
+     */
+    private nodeWillCollide(node: PathfindingNode) {
+        const nodeObject = new MapObject(
+            new Location(node.location.x, node.location.y),
+            new Vector(1, 1),
+            this.movingCreature.getSize(),
+            1,
+            false,
+            true,
+            []
+        );
+        nodeObject.setOwner(this.movingCreature);
+        const candidates = this.mapService.getCollisionCandidates(nodeObject);
+
+        return candidates.some((candidate) => {
+                return candidate !== this.movingCreature &&
+                    CollisionService.detectCollision(nodeObject, candidate);
+        });
+
     }
 
     /**

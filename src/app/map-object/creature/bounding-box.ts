@@ -71,7 +71,7 @@ export class BoundingBox {
      * Draws the shape to the pre-render canvas and returns that canvas
      * @returns HTMLCanvasElement
      */
-    private preRender(): HTMLCanvasElement {
+    protected preRender(): HTMLCanvasElement {
         this.clearRenderCanvas();
 
         // DEBUG show bounding box

@@ -226,16 +226,25 @@ export class PathfinderService {
      * @param successorNode
      * @param checkList
      */
-    private skipThisNode(successorNode: PathfindingNode, checkList: PathfindingNode[]): boolean {
+    private skipThisNode(
+            successorNode: PathfindingNode,
+            checkList: PathfindingNode[]
+        ): boolean {
         let skipNode = false;
 
-        checkList.some((checkNode: PathfindingNode) => {
-            if (successorNode.location.x === checkNode.location.x &&
-                successorNode.location.y === checkNode.location.y &&
-                checkNode.getF() < successorNode.getF()) {
-                skipNode = true;
+        checkList.forEach((checkNode: PathfindingNode, index) => {
+            const locationIsSame = successorNode.location.x === checkNode.location.x &&
+                successorNode.location.y === checkNode.location.y;
+            const listValIsLower = checkNode.getF() < successorNode.getF();
 
-                return true;
+            // If a node with the same location exists in the list and has a
+            // lower F val, don't add the new node as there is a better path
+            if (locationIsSame && listValIsLower) {
+                skipNode = true;
+            } else if (locationIsSame && !listValIsLower) {
+                // If the new F val is lower, then remove the old one from the
+                // list and add the new one
+                checkList.splice(index, 1);
             }
         });
 

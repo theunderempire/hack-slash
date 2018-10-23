@@ -187,22 +187,24 @@ export class Creature extends MapObject {
      * Update's the creature's movement directions based on their path
      */
     updateMovementDirections() {
-        let location;
+        let pathLocation;
         this.clearMovementDirections();
 
         if (this.path && this.path.length) {
-            location = this.path[0].location;
+            pathLocation = this.path[0].location;
 
-            if ((location.x + this.speed) >= location.x &&
-                (location.x - this.speed) <= location.x &&
-                (location.y + this.speed) >= location.y &&
-                (location.y - this.speed) <= location.y) {
-                    this.path.shift();
-                }
+            if (
+                this.location.x + this.speed >= pathLocation.x &&
+                this.location.x - this.speed <= pathLocation.x &&
+                this.location.y + this.speed >= pathLocation.y &&
+                this.location.y - this.speed <= pathLocation.y
+            ) {
+                this.path.shift();
+            }
 
             if (location) {
                 // TODO: Figure out why the man keeps moving back and forth
-                const directions = (new Vector(location.x, location.y)
+                const directions = (new Vector(pathLocation.x, pathLocation.y)
                     .subtract(new Vector(this.location.x, this.location.y))).normalize();
 
                 if (directions.x > 0) {

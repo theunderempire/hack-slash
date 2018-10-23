@@ -13,7 +13,6 @@ import {MapObject} from '../../map-object/map-object';
 import { CreatureService } from '../../map-object/handlers/creature.service';
 import { Location } from '../../map/location';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
-import { AnimationFrameScheduler } from 'rxjs/internal/scheduler/AnimationFrameScheduler';
 
 @Injectable({
     providedIn: 'root'

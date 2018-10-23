@@ -48,13 +48,21 @@ export class PathfinderService {
         let q: PathfindingNode;
         let path;
 
+        // If the creature can't see the target, then just return
+        if (MathService.getDistanceBetweenLocations(
+               movingCreature.getLocation(),
+               targetCreature.getLocation()
+            ) > movingCreature.getLineOfSight()) {
+            return [];
+        }
+
         this.setup(creatures, movingCreature, targetCreature);
         this.open.push(new PathfindingNode(this.start, null));
 
         while (this.open.length > 0) {
             this.sortOpenList();
             q = this.open.shift();
-            this.checkSuccessors(q, 20, movingCreature.getLineOfSight());
+            this.checkSuccessors(q, 10, movingCreature.getLineOfSight());
             this.closed.push(q);
         }
 
@@ -197,16 +205,16 @@ export class PathfinderService {
      * Returns true if the node will collide with something
      */
     private nodeWillCollide(node: PathfindingNode) {
-        // TODO: Move this to the collision service
         const nodeObject = new MapObject(
             new Location(node.location.x, node.location.y),
             new Vector(1, 1),
-            this.movingCreature.getSize(),
+            this.movingCreature.getWidestDimension(),
             1,
             false,
             true,
             []
         );
+
         nodeObject.setOwner(this.movingCreature);
         const candidates = this.mapService.getCollisionCandidates(nodeObject);
 

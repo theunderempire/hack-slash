@@ -160,6 +160,10 @@ export class MovementService {
      * @param creature
      */
     private moveCreature(creature: Creature) {
+        if (!(creature instanceof Player)) {
+            creature.updateMovementDirections();
+        }
+
         const directions = creature.getMovementDirections();
 
         if (directions[Direction.UP]) {

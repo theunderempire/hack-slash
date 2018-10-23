@@ -25,6 +25,7 @@ export class PathfinderService {
     /**
      * Finds a path from an enemy to the player
      * @param canvasGlobals
+     * @param mapService
      */
     constructor(
         private canvasGlobals: CanvasGlobalsService,
@@ -46,15 +47,8 @@ export class PathfinderService {
     ): PathfindingNode[] {
         let q: PathfindingNode;
         let path;
-        this.creatures = creatures;
-        this.movingCreature = movingCreature;
-        this.targetCreature = targetCreature;
 
-        this.mapService.setCollisionObjects(this.creatures);
-        this.roundStartAndEndLocations(
-            movingCreature,
-            targetCreature
-        );
+        this.setup(creatures, movingCreature, targetCreature);
         this.open.push(new PathfindingNode(this.start, null));
 
         while (this.open.length > 0) {
@@ -157,6 +151,10 @@ export class PathfinderService {
         return path;
     }
 
+    /**
+     * Returns true if the passed node location is within the canvas bounds
+     * @param node
+     */
     private nodeIsInBounds(node: PathfindingNode): boolean {
             return node.location.x >= 0 &&
             node.location.y >= 0 &&
@@ -199,6 +197,7 @@ export class PathfinderService {
      * Returns true if the node will collide with something
      */
     private nodeWillCollide(node: PathfindingNode) {
+        // TODO: Move this to the collision service
         const nodeObject = new MapObject(
             new Location(node.location.x, node.location.y),
             new Vector(1, 1),
@@ -231,6 +230,19 @@ export class PathfinderService {
     }
 
     /**
+     * Rounds the locations of the start and end locations
+     */
+    private roundLocations(difference: Vector, start: Location, end: Location, prop: string) {
+        if (difference[prop] > 0) {
+            start[prop] = Math.ceil(start[prop]);
+            end[prop] = Math.floor(end[prop]);
+        } else {
+            start[prop] = Math.floor(start[prop]);
+            end[prop] = Math.ceil(end[prop]);
+        }
+    }
+
+    /**
      * Rounds the start and end locations so we are working with even numbers
      * @param start
      * @param end
@@ -242,24 +254,37 @@ export class PathfinderService {
         const endVec = new Vector(end.x, end.y);
         const difference = endVec.subtract(startVec);
 
-        if (difference.x > 0) {
-            start.x = Math.ceil(start.x);
-            end.x = Math.floor(end.x);
-        } else {
-            start.x = Math.floor(start.x);
-            end.x = Math.ceil(end.x);
-        }
-
-        if (difference.y > 0) {
-            start.y = Math.ceil(start.y);
-            end.y = Math.floor(end.y);
-        } else {
-            start.y = Math.floor(start.y);
-            end.y = Math.ceil(end.y);
-        }
+        this.roundLocations(difference, start, end, 'x');
+        this.roundLocations(difference, start, end, 'y');
 
         this.start = start;
         this.end = end;
+    }
+
+    /**
+     * Sets the service variables
+     * @param creatures
+     * @param movingCreature
+     * @param targetCreature
+     */
+    setGlobals(creatures: Creature[], movingCreature: Creature, targetCreature: Creature) {
+        this.creatures = creatures;
+        this.movingCreature = movingCreature;
+        this.targetCreature = targetCreature;
+    }
+
+
+    /**
+     * Does all of the setup for A* pathfinding. Sets the class variables,
+     * sets up the collision detector, rounds the start and end locations
+     * @param creatures
+     * @param movingCreature
+     * @param targetCreature
+     */
+    private setup(creatures: Creature[], movingCreature: Creature, targetCreature: Creature) {
+        this.setGlobals(creatures, movingCreature, targetCreature);
+        this.mapService.setCollisionObjects(this.creatures);
+        this.roundStartAndEndLocations(movingCreature, targetCreature);
     }
 
     /**

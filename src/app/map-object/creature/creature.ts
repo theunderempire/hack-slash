@@ -44,6 +44,9 @@ export class Creature extends MapObject {
         this.path = null;
     }
 
+    /**
+     * Clears the path
+     */
     clearPath() {
         this.path = null;
     }
@@ -79,6 +82,9 @@ export class Creature extends MapObject {
         );
     }
 
+    /**
+     * Returns the line of sight
+     */
     getLineOfSight(): number {
         return this.lineOfSight;
     }
@@ -177,23 +183,26 @@ export class Creature extends MapObject {
         }
     }
 
+    /**
+     * Update's the creature's movement directions based on their path
+     */
     updateMovementDirections() {
         let location;
         this.clearMovementDirections();
 
-        if (this.path) {
-            location = this.path[0];
+        if (this.path && this.path.length) {
+            location = this.path[0].location;
 
-            if (location.x + this.speed > location.location.x &&
-                location.x - this.speed < location.location.x &&
-                location.y + this.speed > location.location.y &&
-                location.y - this.speed < location.location.y) {
+            if ((location.x + this.speed) >= location.x &&
+                (location.x - this.speed) <= location.x &&
+                (location.y + this.speed) >= location.y &&
+                (location.y - this.speed) <= location.y) {
                     this.path.shift();
                 }
 
             if (location) {
                 // TODO: Figure out why the man keeps moving back and forth
-                const directions = (new Vector(location.location.x, location.location.y)
+                const directions = (new Vector(location.x, location.y)
                     .subtract(new Vector(this.location.x, this.location.y))).normalize();
 
                 if (directions.x > 0) {
@@ -258,6 +267,9 @@ export class Creature extends MapObject {
         this.isMoving[direction] = false;
     }
 
+    /**
+     * Sets all movement directions to false
+     */
     private clearMovementDirections() {
         this.isMoving[Direction.DOWN] = false;
         this.isMoving[Direction.LEFT] = false;

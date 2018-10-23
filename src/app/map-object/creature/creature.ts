@@ -178,26 +178,34 @@ export class Creature extends MapObject {
     }
 
     updateMovementDirections() {
-        this.clearMovementDirections();
         let location;
+        this.clearMovementDirections();
 
         if (this.path) {
             location = this.path[0];
 
+            if (location.x + this.speed > location.location.x &&
+                location.x - this.speed < location.location.x &&
+                location.y + this.speed > location.location.y &&
+                location.y - this.speed < location.location.y) {
+                    this.path.shift();
+                }
+
             if (location) {
-                const directions = new Vector( location.location.x, location.location.y)
-                    .subtract( new Vector(this.location.x, this.location.y)).normalize();
+                // TODO: Figure out why the man keeps moving back and forth
+                const directions = (new Vector(location.location.x, location.location.y)
+                    .subtract(new Vector(this.location.x, this.location.y))).normalize();
 
                 if (directions.x > 0) {
-                    this.move(Direction.RIGHT);
+                    this.startMoving(Direction.RIGHT);
                 } else if (directions.x < 0) {
-                    this.move(Direction.LEFT);
+                    this.startMoving(Direction.LEFT);
                 }
 
                 if (directions.y > 0) {
-                    this.move(Direction.DOWN);
+                    this.startMoving(Direction.DOWN);
                 } else if (directions.y < 0) {
-                    this.move(Direction.UP);
+                    this.startMoving(Direction.UP);
                 }
 
             }

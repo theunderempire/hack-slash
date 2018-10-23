@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Location } from '../../map/location';
 import { Creature } from '../../map-object/creature/creature';
-import { BoundingBox } from '../../map-object/creature/bounding-box';
 import { PathfindingNode } from './pathfinding-node';
 import { Vector } from '../../../import/vector/vector';
 import { MathService } from '../math/math.service';
@@ -20,6 +19,7 @@ export class PathfinderService {
     private movingCreature: Creature;
     private open: PathfindingNode[];
     private start: Location;
+    private targetCreature;
     private targetNode: PathfindingNode;
 
     /**
@@ -38,23 +38,22 @@ export class PathfinderService {
      * @param movingCreature
      * @param targetCreature
      * @param creatures
-     * @param mapObjects
      */
     findPath(
         movingCreature: Creature,
         targetCreature: Creature,
-        creatures: Creature[],
-        mapObjects: BoundingBox[]
+        creatures: Creature[]
     ): PathfindingNode[] {
         let q: PathfindingNode;
         let path;
         this.creatures = creatures;
         this.movingCreature = movingCreature;
+        this.targetCreature = targetCreature;
 
         this.mapService.setCollisionObjects(this.creatures);
         this.roundStartAndEndLocations(
-            movingCreature.getLocation(),
-            targetCreature.getLocation()
+            movingCreature,
+            targetCreature
         );
         this.open.push(new PathfindingNode(this.start, null));
 
@@ -151,9 +150,9 @@ export class PathfinderService {
                 path.push(thisNode);
                 thisNode = thisNode.parent;
             }
-        }
 
-        path.reverse().shift();
+            path.reverse().shift();
+        }
 
         return path;
     }
@@ -214,6 +213,7 @@ export class PathfinderService {
 
         return candidates.some((candidate) => {
                 return candidate !== this.movingCreature &&
+                    candidate !== this.targetCreature &&
                     CollisionService.detectCollision(nodeObject, candidate);
         });
 
@@ -235,7 +235,9 @@ export class PathfinderService {
      * @param start
      * @param end
      */
-    private roundStartAndEndLocations(start: Location, end: Location) {
+    private roundStartAndEndLocations(startCreature: Creature, endCreature: Creature) {
+        const start = startCreature.getLocation();
+        const end = endCreature.getLocation();
         const startVec = new Vector(start.x, start.y);
         const endVec = new Vector(end.x, end.y);
         const difference = endVec.subtract(startVec);

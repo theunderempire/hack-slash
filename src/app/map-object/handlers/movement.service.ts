@@ -35,7 +35,7 @@ export class MovementService {
         if (player instanceof Player) {
             for (const creature of creatures) {
                 if (player && creature !== player) {
-                    this.setPath(creature, player, creatures, mapObjects);
+                    this.setPath(creature, player, creatures);
                 }
             }
         }
@@ -52,7 +52,7 @@ export class MovementService {
         }
 
         for (const creature of creatures) {
-            this.moveCreature(creature, player);
+            this.moveCreature(creature);
             this.checkForCreatureCollision(creature, creatures);
             this.updateCreatureFacing(creature);
         }
@@ -93,9 +93,13 @@ export class MovementService {
     /**
      * Sets the path for the passed creature
      */
-    setPath(creature: Creature, player: Player, creatures: Creature[], mapObjects: BoundingBox[]) {
-        const path = this.pathfinder.findPath(creature, player, creatures, mapObjects);
-        creature.setPath(path);
+    setPath(creature: Creature, player: Player, creatures: Creature[]) {
+        const path = this.pathfinder.findPath(creature, player, creatures);
+
+        if (path.length) {
+            creature.setPath(path);
+        }
+
         creature.updateMovementDirections();
     }
 
@@ -155,12 +159,7 @@ export class MovementService {
      * Moves a creature in all directions it is enabled to move
      * @param creature
      */
-    private moveCreature(creature: Creature, player: Player) {
-
-        if (creature !== player) {
-            creature.updateMovementDirections();
-        }
-
+    private moveCreature(creature: Creature) {
         const directions = creature.getMovementDirections();
 
         if (directions[Direction.UP]) {

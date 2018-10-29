@@ -74,9 +74,19 @@ export class MapObject extends BoundingBox {
         return this.isPassable;
     }
 
+    onDestroy() {}
+
     /**
-     * 
-     * @param damage Returns wether or not this map object can take damage
+     * Sets the location for the character
+     * @param location
+     */
+    setLocation (location: Location) {
+        this.location = location;
+    }
+
+    /**
+     * Returns wether or not this map object can take damage
+     * @param damage
      */
     takeDamage(damage: number) {
         this.currentHealth -= damage;

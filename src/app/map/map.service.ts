@@ -7,6 +7,8 @@ import {BoundingBox} from '../map-object/creature/bounding-box';
 import {HitBox} from '../map-object/creature/hit-box';
 import {Vector} from '../../import/vector/vector';
 import {MapObjectFactory} from '../map-object/service/map-object-factory';
+import { CreatureFactory } from '../map-object/creature/factory/creature.factory';
+import { NestService } from '../map-object/creature/creature-nest/nest.service';
 
 @Injectable({
     providedIn: 'root'
@@ -18,7 +20,12 @@ export class MapService {
     /**
      * Holds all MapObjects (Non-creatures) during the execution of the application
      */
-    constructor() {
+    constructor(creatureFactory: CreatureFactory, private nestService: NestService) {
+        const nest = MapObjectFactory.getNest(
+                        new Location(600, 600),
+                        new Vector(0, 1),
+                        creatureFactory.getGoblin(new Location(0, 0), new Vector(0, 1))
+                    );
         const up = new Vector(0, -1);
 
         this.quadTree = new QuadTree({x: 0, y: 0, width: 1400, height: 600}, false);
@@ -28,8 +35,11 @@ export class MapService {
             MapObjectFactory.getWall(new Location(400, 400), up),
             MapObjectFactory.getWall(new Location(400, 100), up),
             MapObjectFactory.getWall(new Location(100, 400), up),
-            MapObjectFactory.getWall(new Location(250, 250), up)
+            MapObjectFactory.getWall(new Location(250, 250), up),
+            nest
         );
+
+        this.nestService.addNest(nest);
     }
 
     /**

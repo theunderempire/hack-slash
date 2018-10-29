@@ -51,6 +51,19 @@ export class Creature extends MapObject {
         this.path = null;
     }
 
+    clone(): Creature {
+        return new Creature(
+            this.location,
+            this.facing,
+            this.size,
+            this.health,
+            this.speed,
+            this.lineOfSight,
+            this.weapons,
+            this.id
+        );
+    }
+
     draw(ctx: CanvasRenderingContext2D) {
         const halfSize = this.getWidestDimension() / 2;
 

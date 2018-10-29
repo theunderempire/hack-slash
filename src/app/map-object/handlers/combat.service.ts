@@ -27,6 +27,7 @@ export class CombatService {
             } else if (object instanceof MapObject) {
                 this.mapService.removeMapObject(object);
             }
+            object.onDestroy();
         }
     }
 

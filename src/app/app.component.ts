@@ -71,11 +71,17 @@ export class AppComponent implements AfterViewInit {
         this.eventQueue.init();
     }
 
+    /**
+     * Manually starts the event queue loop
+     */
     startLoop() {
         this.isRunning = true;
         this.eventQueue.startLoop();
     }
 
+    /**
+     * Manually stops the event queue loop
+     */
     stopLoop() {
         this.isRunning = false;
         this.eventQueue.stopLoop();

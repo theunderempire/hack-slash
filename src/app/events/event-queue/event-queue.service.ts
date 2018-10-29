@@ -7,12 +7,14 @@ import {MovementEvent} from '../../input/events/movement-event';
 import {MousePositionUpdateEvent} from '../../input/events/mouse-position-update-event';
 import {MouseClickEvent} from '../../input/events/mouse-click-event';
 import {CombatService} from '../../map-object/handlers/combat.service';
+import {AddCreatureEvent} from '../add-creature-event';
 import {AttackEvent} from '../attack-event';
 import {MapService} from '../../map/map.service';
 import {MapObject} from '../../map-object/map-object';
 import { CreatureService } from '../../map-object/handlers/creature.service';
 import { Location } from '../../map/location';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
+import { NestService } from 'src/app/map-object/creature/creature-nest/nest.service';
 
 @Injectable({
     providedIn: 'root'
@@ -41,9 +43,11 @@ export class EventQueueService {
         private debugService: DebugService,
         private mapService: MapService,
         private movementService: MovementService,
+        private nestService: NestService
     ) {
         this.cycleCount = 0;
         this.events = [];
+        this.listenEvents();
     }
 
     /**
@@ -95,6 +99,10 @@ export class EventQueueService {
      */
     private handleAttackEvent(event: AttackEvent) {
         this.initAttack(event.target);
+    }
+
+    private handleCreatureCreated(event: AddCreatureEvent) {
+        this.creatureService.addCreature(event.target);
     }
 
     /**
@@ -161,6 +169,15 @@ export class EventQueueService {
      */
     private initAttack(attacker: MapObject) {
         this.combatService.initAttack(attacker);
+    }
+
+    /**
+     * Subscribes to events
+     */
+    private listenEvents() {
+        this.nestService.creatureCreated.subscribe((event) => {
+            this.handleCreatureCreated(event);
+        });
     }
 
     /**

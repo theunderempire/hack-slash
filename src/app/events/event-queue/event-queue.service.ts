@@ -214,7 +214,7 @@ export class EventQueueService {
      * Updates the paths of the creatures
      */
     private setPaths() {
-        if (!(this.cycleCount % 40)) {
+        if (!(this.cycleCount % 60)) {
             this.movementService.setPaths(
                 this.creatureService.getCreatures(),
                 this.mapService.getMapObjects()

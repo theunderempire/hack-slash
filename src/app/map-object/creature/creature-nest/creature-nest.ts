@@ -44,7 +44,9 @@ export class CreatureNest extends MapObject {
     }
 
     private getPointInRange() {
-        return MathService.getRandomNumberBetween(this.getWidestDimension(), this.range);
+        let number = MathService.getRandomNumberBetween(this.getWidestDimension(), this.range);
+
+        return Math.random() > .5 ? number *= -1 : number;
     }
 
     private makeCreature() {
@@ -52,6 +54,9 @@ export class CreatureNest extends MapObject {
             this.location.x + this.getPointInRange(),
             this.location.y + this.getPointInRange()
         );
+
+        // TODO: check for collisions before creating a monster somehow
+
         const creature = this.creature.clone();
         creature.setLocation(newRandomLocation);
         this.newCreatureEmitter.emit(new AddCreatureEvent(creature));

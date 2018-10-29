@@ -10,6 +10,7 @@ import { MovementAction } from '../../input/events/enums/movement-action.enum';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
 import { PathfinderService } from '../../services/pathfinder/pathfinder.service';
 import { BoundingBox } from '../creature/bounding-box';
+import { MathService } from 'src/app/services/math/math.service';
 
 @Injectable({
     providedIn: 'root'
@@ -54,7 +55,7 @@ export class MovementService {
         for (const creature of creatures) {
             this.moveCreature(creature);
             this.checkForCreatureCollision(creature, creatures);
-            this.updateCreatureFacing(creature);
+            this.updateCreatureFacing(creature, player);
         }
     }
 
@@ -115,7 +116,7 @@ export class MovementService {
      * Updates the facing of the passed creature
      * @param creature
      */
-    updateCreatureFacing(creature: Creature) {
+    updateCreatureFacing(creature: Creature, player?: Player) {
         const creatureLocation = creature.getLocation();
 
         if (creature instanceof Player) {
@@ -124,7 +125,14 @@ export class MovementService {
                 this.mousePosition.y - creatureLocation.y
             ));
         } else {
-            // Do something else
+            const playerVec = player.getLocationAsVector();
+            const creatureVec = creature.getLocationAsVector();
+            const diff = (playerVec.subtract(creatureVec)).normalize();
+            const distance = MathService.getDistanceBetweenObjects(player, creature);
+
+            if (distance <= creature.getLineOfSight()) {
+                creature.setFacing(diff);
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import {Location} from '../../map/location';
+import { MapObject } from 'src/app/map-object/map-object';
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +24,10 @@ export class MathService {
         pointToRotate.y = yNew + pivotPoint.y;
 
         return pointToRotate;
+    }
+
+    static getDistanceBetweenObjects(a: MapObject, b: MapObject) {
+        return MathService.getDistanceBetweenLocations(a.getLocation(), b.getLocation());
     }
 
     static getDistanceBetweenLocations(a: Location, b: Location): number {

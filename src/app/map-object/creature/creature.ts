@@ -71,6 +71,7 @@ export class Creature extends MapObject {
         ctx.drawImage(this.preRender(), this.location.x - halfSize, this.location.y - halfSize);
         ctx.closePath();
 
+        /*
         if (this.path && this.path.length) {
             ctx.beginPath();
             ctx.moveTo(this.location.x, this.location.y);
@@ -80,6 +81,7 @@ export class Creature extends MapObject {
             ctx.stroke();
             ctx.closePath();
         }
+        */
     }
 
     /**

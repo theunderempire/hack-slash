@@ -74,6 +74,13 @@ export class MapObject extends BoundingBox {
         return this.isPassable;
     }
 
+    /**
+     * Returns this location as a vector
+     */
+    getLocationAsVector() {
+        return new Vector(this.location.x, this.location.y);
+    }
+
     onDestroy() {}
 
     /**

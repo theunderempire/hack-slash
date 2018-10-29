@@ -2,7 +2,6 @@ import {AfterViewInit, Component, ElementRef, HostListener, ViewChild} from '@an
 import {InputService} from './input/input.service';
 import {CanvasDrawerService} from './map/canvasDrawer/canvas-drawer.service';
 import {EventQueueService} from './events/event-queue/event-queue.service';
-import {CreatureService} from './map-object/handlers/creature.service';
 
 @Component({
     selector: 'app-root',
@@ -11,6 +10,7 @@ import {CreatureService} from './map-object/handlers/creature.service';
 })
 export class AppComponent implements AfterViewInit {
     @ViewChild('displayCanvas') displayCanvas: ElementRef;
+    isRunning: boolean;
     title = 'hack/slash';
 
     /**
@@ -23,7 +23,9 @@ export class AppComponent implements AfterViewInit {
         private canvasDrawer: CanvasDrawerService,
         private eventQueue: EventQueueService,
         private inputService: InputService
-    ) {}
+    ) {
+        this.isRunning = true;
+    }
 
     /**
      * Handles keyDown events
@@ -70,11 +72,12 @@ export class AppComponent implements AfterViewInit {
     }
 
     startLoop() {
+        this.isRunning = true;
         this.eventQueue.startLoop();
     }
 
     stopLoop() {
-        console.log('stop');
+        this.isRunning = false;
         this.eventQueue.stopLoop();
     }
 }

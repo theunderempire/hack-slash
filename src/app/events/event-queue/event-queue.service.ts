@@ -58,7 +58,14 @@ export class EventQueueService {
      * Initialization function
      */
     init() {
-        this.startLoop();
+        this.eventLoop();
+    }
+
+    /**
+     * Manually starts the event loop
+     */
+    startLoop() {
+        this.eventLoop();
     }
 
     /**
@@ -201,7 +208,7 @@ export class EventQueueService {
     /**
      * Begins the event processing loop
      */
-    private startLoop() {
+    private eventLoop() {
         this.clearHitBoxes();
         this.processEvents();
         this.detectHits();
@@ -212,6 +219,6 @@ export class EventQueueService {
             this.creatureService.getCreatures()
         );
         this.cycleCount++;
-        this.animationRequestId = requestAnimationFrame(this.startLoop.bind(this));
+        this.animationRequestId = requestAnimationFrame(this.eventLoop.bind(this));
     }
 }

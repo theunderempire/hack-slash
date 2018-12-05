@@ -7,7 +7,7 @@ import { EventEmitter } from '@angular/core';
 import { AddCreatureEvent } from 'src/app/events/add-creature-event';
 
 export class CreatureNest extends MapObject {
-    interval: NodeJS.Timer;
+    interval: number;
     newCreatureEmitter: EventEmitter<AddCreatureEvent>;
 
     /**
@@ -30,7 +30,7 @@ export class CreatureNest extends MapObject {
         private time: number
     ) {
         super(location, facing, size, health, true, false, []);
-        this.interval = setInterval(() => {
+        this.interval = window.setInterval(() => {
             this.makeCreature();
         }, this.time);
     }

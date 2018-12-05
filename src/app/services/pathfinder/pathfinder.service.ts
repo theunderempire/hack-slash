@@ -57,7 +57,13 @@ export class PathfinderService {
         }
 
         this.setup(creatures, movingCreature, targetCreature);
-        this.open.push(new PathfindingNode(this.start, null));
+        this.open.push(
+            new PathfindingNode(
+                this.start,
+                this.movingCreature.getWidestDimension(),
+                null
+            )
+        );
 
         while (this.open.length > 0) {
             this.sortOpenList();
@@ -78,15 +84,16 @@ export class PathfinderService {
      * @param speed
      */
     private buildSuccessorList(q: PathfindingNode, speed: number) {
+        const creatureSize = this.movingCreature.getWidestDimension();
         const successors = [
-            new PathfindingNode(new Location(q.location.x - speed, q.location.y - speed), q),
-            new PathfindingNode(new Location(q.location.x, q.location.y - speed), q),
-            new PathfindingNode(new Location(q.location.x + speed, q.location.y - speed), q),
-            new PathfindingNode(new Location(q.location.x - speed, q.location.y), q),
-            new PathfindingNode(new Location(q.location.x + speed, q.location.y), q),
-            new PathfindingNode(new Location(q.location.x - speed, q.location.y + speed), q),
-            new PathfindingNode(new Location(q.location.x, q.location.y + speed), q),
-            new PathfindingNode(new Location(q.location.x + speed, q.location.y + speed), q),
+            new PathfindingNode(new Location(q.location.x - speed, q.location.y - speed), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x, q.location.y - speed), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x + speed, q.location.y - speed), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x - speed, q.location.y), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x + speed, q.location.y), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x - speed, q.location.y + speed), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x, q.location.y + speed), creatureSize, q),
+            new PathfindingNode(new Location(q.location.x + speed, q.location.y + speed), creatureSize, q),
         ];
 
         return this.filterSuccessors(successors);
@@ -205,23 +212,13 @@ export class PathfinderService {
      * Returns true if the node will collide with something
      */
     private nodeWillCollide(node: PathfindingNode) {
-        const nodeObject = new MapObject(
-            new Location(node.location.x, node.location.y),
-            new Vector(1, 1),
-            this.movingCreature.getWidestDimension(),
-            1,
-            false,
-            true,
-            []
-        );
-
-        nodeObject.setOwner(this.movingCreature);
-        const candidates = this.mapService.getCollisionCandidates(nodeObject);
+        node.setOwner(this.movingCreature);
+        const candidates = this.mapService.getCollisionCandidates(node);
 
         return candidates.some((candidate) => {
                 return candidate !== this.movingCreature &&
                     candidate !== this.targetCreature &&
-                    CollisionService.detectCollision(nodeObject, candidate);
+                    CollisionService.detectCollision(node, candidate);
         });
 
     }

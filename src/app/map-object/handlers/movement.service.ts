@@ -95,10 +95,12 @@ export class MovementService {
      * Sets the path for the passed creature
      */
     setPath(creature: Creature, player: Player, creatures: Creature[]) {
-        const path = this.pathfinder.findPath(creature, player, creatures);
+        let path = this.pathfinder.findPath(creature, player, creatures);
 
         if (path.length) {
             creature.setPath(path);
+        } else {
+            path = undefined;
         }
 
         creature.updateMovementDirections();

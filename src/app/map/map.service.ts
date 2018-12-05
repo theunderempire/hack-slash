@@ -9,6 +9,7 @@ import {Vector} from '../../import/vector/vector';
 import {MapObjectFactory} from '../map-object/service/map-object-factory';
 import { CreatureFactory } from '../map-object/creature/factory/creature.factory';
 import { NestService } from '../map-object/creature/creature-nest/nest.service';
+import { MapEntity } from '../map-object/map-entity';
 
 @Injectable({
     providedIn: 'root'
@@ -63,7 +64,7 @@ export class MapService {
      * Returns the possible collision candidates with the BoundingBox passed
      * @param creature
      */
-    getCollisionCandidates(creature: BoundingBox): MapObject[] {
+    getCollisionCandidates(creature: MapEntity): MapObject[] {
         return this.quadTree.retrieve(creature);
     }
 

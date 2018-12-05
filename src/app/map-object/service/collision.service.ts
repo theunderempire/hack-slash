@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {MapObject} from '../map-object';
 import {HitBox} from '../creature/hit-box';
 import {Location} from '../../map/location';
+import { MapEntity } from '../map-entity';
 
 @Injectable({
     providedIn: 'root'
@@ -9,16 +10,14 @@ import {Location} from '../../map/location';
 export class CollisionService {
 
     // Rectangle-rectangle collision
-    static detectCollision(creature: MapObject, candidate: MapObject): boolean {
+    static detectCollision(creature: MapEntity, candidate: MapEntity): boolean {
         let result = false;
 
         if (creature !== candidate) {
-            const candidateBox = candidate.getBoundingBox();
-            const candidateLocation = candidateBox.getLocation();
-            const candidateSize = candidateBox.getSize();
-            const creatureBox = creature.getBoundingBox();
-            const creatureLocation = creatureBox.getLocation();
-            const creatureSize = creatureBox.getSize();
+            const candidateLocation = candidate.getLocation();
+            const candidateSize = candidate.getSize();
+            const creatureLocation = creature.getLocation();
+            const creatureSize = creature.getSize();
 
             result = this.doesCollide(creatureLocation, creatureSize, candidateLocation, candidateSize);
         }

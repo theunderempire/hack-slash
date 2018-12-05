@@ -2,8 +2,9 @@ import {Location} from '../../map/location';
 import {MapObject} from '../map-object';
 import {Vector} from '../../../import/vector/vector';
 import {MathService} from '../../services/math/math.service';
+import { MapEntity } from '../map-entity';
 
-export class BoundingBox {
+export class BoundingBox extends MapEntity {
     protected damageable: boolean;
     protected color: string;
     protected owner: MapObject;
@@ -17,6 +18,7 @@ export class BoundingBox {
      * @param size
      */
     constructor(protected location: Location, protected facing: Vector, protected size) {
+        super(location, facing, size);
         this.damageable = false;
         this.color = '#F00';
         this.renderCanvas = document.createElement('canvas');
@@ -106,48 +108,5 @@ export class BoundingBox {
         ctx.beginPath();
         ctx.drawImage(this.preRender(), this.location.x - halfSize, this.location.y - halfSize);
         ctx.closePath();
-    }
-
-    /**
-     * Returns the half-size of the bounding box
-     */
-    getHalfSize(): number {
-        return this.size / 2;
-    }
-
-    /**
-     * Returns the location of the bounding box
-     */
-    getLocation(): Location {
-        return this.location;
-    }
-
-    /**
-     * Returns the owner of the bounding box
-     */
-    getOwner() {
-        return this.owner;
-    }
-
-    /**
-     * Returns the full size of the bounding box
-     */
-    getSize() {
-        return this.size;
-    }
-
-    /**
-     * Returns the widest dimension of the bouding box
-     */
-    getWidestDimension() {
-        return Math.sqrt( (this.size * this.size) * 2 );
-    }
-
-    /**
-     * Sets the owner of the bounding box
-     * @param owner 
-     */
-    setOwner(owner: MapObject) {
-        this.owner = owner;
     }
 }

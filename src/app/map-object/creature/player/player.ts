@@ -5,6 +5,6 @@ import {Weapon} from '../../item/weapon/weapon';
 
 export class Player extends Creature {
     constructor(location: Location, facing: Vector, protected weapons: Weapon[]) {
-        super(location, facing, 15, 20, 2, 0, weapons, 1);
+        super(location, facing, 15, 20, 2, 0, weapons);
     }
 }

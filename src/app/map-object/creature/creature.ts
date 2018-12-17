@@ -19,7 +19,6 @@ export class Creature extends MapObject {
      * @param health
      * @param speed
      * @param weapons
-     * @param id
      */
     constructor(
         location: Location,
@@ -29,7 +28,6 @@ export class Creature extends MapObject {
         private speed: number,
         private lineOfSight: number,
         weapons: Weapon[],
-        private id: number,
     ) {
         super(location, facing, size, health, true, false, weapons);
 
@@ -60,7 +58,6 @@ export class Creature extends MapObject {
             this.speed,
             this.lineOfSight,
             this.weapons,
-            this.id
         );
     }
 

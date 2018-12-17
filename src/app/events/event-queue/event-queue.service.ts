@@ -15,6 +15,10 @@ import { CreatureService } from '../../map-object/handlers/creature.service';
 import { Location } from '../../map/location';
 import { CanvasGlobalsService } from '../../canvas-globals.service';
 import { NestService } from 'src/app/map-object/creature/creature-nest/nest.service';
+import { CollisionService } from 'src/app/map-object/service/collision.service';
+import { MapEntity } from 'src/app/map-object/map-entity';
+import { CreatureNest } from 'src/app/map-object/creature/creature-nest/creature-nest';
+import { Creature } from 'src/app/map-object/creature/creature';
 
 @Injectable({
     providedIn: 'root'
@@ -43,7 +47,7 @@ export class EventQueueService {
         private debugService: DebugService,
         private mapService: MapService,
         private movementService: MovementService,
-        private nestService: NestService
+        private nestService: NestService,
     ) {
         this.cycleCount = 0;
         this.events = [];
@@ -87,6 +91,24 @@ export class EventQueueService {
     }
 
     /**
+     * Returns the number of creatures on the map that are owned by owner
+     * @param owner
+     * @returns {number}
+     */
+    private creaturesOwnedBy(owner: MapEntity): number {
+        const creatures = this.creatureService.getCreatures();
+        let count = 0;
+
+        creatures.forEach(function (creature: Creature) {
+            if (creature.getOwner() === owner) {
+                count++;
+            }
+        });
+
+        return count;
+    }
+
+    /**
      * Calls the CombatService to detect if a hit occurs
      */
     private detectHits() {
@@ -101,8 +123,28 @@ export class EventQueueService {
         this.initAttack(event.target);
     }
 
+    /**
+     * When an AddCreatureEvent is emitted, it is handled here
+     * @param event
+     */
     private handleCreatureCreated(event: AddCreatureEvent) {
-        this.creatureService.addCreature(event.target);
+        const eventCreature = event.target;
+        const owner = eventCreature.getOwner();
+        let candidates: MapEntity[];
+
+        if (owner instanceof CreatureNest &&
+            this.creaturesOwnedBy(owner) < owner.getMaxCreatures()) {
+            this.mapService.setCollisionObjects(this.creatureService.getCreatures());
+            candidates = this.mapService.getCollisionCandidates(eventCreature);
+
+            const collides = candidates.some(function (candidate: MapEntity) {
+                return CollisionService.detectCollision(eventCreature, candidate);
+            });
+
+            if (!collides) {
+                this.creatureService.addCreature(eventCreature);
+            }
+        }
     }
 
     /**

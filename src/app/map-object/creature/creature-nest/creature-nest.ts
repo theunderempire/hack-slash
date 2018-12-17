@@ -26,6 +26,7 @@ export class CreatureNest extends MapObject {
         size: number,
         health: number,
         private creature: Creature,
+        private maxCreatures: number,
         private range,
         private time: number
     ) {
@@ -33,6 +34,13 @@ export class CreatureNest extends MapObject {
         this.interval = window.setInterval(() => {
             this.makeCreature();
         }, this.time);
+    }
+
+    /**
+     * Returns the maximum # of creatures this nest can have created at once
+     */
+    getMaxCreatures() {
+        return this.maxCreatures;
     }
 
     onDestroy() {
@@ -55,9 +63,8 @@ export class CreatureNest extends MapObject {
             this.location.y + this.getPointInRange()
         );
 
-        // TODO: check for collisions before creating a monster somehow
-
         const creature = this.creature.clone();
+        creature.setOwner(this);
         creature.setLocation(newRandomLocation);
         this.newCreatureEmitter.emit(new AddCreatureEvent(creature));
     }

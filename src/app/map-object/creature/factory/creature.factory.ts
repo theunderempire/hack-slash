@@ -9,15 +9,7 @@ import {WeaponFactory} from '../../item/weapon/factory/weapon-factory';
     providedIn: 'root'
 })
 export class CreatureFactory {
-    private idCounter: number;
-
-    constructor() {
-        this.idCounter = 2;
-    }
-
-    private getId() {
-        return this.idCounter++;
-    }
+    constructor() {}
 
     getPlayer(location: Location, facing: Vector): Player {
         return new Player(location, facing, [WeaponFactory.getshortSword()]);
@@ -25,6 +17,6 @@ export class CreatureFactory {
 
     getGoblin(location: Location, facing: Vector): Goblin {
 
-        return new Goblin(location, facing, this.getId());
+        return new Goblin(location, facing);
     }
 }

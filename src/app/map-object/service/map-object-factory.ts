@@ -6,7 +6,7 @@ import { Creature } from '../creature/creature';
 
 export class MapObjectFactory {
     static getNest(location: Location, facing: Vector, creature: Creature) {
-        return new CreatureNest(location, facing, 30, 30, creature, 100, 5000);
+        return new CreatureNest(location, facing, 30, 30, creature, 10, 100, 5000);
     }
 
     static getTile(location: Location, facing: Vector) {

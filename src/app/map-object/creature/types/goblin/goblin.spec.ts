@@ -10,7 +10,6 @@ describe('Creature', () => {
         goblin = new Goblin(
             new Location(10, 10),
             new Vector(1, 1),
-            1
         );
     });
 

@@ -39,7 +39,7 @@ describe('CreatureService', () => {
     });
 
     it('should set player', () => {
-        const player = new Creature(new Location(0, 0), new Vector(0, 1), 10, 20, .5, [], 1);
+        const player = new Creature(new Location(0, 0), new Vector(0, 1), 10, 20, .5, 20, []);
 
         service.setPlayer(player);
 

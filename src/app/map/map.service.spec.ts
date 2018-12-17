@@ -19,7 +19,6 @@ describe('MapService', () => {
         goblin = new Goblin(
             new Location(10, 10),
             new Vector(1, 1),
-            1
         );
     });
 
@@ -32,11 +31,11 @@ describe('MapService', () => {
     });
 
     it('should add a map object', () => {
-        expect(service.getMapObjects().length).toEqual(5);
+        expect(service.getMapObjects().length).toEqual(6);
 
         service.addMapObject(goblin);
 
-        expect(service.getMapObjects().length).toEqual(6);
+        expect(service.getMapObjects().length).toEqual(7);
     });
 
     it('should add, get, and clear HitBoxes', () => {
@@ -71,11 +70,11 @@ describe('MapService', () => {
     it('should remove mapObject', () => {
         const wall = service.getMapObjects()[0];
 
-        expect(service.getMapObjects().length).toBe(5);
+        expect(service.getMapObjects().length).toBe(6);
 
         service.removeMapObject(wall);
 
-        expect(service.getMapObjects().length).toBe(4);
+        expect(service.getMapObjects().length).toBe(5);
 
         service.removeMapObject([]);
     });

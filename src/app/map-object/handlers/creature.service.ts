@@ -19,7 +19,7 @@ export class CreatureService {
     constructor(private creatureFactory: CreatureFactory) {
         this.creatureQueue = [];
         this.player = this.creatureFactory.getPlayer(
-            new Location(10, 10),
+            new Location(100, 100),
             new Vector(0, 1).normalize()
         );
 

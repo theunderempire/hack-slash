@@ -15,9 +15,9 @@ export class CollisionService {
 
         if (creature !== candidate) {
             const candidateLocation = candidate.getLocation();
-            const candidateSize = candidate.getSize();
+            const candidateSize = candidate.getHalfSize();
             const creatureLocation = creature.getLocation();
-            const creatureSize = creature.getSize();
+            const creatureSize = creature.getHalfSize();
 
             result = this.doesCollide(creatureLocation, creatureSize, candidateLocation, candidateSize);
         }
@@ -42,16 +42,22 @@ export class CollisionService {
         return result;
     }
 
+    /**
+     * Returns true if the creature is within the bounds of the candidate
+     * @param creatureLocation
+     * @param creatureHalfSize
+     * @param candidateLocation
+     * @param candidateHalfSize
+     */
     private static doesCollide(
         creatureLocation: Location,
-        creatureSize: number,
+        creatureHalfSize: number,
         candidateLocation: Location,
-        candidateSize: number
+        candidateHalfSize: number
     ) {
-        // TODO: for rotated boxes, rotate the location back to straight up and down, then compare
-        return creatureLocation.x <= candidateLocation.x + candidateSize &&
-            creatureLocation.x + creatureSize >= candidateLocation.x &&
-            creatureLocation.y <= candidateLocation.y + candidateSize &&
-            creatureLocation.y + creatureSize >= candidateLocation.y;
+        return creatureLocation.x - creatureHalfSize <= candidateLocation.x + candidateHalfSize &&
+            creatureLocation.x + creatureHalfSize >= candidateLocation.x - candidateHalfSize &&
+            creatureLocation.y - creatureHalfSize <= candidateLocation.y + candidateHalfSize &&
+            creatureLocation.y + creatureHalfSize >= candidateLocation.y - candidateHalfSize;
     }
 }

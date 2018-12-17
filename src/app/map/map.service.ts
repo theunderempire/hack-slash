@@ -32,7 +32,7 @@ export class MapService {
         this.quadTree = new QuadTree({x: 0, y: 0, width: 1400, height: 600}, false);
         this.objects = [];
         this.objects.push(
-            MapObjectFactory.getWall(new Location(100, 100), up),
+            MapObjectFactory.getWall(new Location(25, 25), up),
             MapObjectFactory.getWall(new Location(400, 400), up),
             MapObjectFactory.getWall(new Location(400, 100), up),
             MapObjectFactory.getWall(new Location(100, 400), up),

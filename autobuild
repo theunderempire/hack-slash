@@ -1,0 +1,9 @@
+#!/bin/bash
+
+cd /var/www/html/theunderempire.com/public_html/dev/hack-slash
+rm -rf ../../hack-slash/
+if ng build --base-href /hack-slash --deploy-url /hack-slash/ --prod && mv ./dist/* ../../ && rm -rf ./dist && cp .htaccess ../../hack-slash/.htaccess; then
+    echo 'build completed!'
+    else 'there was an error'
+fi
+
